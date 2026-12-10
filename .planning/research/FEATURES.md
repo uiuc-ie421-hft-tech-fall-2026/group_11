@@ -1,5 +1,7 @@
 # Feature Research
 
+> Note (2026-12-10): the `legacy/` folder referenced below is now `group_10_project-main/`.
+
 **Domain:** ADS-B spoofing detection + labeled spoof test-suite generation + live trust visualization (single-receiver, software-only, university project)
 **Researched:** 2026-12-10
 **Confidence:** MEDIUM overall (attack taxonomy and metrics: HIGH, multiple concordant papers; RSSI and fusion-scoring specifics: LOW-MEDIUM, thin literature; all findings from WebSearch/WebFetch snippets, no Context7 or full-paper reads)

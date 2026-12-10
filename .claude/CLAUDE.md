@@ -211,7 +211,7 @@ A test suite for ADS-B spoofing-detection algorithms, built by UIUC Group 11. Ea
 - Mode-S Beast data output formats (wiki.jetvision.de/wiki/Mode-S_Beast:Data_Output_Formats): frame types and escape rule. MEDIUM (search snippet only, cross-checked with source above).
 - github.com/rlabbe/filterpy release v2.0.0 and commit history (Oct 2026). HIGH for existence and recency, MEDIUM for long-term maintenance.
 - websockets documentation (websockets.readthedocs.io) for the asyncio `serve`/`broadcast` API; signature verified locally on 17.4. HIGH.
-- Legacy repo files: `legacy/cesium_app/package.json`, `src/dummy-dump1090-server.js`, `src/app.js`, `src/test.txt`. HIGH.
+- Legacy repo files: `group_10_project-main/cesium_app/package.json`, `src/dummy-dump1090-server.js`, `src/app.js`, `src/test.txt`. HIGH.
 - Project-specific judgment (single-service layout, plugin mechanism, JSONL+manifest datasets): MEDIUM.
 
 <!-- GSD:stack-end -->

@@ -36,7 +36,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - Join: Phase 6 needs run directories from Phase 3 and the globe from Phase 5, and is most meaningful once Phase 4's detectors exist.
 - Within the test-suite track, the plugin host and runner core in Phase 3 only need Phase 1 and may start alongside Phase 2, using a small handmade labeled fixture until the real suites land.
 
-**Phase 1 skeleton work not tied to a requirement** (from research): uv project, CI import rules that keep detectors blind to recordings and labels, WebSocket verdict-envelope doc, and moving `legacy/cesium_app` to `web/` after a legacy baseline commit. The `web/` move needs user confirmation before it happens.
+**Phase 1 skeleton work not tied to a requirement** (from research): uv project, CI import rules that keep detectors blind to recordings and labels, WebSocket verdict-envelope doc, and moving `group_10_project-main/cesium_app` to `web/` (the folder was renamed from `legacy/` in Phase 1). The `web/` move needs user confirmation before it happens.
 
 **Research flags for plan-phase:**
 - Phase 2: attacker model and tiers, grace window for detection credit, duplicate-ICAO credit rules, false-positive denominator (aircraft-hours).

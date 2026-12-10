@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-12-10)
 Phase: 1 of 6 (Contracts and Ingest)
 Plan: 0 of 4 in current phase
 Status: Ready to execute
-Last activity: 2026-12-10 — Phase 1 planned (4 plans, waves 1-4; step 1 renames legacy/ to group_10_project-main/). Earlier: plan reframed as a test suite (ingest → inject + track → run plugin → score); published method library and selection added (51/51 v1 requirements mapped), awaiting user review
+Last activity: 2026-12-10 — Phase 1 planned (4 plans, waves 1-4; step 1 renames the legacy folder to group_10_project-main/). Earlier: plan reframed as a test suite (ingest → inject + track → run plugin → score); published method library and selection added (51/51 v1 requirements mapped), awaiting user review
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -57,7 +57,7 @@ Recent decisions affecting current work:
 - [Roadmap]: Two tracks after Phase 1. Test-suite track 1 → 2 → 3 → 4 is the critical path; live track (Phase 5) can start after Phase 1 with mock verdicts; Phase 6 joins them.
 - [Roadmap]: Research's 8 phases folded to 6. Raw frame path and CPR (research phase 7) are v2 (RAW-01, RAW-02); real-feed hookup (research phase 8) is LIVE-04 inside Phase 5.
 - [Phase 1]: Verdict score is trust (1.0 trusted, 0.0 spoofed); Detector Protocol is meta + reset(ctx) + update(obs, track) -> Verdict | None, API 1.0.0. test.txt converts with inferred time (snapshot gaps from `seen` deltas: 2.1 s then 1.0 s). See phases/01-contracts-and-ingest/01-CONTEXT.md.
-- [Phase 1]: Step 1 renames `legacy/` to `group_10_project-main/` (Matthew, 2026-12-10).
+- [Phase 1]: The Hesperus folder was renamed from legacy to `group_10_project-main/` (Matthew, 2026-12-10).
 - [Roadmap]: Plugin contract (PLUG-01, PLUG-02) freezes in Phase 1; plugin host behavior (PLUG-03..05) lands in Phase 3; authoring guide and testkit (PLUG-06) wait for Phase 4 so they describe real detectors.
 
 ### Pending Todos
@@ -65,7 +65,7 @@ Recent decisions affecting current work:
 - Ask the professor for: protocol (Beast 30005 or SBS 30003), host, port, TCP vs UDP, verbatim vs cooked mode, receiver lat/lon and gain, and a 10-30 min raw Beast capture.
 - Ask the professor specifically whether one of his multi-day Beast captures can be shared; it unlocks RAW-01/RAW-02 (CPR method) as an inserted phase.
 - Draft the winner-selection rule (SEL-02) with the team before the Phase 4 comparison run.
-- Confirm with the user before moving `legacy/cesium_app` to `web/` (do a legacy baseline commit first).
+- Confirm with the user before moving `group_10_project-main/cesium_app` to `web/`.
 
 ### Blockers/Concerns
 

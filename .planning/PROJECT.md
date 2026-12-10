@@ -25,7 +25,7 @@ Any published spoofing-detection method can be plugged in and objectively, repea
 
 ### Validated
 
-- ✓ 3D Cesium globe renders aircraft from a WebSocket feed (ws://localhost:8080/ws) — legacy Hesperus (`legacy/cesium_app`)
+- ✓ 3D Cesium globe renders aircraft from a WebSocket feed (ws://localhost:8080/ws) — legacy Hesperus (`group_10_project-main/cesium_app`)
 - ✓ Demo feed replays recorded aircraft.json-style snapshots over WebSocket — legacy `dummy-dump1090-server.js` + `test.txt`
 
 ### Active
@@ -72,8 +72,8 @@ Any published spoofing-detection method can be plugged in and objectively, repea
 
 ## Context
 
-- Builds on "Hesperus", a Spring 2025 UIUC ADS-B tracker, copied into `legacy/` (original untouched in ~/Downloads/group_10_project-main).
-- Legacy pipeline: Raspberry Pi RTL-SDR → dump1090-fa → Julia backend polling aircraft.json over SSH (broken) → Cesium/Vite 3D globe in `legacy/cesium_app` via ws://localhost:8080/ws. The demo only works with `dummy-dump1090-server.js` replaying `cesium_app/src/test.txt` (aircraft.json-style JSON lines with hex, rssi, alt_baro, nac_p, nic_baro, sil, etc.).
+- Builds on "Hesperus", a Spring 2025 UIUC ADS-B tracker, copied into `group_10_project-main/` (originally `legacy/`; original untouched in ~/Downloads/group_10_project-main).
+- Legacy pipeline: Raspberry Pi RTL-SDR → dump1090-fa → Julia backend polling aircraft.json over SSH (broken) → Cesium/Vite 3D globe in `group_10_project-main/cesium_app` via ws://localhost:8080/ws. The demo only works with `dummy-dump1090-server.js` replaying `cesium_app/src/test.txt` (aircraft.json-style JSON lines with hex, rssi, alt_baro, nac_p, nic_baro, sil, etc.).
 - The professor streams receiver data over TCP/UDP using dump1090's standard outputs (port 30003 SBS/BaseStation text, port 30005 Beast binary). Exact host, port, and protocol are not known yet, so development uses replayed data. The professor is reported to hold multi-day Beast captures; one would unlock the raw-frame track.
 - Recorded data in `test.txt` is decoded aircraft.json snapshots, not raw Mode S frames. CPR consistency checks (a published standard check on how positions are encoded) need raw Beast data.
 - Inject-then-score is the standard method in the research literature (see `research/FEATURES.md`). Candidate published methods that fit one receiver and decoded data are listed in REQUIREMENTS.md under the method library.
@@ -92,7 +92,7 @@ Any published spoofing-detection method can be plugged in and objectively, repea
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Start from Hesperus code in `legacy/`, leave original untouched | Keeps working globe and demo feed as starting point | — Pending |
+| Start from Hesperus code in `group_10_project-main/` (was `legacy/`), leave original untouched | Keeps working globe and demo feed as starting point | — Pending |
 | Replace Julia backend with a new TCP → WebSocket relay | Legacy backend is broken and polls over SSH | — Pending |
 | Product is a test suite: ingest → inject (tracked) → run plugged-in algorithm → score vs answer key | Matthew's reframe (2026-12-10): keep the plan's scope, sharpen the framing | — Pending |
 | Detection algorithms are published methods, one plugin + cited config each, not new inventions | Matthew (2026-12-10); makes results comparable to the literature | — Pending |
