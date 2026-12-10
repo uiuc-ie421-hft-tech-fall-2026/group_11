@@ -30,7 +30,7 @@ is in the database.
 ## Phases
 
 - [x] **Phase 1: Contracts and Ingest** - Common message format, manifests, and readers for Beast, SBS and aircraft.json (the decoder's output formats)
-- [ ] **Phase 2: IQ Replay Source** - Play a recorded IQ file at real speed to a pipe or socket so it looks like a live SDR; read a live Pluto+ by config
+- [x] **Phase 2: IQ Replay Source** - Play a recorded IQ file at real speed to a pipe or socket so it looks like a live SDR; read a live Pluto+ by config
 - [ ] **Phase 3: Decoder and Stream Splitting** - readsb decodes the IQ stream; raw IQ is saved to disk at the same time; optional second decoder merged
 - [ ] **Phase 4: Live Globe (Group 5)** - Group 5's globe copied in with credit and fed by the decoder in real time
 - [ ] **Phase 5: Normalized Database** - PostgreSQL schema, migrations, batch loader and example queries
@@ -80,7 +80,9 @@ is in the database.
   3. `adsbt iq inspect FILE` reports format, rate, centre frequency, duration and level, and `adsbt iq convert` turns the common formats into the decoder's input format with a manifest (source, sha256, format, rate, frequency).
   4. A synthetic IQ file of known messages (`adsbt iq synth`) exists and is used by the tests.
   5. A config file chooses the source (`file`, `tcp`, or `pluto`), and the live Pluto+ path is written and unit-tested against a fake server; the real-hardware check waits for the professor's connection details.
-**Plans**: TBD
+**Status**: Implemented 2026-12-10 (live Pluto+ hardware check and MATLAB files wait for the professor)
+**Plans**: 1 plan
+- [x] 02-01-PLAN.md — IQ source package, `adsbt iq` commands, tests, docs
 **Research**: `.planning/research/PIPELINE.md` sections 1-3
 
 ### Phase 3: Decoder and Stream Splitting
@@ -144,7 +146,7 @@ is in the database.
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Contracts and Ingest | 4/4 | Complete | 2026-12-10 |
-| 2. IQ Replay Source | 0/TBD | Not started | - |
+| 2. IQ Replay Source | 1/1 | Implemented (PR review) | 2026-12-10 |
 | 3. Decoder and Stream Splitting | 0/TBD | Not started | - |
 | 4. Live Globe (Group 5) | 0/TBD | Not started | - |
 | 5. Normalized Database | 0/TBD | Not started | - |

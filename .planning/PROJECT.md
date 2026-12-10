@@ -56,8 +56,8 @@ receivers.
 - ✓ Canonical per-message recording format (obs.jsonl + manifest) with converters for Beast and
   SBS captures (the decoder's own output formats) and aircraft.json snapshots — Phase 1
 - ✓ Beast and SBS framers with property tests (`backend/src/adsb_trust/wire/`) — Phase 1
-- ✓ Synthetic IQ reaches readsb and decodes 2669/2669 bursts; paced replay runs in real time
-  (planning spike, 2026-12-10, `/mnt/project-files/phase5-iq-draft/spike/`) — not yet product code
+- ✓ IQ source: replay at the sample rate (or N×) to stdout/FIFO/TCP, TCP IQ server and client,
+  inspect/convert with manifests, synthetic known-answer IQ that readsb fully decodes — Phase 2
 
 ### Active
 
@@ -121,7 +121,7 @@ receivers.
 ## Parked work
 
 `SpoofingTestSuite/` holds everything from the spoofing focus, unchanged in behaviour and still
-tested in CI: the traffic simulator, five cited spoof attacks with an answer key, scenario suites,
+with its tests passing (run by hand; removed from CI on 2026-12-10 at Matthew's request): the traffic simulator, five cited spoof attacks with an answer key, scenario suites,
 the leakage probe, the detector plugin and verdict contract, the mock verdict stream, and the old
 plan (`SpoofingTestSuite/planning/`). Its own README says how to run it.
 
@@ -143,7 +143,7 @@ plan (`SpoofingTestSuite/planning/`). Its own README says how to run it.
 | Refocus on IQ → decoder → globe → database; park spoofing in `SpoofingTestSuite/` | Matthew, 2026-12-10, following the professor's priorities | ✓ Adopted (this revision) |
 | Target globe is Group 5's, copied into `web/` with credit | Professor's target UI; Matthew approved copying with credit (2026-12-10) | — Pending (copy needs Matthew's machine) |
 | readsb (wiedehopf fork, pinned commit) as the first decoder, dump1090-fa as the alternative | Reads IQ from stdin in the Pluto sample format, has a Pluto driver, writes aircraft.json with aircraft types; spike decoded 2669/2669 | — Pending |
-| PostgreSQL as the database | Normalized SQL with real concurrency for 24/7 multi-receiver writes; see research | — Pending (Matthew can veto) |
+| PostgreSQL as the database, each frame stored once with one reception row per antenna/receiver | Normalized SQL with real concurrency for 24/7 multi-receiver writes; lets us compare signal strength between receivers on the same message | ✓ Approved by Matthew (2026-12-10) |
 | DB writer reads readsb's Beast port, separately from the globe | readsb serves several clients at once, so display and storage run in parallel with no custom fan-out | — Pending |
 | Keep Phase 1 code (canonical format, Beast/SBS converters) | It is the front half of the DB loader | ✓ Adopted |
 | Cite everything, especially work from previous groups | Matthew, 2026-12-10 | ✓ Adopted (CREDITS.md, CONVENTIONS.md) |
