@@ -1,0 +1,83 @@
+[project]
+name = "adsb-trust"
+version = "0.1.0"
+description = "Test suite for ADS-B spoofing-detection algorithms (UIUC Group 11)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "GPL-3.0-or-later"  # pyModeS is GPL-3.0
+dependencies = [
+    "pyModeS==3.7.0",
+    "pydantic==2.14.4",
+    "numpy==2.5.5",
+    "typer==0.29.3",
+]
+
+[project.scripts]
+adsbt = "adsb_trust.cli:app"
+
+# Phase 3 registers installed detectors under this group:
+# [project.entry-points."adsb_trust.detectors"]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "hypothesis==6.170.40",
+    "mypy==2.4.1",
+    "ruff==0.17.7",
+    "import-linter==2.17",
+]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adsb_trust"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = ["slow: runs external tools such as mypy in a subprocess"]
+
+[tool.coverage.run]
+source = ["adsb_trust"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["adsb_trust.schema.*", "adsb_trust.plugin_api.*"]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["pyModeS", "pyModeS.*"]
+ignore_missing_imports = true
+
+[tool.importlinter]
+root_package = "adsb_trust"
+
+[[tool.importlinter.contracts]]
+name = "plugin_api depends only on schema"
+type = "forbidden"
+source_modules = ["adsb_trust.plugin_api"]
+forbidden_modules = ["adsb_trust.ingest", "adsb_trust.recording", "adsb_trust.wire", "adsb_trust.cli"]
+
+[[tool.importlinter.contracts]]
+name = "schema imports nothing else from the package"
+type = "forbidden"
+source_modules = ["adsb_trust.schema"]
+forbidden_modules = ["adsb_trust.plugin_api", "adsb_trust.ingest", "adsb_trust.recording", "adsb_trust.wire", "adsb_trust.cli"]

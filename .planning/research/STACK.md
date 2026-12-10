@@ -1,5 +1,7 @@
 # Stack Research
 
+> Note (2026-12-10): the `legacy/` folder referenced below is now `group_10_project-main/`.
+
 **Domain:** Testing framework for ADS-B spoofing-detection algorithms (feed ingest, labeled spoof dataset generation, pluggable detectors, eval harness, live/replay trust visualization)
 **Researched:** 2026-12-10
 **Confidence:** HIGH on versions and decoder/Beast/SBS facts (checked against PyPI metadata, installed packages, and dump1090-fa source); MEDIUM on architecture and plugin-mechanism choices (judgment calls)

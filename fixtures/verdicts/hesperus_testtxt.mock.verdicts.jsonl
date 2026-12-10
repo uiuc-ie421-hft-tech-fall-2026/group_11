@@ -1,0 +1,1331 @@
+{"detector":"mock","icao":"a5ac84","obs_id":0,"reasons":[],"score":null,"status":"warming","t":-290.2,"track_id":"a5ac84"}
+{"detector":"mock","icao":"a5ac84","obs_id":1,"reasons":[],"score":null,"status":"warming","t":-290.0,"track_id":"a5ac84"}
+{"detector":"mock","icao":"aa0aab","obs_id":2,"reasons":[],"score":null,"status":"na","t":-272.9,"track_id":"aa0aab"}
+{"detector":"mock","icao":"aa0aab","obs_id":3,"reasons":[],"score":null,"status":"na","t":-272.7,"track_id":"aa0aab"}
+{"detector":"mock","icao":"a1b024","obs_id":4,"reasons":[],"score":null,"status":"warming","t":-258.4,"track_id":"a1b024"}
+{"detector":"mock","icao":"ab6513","obs_id":5,"reasons":[],"score":null,"status":"warming","t":-258.4,"track_id":"ab6513"}
+{"detector":"mock","icao":"a1b024","obs_id":6,"reasons":[],"score":null,"status":"warming","t":-258.2,"track_id":"a1b024"}
+{"detector":"mock","icao":"ab6513","obs_id":7,"reasons":[],"score":null,"status":"warming","t":-258.2,"track_id":"ab6513"}
+{"detector":"mock","icao":"a649ce","obs_id":8,"reasons":[],"score":null,"status":"na","t":-247.5,"track_id":"a649ce"}
+{"detector":"mock","icao":"a649ce","obs_id":9,"reasons":[],"score":null,"status":"na","t":-247.3,"track_id":"a649ce"}
+{"detector":"mock","icao":"a807cf","obs_id":10,"reasons":[],"score":null,"status":"warming","t":-240.6,"track_id":"a807cf"}
+{"detector":"mock","icao":"a807cf","obs_id":11,"reasons":[],"score":null,"status":"warming","t":-240.4,"track_id":"a807cf"}
+{"detector":"mock","icao":"a8fc73","obs_id":12,"reasons":[],"score":null,"status":"warming","t":-238.7,"track_id":"a8fc73"}
+{"detector":"mock","icao":"a8fc73","obs_id":13,"reasons":[],"score":null,"status":"warming","t":-238.5,"track_id":"a8fc73"}
+{"detector":"mock","icao":"aa359c","obs_id":14,"reasons":[],"score":null,"status":"warming","t":-233.0,"track_id":"aa359c"}
+{"detector":"mock","icao":"aa359c","obs_id":15,"reasons":[],"score":null,"status":"warming","t":-232.8,"track_id":"aa359c"}
+{"detector":"mock","icao":"a17c12","obs_id":16,"reasons":[],"score":null,"status":"warming","t":-226.6,"track_id":"a17c12"}
+{"detector":"mock","icao":"a17c12","obs_id":17,"reasons":[],"score":null,"status":"warming","t":-226.4,"track_id":"a17c12"}
+{"detector":"mock","icao":"abd8a5","obs_id":18,"reasons":[],"score":null,"status":"warming","t":-217.8,"track_id":"abd8a5"}
+{"detector":"mock","icao":"abd8a5","obs_id":19,"reasons":[],"score":null,"status":"warming","t":-217.6,"track_id":"abd8a5"}
+{"detector":"mock","icao":"aaae1b","obs_id":20,"reasons":[],"score":null,"status":"warming","t":-216.8,"track_id":"aaae1b"}
+{"detector":"mock","icao":"aaae1b","obs_id":21,"reasons":[],"score":null,"status":"warming","t":-216.6,"track_id":"aaae1b"}
+{"detector":"mock","icao":"ab473a","obs_id":22,"reasons":[],"score":null,"status":"warming","t":-212.1,"track_id":"ab473a"}
+{"detector":"mock","icao":"ab473a","obs_id":23,"reasons":[],"score":null,"status":"warming","t":-211.9,"track_id":"ab473a"}
+{"detector":"mock","icao":"ad06f5","obs_id":24,"reasons":[],"score":null,"status":"warming","t":-211.7,"track_id":"ad06f5"}
+{"detector":"mock","icao":"ad06f5","obs_id":25,"reasons":[],"score":null,"status":"warming","t":-211.5,"track_id":"ad06f5"}
+{"detector":"mock","icao":"c03da9","obs_id":26,"reasons":[],"score":null,"status":"warming","t":-208.7,"track_id":"c03da9"}
+{"detector":"mock","icao":"c03da9","obs_id":27,"reasons":[],"score":null,"status":"warming","t":-208.5,"track_id":"c03da9"}
+{"detector":"mock","icao":"aca788","obs_id":28,"reasons":[],"score":null,"status":"warming","t":-204.8,"track_id":"aca788"}
+{"detector":"mock","icao":"aca788","obs_id":29,"reasons":[],"score":null,"status":"warming","t":-204.6,"track_id":"aca788"}
+{"detector":"mock","icao":"a92384","obs_id":30,"reasons":[],"score":null,"status":"warming","t":-202.6,"track_id":"a92384"}
+{"detector":"mock","icao":"a92384","obs_id":31,"reasons":[],"score":null,"status":"warming","t":-202.4,"track_id":"a92384"}
+{"detector":"mock","icao":"a7d6ae","obs_id":32,"reasons":[],"score":null,"status":"na","t":-202.3,"track_id":"a7d6ae"}
+{"detector":"mock","icao":"a7d6ae","obs_id":33,"reasons":[],"score":null,"status":"na","t":-202.1,"track_id":"a7d6ae"}
+{"detector":"mock","icao":"ac0bde","obs_id":34,"reasons":[],"score":null,"status":"warming","t":-201.6,"track_id":"ac0bde"}
+{"detector":"mock","icao":"ac0bde","obs_id":35,"reasons":[],"score":null,"status":"warming","t":-201.4,"track_id":"ac0bde"}
+{"detector":"mock","icao":"a29a37","obs_id":36,"reasons":[],"score":null,"status":"warming","t":-199.6,"track_id":"a29a37"}
+{"detector":"mock","icao":"a29a37","obs_id":37,"reasons":[],"score":null,"status":"warming","t":-199.4,"track_id":"a29a37"}
+{"detector":"mock","icao":"a09e5c","obs_id":38,"reasons":[],"score":null,"status":"warming","t":-195.9,"track_id":"a09e5c"}
+{"detector":"mock","icao":"a09e5c","obs_id":39,"reasons":[],"score":null,"status":"warming","t":-195.7,"track_id":"a09e5c"}
+{"detector":"mock","icao":"a46cc1","obs_id":40,"reasons":[],"score":null,"status":"warming","t":-192.6,"track_id":"a46cc1"}
+{"detector":"mock","icao":"a46cc1","obs_id":41,"reasons":[],"score":null,"status":"warming","t":-192.4,"track_id":"a46cc1"}
+{"detector":"mock","icao":"a7e509","obs_id":42,"reasons":[],"score":null,"status":"warming","t":-185.6,"track_id":"a7e509"}
+{"detector":"mock","icao":"a7e509","obs_id":43,"reasons":[],"score":null,"status":"warming","t":-185.4,"track_id":"a7e509"}
+{"detector":"mock","icao":"a10d75","obs_id":44,"reasons":[],"score":null,"status":"warming","t":-183.4,"track_id":"a10d75"}
+{"detector":"mock","icao":"a10d75","obs_id":45,"reasons":[],"score":null,"status":"warming","t":-183.2,"track_id":"a10d75"}
+{"detector":"mock","icao":"ad1927","obs_id":46,"reasons":[],"score":null,"status":"warming","t":-176.6,"track_id":"ad1927"}
+{"detector":"mock","icao":"ad1927","obs_id":47,"reasons":[],"score":null,"status":"warming","t":-176.4,"track_id":"ad1927"}
+{"detector":"mock","icao":"a588da","obs_id":48,"reasons":[],"score":null,"status":"na","t":-174.2,"track_id":"a588da"}
+{"detector":"mock","icao":"a588da","obs_id":49,"reasons":[],"score":null,"status":"na","t":-174.0,"track_id":"a588da"}
+{"detector":"mock","icao":"adaf26","obs_id":50,"reasons":[],"score":null,"status":"warming","t":-157.5,"track_id":"adaf26"}
+{"detector":"mock","icao":"adaf26","obs_id":51,"reasons":[],"score":null,"status":"warming","t":-157.3,"track_id":"adaf26"}
+{"detector":"mock","icao":"a86b87","obs_id":52,"reasons":[],"score":null,"status":"warming","t":-156.1,"track_id":"a86b87"}
+{"detector":"mock","icao":"a18195","obs_id":53,"reasons":[],"score":null,"status":"warming","t":-154.5,"track_id":"a18195"}
+{"detector":"mock","icao":"a18195","obs_id":54,"reasons":[],"score":null,"status":"warming","t":-154.3,"track_id":"a18195"}
+{"detector":"mock","icao":"a12f70","obs_id":55,"reasons":[],"score":null,"status":"warming","t":-151.1,"track_id":"a12f70"}
+{"detector":"mock","icao":"a12f70","obs_id":56,"reasons":[],"score":null,"status":"warming","t":-150.9,"track_id":"a12f70"}
+{"detector":"mock","icao":"a2e125","obs_id":57,"reasons":[],"score":null,"status":"na","t":-148.7,"track_id":"a2e125"}
+{"detector":"mock","icao":"a50126","obs_id":58,"reasons":[],"score":null,"status":"warming","t":-148.7,"track_id":"a50126"}
+{"detector":"mock","icao":"a2e125","obs_id":59,"reasons":[],"score":null,"status":"na","t":-148.5,"track_id":"a2e125"}
+{"detector":"mock","icao":"a50126","obs_id":60,"reasons":[],"score":null,"status":"warming","t":-148.5,"track_id":"a50126"}
+{"detector":"mock","icao":"a87904","obs_id":61,"reasons":[],"score":null,"status":"warming","t":-140.1,"track_id":"a87904"}
+{"detector":"mock","icao":"a87904","obs_id":62,"reasons":[],"score":null,"status":"warming","t":-139.9,"track_id":"a87904"}
+{"detector":"mock","icao":"a2e585","obs_id":63,"reasons":[],"score":null,"status":"warming","t":-139.0,"track_id":"a2e585"}
+{"detector":"mock","icao":"a2e585","obs_id":64,"reasons":[],"score":null,"status":"warming","t":-138.8,"track_id":"a2e585"}
+{"detector":"mock","icao":"a8c672","obs_id":65,"reasons":[],"score":null,"status":"warming","t":-136.2,"track_id":"a8c672"}
+{"detector":"mock","icao":"a8c672","obs_id":66,"reasons":[],"score":null,"status":"warming","t":-136.0,"track_id":"a8c672"}
+{"detector":"mock","icao":"a46d26","obs_id":67,"reasons":[],"score":null,"status":"warming","t":-128.0,"track_id":"a46d26"}
+{"detector":"mock","icao":"a46d26","obs_id":68,"reasons":[],"score":null,"status":"warming","t":-127.8,"track_id":"a46d26"}
+{"detector":"mock","icao":"adbe80","obs_id":69,"reasons":[],"score":null,"status":"warming","t":-126.9,"track_id":"adbe80"}
+{"detector":"mock","icao":"adbe80","obs_id":70,"reasons":[],"score":null,"status":"warming","t":-126.7,"track_id":"adbe80"}
+{"detector":"mock","icao":"a97e08","obs_id":71,"reasons":[],"score":null,"status":"warming","t":-125.6,"track_id":"a97e08"}
+{"detector":"mock","icao":"a97e08","obs_id":72,"reasons":[],"score":null,"status":"warming","t":-125.4,"track_id":"a97e08"}
+{"detector":"mock","icao":"a97d63","obs_id":73,"reasons":[],"score":null,"status":"na","t":-122.3,"track_id":"a97d63"}
+{"detector":"mock","icao":"a97d63","obs_id":74,"reasons":[],"score":null,"status":"na","t":-122.1,"track_id":"a97d63"}
+{"detector":"mock","icao":"a09aa4","obs_id":75,"reasons":[],"score":null,"status":"warming","t":-121.5,"track_id":"a09aa4"}
+{"detector":"mock","icao":"a09aa4","obs_id":76,"reasons":[],"score":null,"status":"warming","t":-121.3,"track_id":"a09aa4"}
+{"detector":"mock","icao":"a0bf8c","obs_id":77,"reasons":[],"score":null,"status":"warming","t":-115.0,"track_id":"a0bf8c"}
+{"detector":"mock","icao":"a0bf8c","obs_id":78,"reasons":[],"score":null,"status":"warming","t":-114.8,"track_id":"a0bf8c"}
+{"detector":"mock","icao":"ad52c2","obs_id":79,"reasons":[],"score":null,"status":"warming","t":-113.6,"track_id":"ad52c2"}
+{"detector":"mock","icao":"ad52c2","obs_id":80,"reasons":[],"score":null,"status":"warming","t":-113.4,"track_id":"ad52c2"}
+{"detector":"mock","icao":"a36afd","obs_id":81,"reasons":[],"score":null,"status":"warming","t":-106.6,"track_id":"a36afd"}
+{"detector":"mock","icao":"a36afd","obs_id":82,"reasons":[],"score":null,"status":"warming","t":-106.4,"track_id":"a36afd"}
+{"detector":"mock","icao":"add66d","obs_id":83,"reasons":[],"score":null,"status":"warming","t":-101.5,"track_id":"add66d"}
+{"detector":"mock","icao":"add66d","obs_id":84,"reasons":[],"score":null,"status":"warming","t":-101.3,"track_id":"add66d"}
+{"detector":"mock","icao":"aa4953","obs_id":85,"reasons":[],"score":null,"status":"warming","t":-96.9,"track_id":"aa4953"}
+{"detector":"mock","icao":"aa4953","obs_id":86,"reasons":[],"score":null,"status":"warming","t":-96.7,"track_id":"aa4953"}
+{"detector":"mock","icao":"a0a8df","obs_id":87,"reasons":[],"score":null,"status":"warming","t":-94.9,"track_id":"a0a8df"}
+{"detector":"mock","icao":"a0a8df","obs_id":88,"reasons":[],"score":null,"status":"warming","t":-94.7,"track_id":"a0a8df"}
+{"detector":"mock","icao":"a39b2d","obs_id":89,"reasons":[],"score":null,"status":"warming","t":-93.0,"track_id":"a39b2d"}
+{"detector":"mock","icao":"a39b2d","obs_id":90,"reasons":[],"score":null,"status":"warming","t":-92.8,"track_id":"a39b2d"}
+{"detector":"mock","icao":"a71318","obs_id":91,"reasons":[],"score":null,"status":"warming","t":-92.1,"track_id":"a71318"}
+{"detector":"mock","icao":"a71318","obs_id":92,"reasons":[],"score":null,"status":"warming","t":-91.9,"track_id":"a71318"}
+{"detector":"mock","icao":"a200df","obs_id":93,"reasons":[],"score":null,"status":"warming","t":-88.6,"track_id":"a200df"}
+{"detector":"mock","icao":"a200df","obs_id":94,"reasons":[],"score":null,"status":"warming","t":-88.4,"track_id":"a200df"}
+{"detector":"mock","icao":"acd318","obs_id":95,"reasons":[],"score":null,"status":"warming","t":-83.9,"track_id":"acd318"}
+{"detector":"mock","icao":"acd318","obs_id":96,"reasons":[],"score":null,"status":"warming","t":-83.7,"track_id":"acd318"}
+{"detector":"mock","icao":"ac3ac9","obs_id":97,"reasons":[],"score":null,"status":"warming","t":-82.6,"track_id":"ac3ac9"}
+{"detector":"mock","icao":"ac3ac9","obs_id":98,"reasons":[],"score":null,"status":"warming","t":-82.4,"track_id":"ac3ac9"}
+{"detector":"mock","icao":"acb997","obs_id":99,"reasons":[],"score":null,"status":"warming","t":-80.9,"track_id":"acb997"}
+{"detector":"mock","icao":"acb997","obs_id":100,"reasons":[],"score":null,"status":"warming","t":-80.7,"track_id":"acb997"}
+{"detector":"mock","icao":"aa2a54","obs_id":101,"reasons":[],"score":null,"status":"na","t":-57.5,"track_id":"aa2a54"}
+{"detector":"mock","icao":"aa2a54","obs_id":102,"reasons":[],"score":null,"status":"na","t":-57.3,"track_id":"aa2a54"}
+{"detector":"mock","icao":"accc81","obs_id":103,"reasons":[],"score":null,"status":"warming","t":-56.8,"track_id":"accc81"}
+{"detector":"mock","icao":"accc81","obs_id":104,"reasons":[],"score":null,"status":"warming","t":-56.6,"track_id":"accc81"}
+{"detector":"mock","icao":"a85444","obs_id":105,"reasons":[],"score":null,"status":"warming","t":-53.6,"track_id":"a85444"}
+{"detector":"mock","icao":"a0b883","obs_id":106,"reasons":[],"score":null,"status":"warming","t":-53.5,"track_id":"a0b883"}
+{"detector":"mock","icao":"a85444","obs_id":107,"reasons":[],"score":null,"status":"warming","t":-53.4,"track_id":"a85444"}
+{"detector":"mock","icao":"a0b883","obs_id":108,"reasons":[],"score":null,"status":"warming","t":-53.3,"track_id":"a0b883"}
+{"detector":"mock","icao":"a72b40","obs_id":109,"reasons":[],"score":null,"status":"warming","t":-52.8,"track_id":"a72b40"}
+{"detector":"mock","icao":"a72b40","obs_id":110,"reasons":[],"score":null,"status":"warming","t":-52.6,"track_id":"a72b40"}
+{"detector":"mock","icao":"a07311","obs_id":111,"reasons":[],"score":null,"status":"warming","t":-51.6,"track_id":"a07311"}
+{"detector":"mock","icao":"a07311","obs_id":112,"reasons":[],"score":null,"status":"warming","t":-51.4,"track_id":"a07311"}
+{"detector":"mock","icao":"a8543a","obs_id":113,"reasons":[],"score":null,"status":"warming","t":-49.4,"track_id":"a8543a"}
+{"detector":"mock","icao":"a8543a","obs_id":114,"reasons":[],"score":null,"status":"warming","t":-49.2,"track_id":"a8543a"}
+{"detector":"mock","icao":"a46bbe","obs_id":115,"reasons":[],"score":null,"status":"warming","t":-48.6,"track_id":"a46bbe"}
+{"detector":"mock","icao":"a46bbe","obs_id":116,"reasons":[],"score":null,"status":"warming","t":-48.4,"track_id":"a46bbe"}
+{"detector":"mock","icao":"a0a545","obs_id":117,"reasons":[],"score":null,"status":"warming","t":-46.6,"track_id":"a0a545"}
+{"detector":"mock","icao":"a0a545","obs_id":118,"reasons":[],"score":null,"status":"warming","t":-46.4,"track_id":"a0a545"}
+{"detector":"mock","icao":"ad071d","obs_id":119,"reasons":[],"score":null,"status":"warming","t":-45.2,"track_id":"ad071d"}
+{"detector":"mock","icao":"ad071d","obs_id":120,"reasons":[],"score":null,"status":"warming","t":-45.0,"track_id":"ad071d"}
+{"detector":"mock","icao":"a533bd","obs_id":121,"reasons":[],"score":null,"status":"warming","t":-44.3,"track_id":"a533bd"}
+{"detector":"mock","icao":"a0b883","obs_id":122,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.538}],"score":0.462,"status":"ok","t":-43.3,"track_id":"a0b883"}
+{"detector":"mock","icao":"a0b883","obs_id":123,"reasons":[],"score":null,"status":"error","t":-43.1,"track_id":"a0b883"}
+{"detector":"mock","icao":"a3c847","obs_id":124,"reasons":[],"score":null,"status":"warming","t":-42.0,"track_id":"a3c847"}
+{"detector":"mock","icao":"a3c847","obs_id":125,"reasons":[],"score":null,"status":"warming","t":-41.8,"track_id":"a3c847"}
+{"detector":"mock","icao":"ac3ee9","obs_id":126,"reasons":[],"score":null,"status":"warming","t":-41.8,"track_id":"ac3ee9"}
+{"detector":"mock","icao":"ac3ee9","obs_id":127,"reasons":[],"score":null,"status":"warming","t":-41.6,"track_id":"ac3ee9"}
+{"detector":"mock","icao":"a349a6","obs_id":128,"reasons":[],"score":null,"status":"na","t":-40.1,"track_id":"a349a6"}
+{"detector":"mock","icao":"ac4cd4","obs_id":129,"reasons":[],"score":null,"status":"warming","t":-40.0,"track_id":"ac4cd4"}
+{"detector":"mock","icao":"ad8769","obs_id":130,"reasons":[],"score":null,"status":"na","t":-40.0,"track_id":"ad8769"}
+{"detector":"mock","icao":"a349a6","obs_id":131,"reasons":[],"score":null,"status":"na","t":-39.9,"track_id":"a349a6"}
+{"detector":"mock","icao":"ac4cd4","obs_id":132,"reasons":[],"score":null,"status":"warming","t":-39.8,"track_id":"ac4cd4"}
+{"detector":"mock","icao":"a56dcf","obs_id":133,"reasons":[],"score":null,"status":"warming","t":-39.6,"track_id":"a56dcf"}
+{"detector":"mock","icao":"a4ba05","obs_id":134,"reasons":[],"score":null,"status":"warming","t":-39.5,"track_id":"a4ba05"}
+{"detector":"mock","icao":"a56dcf","obs_id":135,"reasons":[],"score":null,"status":"warming","t":-39.4,"track_id":"a56dcf"}
+{"detector":"mock","icao":"a4ba05","obs_id":136,"reasons":[],"score":null,"status":"warming","t":-39.3,"track_id":"a4ba05"}
+{"detector":"mock","icao":"a0b821","obs_id":137,"reasons":[],"score":null,"status":"warming","t":-38.8,"track_id":"a0b821"}
+{"detector":"mock","icao":"abb507","obs_id":138,"reasons":[],"score":null,"status":"warming","t":-38.7,"track_id":"abb507"}
+{"detector":"mock","icao":"a0b821","obs_id":139,"reasons":[],"score":null,"status":"warming","t":-38.6,"track_id":"a0b821"}
+{"detector":"mock","icao":"a3a0ca","obs_id":140,"reasons":[],"score":null,"status":"warming","t":-38.6,"track_id":"a3a0ca"}
+{"detector":"mock","icao":"abb507","obs_id":141,"reasons":[],"score":null,"status":"warming","t":-38.5,"track_id":"abb507"}
+{"detector":"mock","icao":"a46d4e","obs_id":142,"reasons":[],"score":null,"status":"na","t":-36.6,"track_id":"a46d4e"}
+{"detector":"mock","icao":"a46d4e","obs_id":143,"reasons":[],"score":null,"status":"na","t":-36.4,"track_id":"a46d4e"}
+{"detector":"mock","icao":"a4ea67","obs_id":144,"reasons":[],"score":null,"status":"warming","t":-29.0,"track_id":"a4ea67"}
+{"detector":"mock","icao":"a4ea67","obs_id":145,"reasons":[],"score":null,"status":"warming","t":-28.8,"track_id":"a4ea67"}
+{"detector":"mock","icao":"ad4105","obs_id":146,"reasons":[],"score":null,"status":"warming","t":-27.5,"track_id":"ad4105"}
+{"detector":"mock","icao":"ad4105","obs_id":147,"reasons":[],"score":null,"status":"warming","t":-27.3,"track_id":"ad4105"}
+{"detector":"mock","icao":"a4ea67","obs_id":148,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.429}],"score":0.571,"status":"ok","t":-24.2,"track_id":"a4ea67"}
+{"detector":"mock","icao":"a6eb1e","obs_id":149,"reasons":[],"score":null,"status":"warming","t":-24.2,"track_id":"a6eb1e"}
+{"detector":"mock","icao":"a70b2f","obs_id":150,"reasons":[],"score":null,"status":"warming","t":-24.1,"track_id":"a70b2f"}
+{"detector":"mock","icao":"a4ea67","obs_id":151,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.533}],"score":0.467,"status":"ok","t":-24.0,"track_id":"a4ea67"}
+{"detector":"mock","icao":"a6eb1e","obs_id":152,"reasons":[],"score":null,"status":"warming","t":-24.0,"track_id":"a6eb1e"}
+{"detector":"mock","icao":"a70b2f","obs_id":153,"reasons":[],"score":null,"status":"warming","t":-23.9,"track_id":"a70b2f"}
+{"detector":"mock","icao":"a4d27c","obs_id":154,"reasons":[],"score":null,"status":"warming","t":-23.1,"track_id":"a4d27c"}
+{"detector":"mock","icao":"a4d27c","obs_id":155,"reasons":[],"score":null,"status":"warming","t":-22.9,"track_id":"a4d27c"}
+{"detector":"mock","icao":"ac90a0","obs_id":156,"reasons":[],"score":null,"status":"warming","t":-21.8,"track_id":"ac90a0"}
+{"detector":"mock","icao":"ac90a0","obs_id":157,"reasons":[],"score":null,"status":"warming","t":-21.6,"track_id":"ac90a0"}
+{"detector":"mock","icao":"a1c39a","obs_id":158,"reasons":[],"score":null,"status":"warming","t":-21.3,"track_id":"a1c39a"}
+{"detector":"mock","icao":"abf8e0","obs_id":159,"reasons":[],"score":null,"status":"warming","t":-20.3,"track_id":"abf8e0"}
+{"detector":"mock","icao":"a91c89","obs_id":160,"reasons":[],"score":null,"status":"warming","t":-20.1,"track_id":"a91c89"}
+{"detector":"mock","icao":"abf8e0","obs_id":161,"reasons":[],"score":null,"status":"warming","t":-20.1,"track_id":"abf8e0"}
+{"detector":"mock","icao":"a91c89","obs_id":162,"reasons":[],"score":null,"status":"warming","t":-19.9,"track_id":"a91c89"}
+{"detector":"mock","icao":"a105bc","obs_id":163,"reasons":[],"score":null,"status":"warming","t":-19.8,"track_id":"a105bc"}
+{"detector":"mock","icao":"a460d1","obs_id":164,"reasons":[],"score":null,"status":"warming","t":-19.8,"track_id":"a460d1"}
+{"detector":"mock","icao":"a105bc","obs_id":165,"reasons":[],"score":null,"status":"warming","t":-19.6,"track_id":"a105bc"}
+{"detector":"mock","icao":"a460d1","obs_id":166,"reasons":[],"score":null,"status":"warming","t":-19.6,"track_id":"a460d1"}
+{"detector":"mock","icao":"ad08bd","obs_id":167,"reasons":[],"score":null,"status":"warming","t":-19.5,"track_id":"ad08bd"}
+{"detector":"mock","icao":"a5127c","obs_id":168,"reasons":[],"score":null,"status":"warming","t":-19.2,"track_id":"a5127c"}
+{"detector":"mock","icao":"a77687","obs_id":169,"reasons":[],"score":null,"status":"warming","t":-18.7,"track_id":"a77687"}
+{"detector":"mock","icao":"a77687","obs_id":170,"reasons":[],"score":null,"status":"warming","t":-18.5,"track_id":"a77687"}
+{"detector":"mock","icao":"a7619b","obs_id":171,"reasons":[],"score":null,"status":"warming","t":-17.0,"track_id":"a7619b"}
+{"detector":"mock","icao":"a7619b","obs_id":172,"reasons":[],"score":null,"status":"warming","t":-16.8,"track_id":"a7619b"}
+{"detector":"mock","icao":"a5d1b9","obs_id":173,"reasons":[],"score":null,"status":"warming","t":-16.7,"track_id":"a5d1b9"}
+{"detector":"mock","icao":"a19b18","obs_id":174,"reasons":[],"score":null,"status":"warming","t":-16.4,"track_id":"a19b18"}
+{"detector":"mock","icao":"a88cbf","obs_id":175,"reasons":[],"score":null,"status":"warming","t":-16.3,"track_id":"a88cbf"}
+{"detector":"mock","icao":"a95d96","obs_id":176,"reasons":[],"score":null,"status":"warming","t":-16.2,"track_id":"a95d96"}
+{"detector":"mock","icao":"a88cbf","obs_id":177,"reasons":[],"score":null,"status":"warming","t":-16.1,"track_id":"a88cbf"}
+{"detector":"mock","icao":"a70b2f","obs_id":178,"reasons":[],"score":0.715,"status":"ok","t":-15.5,"track_id":"a70b2f"}
+{"detector":"mock","icao":"a70b2f","obs_id":179,"reasons":[],"score":0.814,"status":"ok","t":-15.3,"track_id":"a70b2f"}
+{"detector":"mock","icao":"ac36ef","obs_id":180,"reasons":[],"score":null,"status":"warming","t":-15.3,"track_id":"ac36ef"}
+{"detector":"mock","icao":"a85d00","obs_id":181,"reasons":[],"score":null,"status":"warming","t":-14.2,"track_id":"a85d00"}
+{"detector":"mock","icao":"a85d00","obs_id":182,"reasons":[],"score":null,"status":"warming","t":-14.0,"track_id":"a85d00"}
+{"detector":"mock","icao":"aa2a54","obs_id":183,"reasons":[],"score":null,"status":"na","t":-13.3,"track_id":"aa2a54"}
+{"detector":"mock","icao":"abadf9","obs_id":184,"reasons":[],"score":null,"status":"warming","t":-13.0,"track_id":"abadf9"}
+{"detector":"mock","icao":"abe65a","obs_id":185,"reasons":[],"score":null,"status":"na","t":-12.0,"track_id":"abe65a"}
+{"detector":"mock","icao":"a6eb1e","obs_id":186,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.408}],"score":0.592,"status":"ok","t":-11.9,"track_id":"a6eb1e"}
+{"detector":"mock","icao":"abe65a","obs_id":187,"reasons":[],"score":null,"status":"na","t":-11.8,"track_id":"abe65a"}
+{"detector":"mock","icao":"a12f73","obs_id":188,"reasons":[],"score":null,"status":"warming","t":-11.4,"track_id":"a12f73"}
+{"detector":"mock","icao":"a12f73","obs_id":189,"reasons":[],"score":null,"status":"warming","t":-11.2,"track_id":"a12f73"}
+{"detector":"mock","icao":"a85d00","obs_id":190,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.507}],"score":0.493,"status":"ok","t":-11.1,"track_id":"a85d00"}
+{"detector":"mock","icao":"a85d00","obs_id":191,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.425}],"score":0.575,"status":"ok","t":-10.9,"track_id":"a85d00"}
+{"detector":"mock","icao":"acbaeb","obs_id":192,"reasons":[],"score":null,"status":"warming","t":-10.8,"track_id":"acbaeb"}
+{"detector":"mock","icao":"acbaeb","obs_id":193,"reasons":[],"score":null,"status":"warming","t":-10.6,"track_id":"acbaeb"}
+{"detector":"mock","icao":"a91c89","obs_id":194,"reasons":[],"score":0.706,"status":"ok","t":-10.1,"track_id":"a91c89"}
+{"detector":"mock","icao":"aa39fd","obs_id":195,"reasons":[],"score":null,"status":"warming","t":-9.6,"track_id":"aa39fd"}
+{"detector":"mock","icao":"aa39fd","obs_id":196,"reasons":[],"score":null,"status":"warming","t":-9.4,"track_id":"aa39fd"}
+{"detector":"mock","icao":"ac09c2","obs_id":197,"reasons":[],"score":null,"status":"warming","t":-8.9,"track_id":"ac09c2"}
+{"detector":"mock","icao":"ac09c2","obs_id":198,"reasons":[],"score":null,"status":"warming","t":-8.7,"track_id":"ac09c2"}
+{"detector":"mock","icao":"a6e767","obs_id":199,"reasons":[],"score":null,"status":"warming","t":-8.2,"track_id":"a6e767"}
+{"detector":"mock","icao":"a8bcdd","obs_id":200,"reasons":[],"score":null,"status":"warming","t":-8.1,"track_id":"a8bcdd"}
+{"detector":"mock","icao":"a8bcdd","obs_id":201,"reasons":[],"score":null,"status":"warming","t":-7.9,"track_id":"a8bcdd"}
+{"detector":"mock","icao":"a927d8","obs_id":202,"reasons":[],"score":null,"status":"warming","t":-7.5,"track_id":"a927d8"}
+{"detector":"mock","icao":"ac0aac","obs_id":203,"reasons":[],"score":null,"status":"warming","t":-7.5,"track_id":"ac0aac"}
+{"detector":"mock","icao":"a927d8","obs_id":204,"reasons":[],"score":null,"status":"warming","t":-7.3,"track_id":"a927d8"}
+{"detector":"mock","icao":"a3b87f","obs_id":205,"reasons":[],"score":null,"status":"na","t":-6.7,"track_id":"a3b87f"}
+{"detector":"mock","icao":"a54cbc","obs_id":206,"reasons":[],"score":null,"status":"na","t":-6.6,"track_id":"a54cbc"}
+{"detector":"mock","icao":"ad94ee","obs_id":207,"reasons":[],"score":null,"status":"warming","t":-6.6,"track_id":"ad94ee"}
+{"detector":"mock","icao":"a1babb","obs_id":208,"reasons":[],"score":null,"status":"na","t":-6.2,"track_id":"a1babb"}
+{"detector":"mock","icao":"a1babb","obs_id":209,"reasons":[],"score":null,"status":"na","t":-6.0,"track_id":"a1babb"}
+{"detector":"mock","icao":"adf992","obs_id":210,"reasons":[],"score":null,"status":"warming","t":-5.8,"track_id":"adf992"}
+{"detector":"mock","icao":"a0e5d7","obs_id":211,"reasons":[],"score":null,"status":"warming","t":-5.7,"track_id":"a0e5d7"}
+{"detector":"mock","icao":"a675e8","obs_id":212,"reasons":[],"score":null,"status":"warming","t":-5.5,"track_id":"a675e8"}
+{"detector":"mock","icao":"a77687","obs_id":213,"reasons":[],"score":1.0,"status":"ok","t":-5.3,"track_id":"a77687"}
+{"detector":"mock","icao":"a03618","obs_id":214,"reasons":[],"score":null,"status":"warming","t":-5.1,"track_id":"a03618"}
+{"detector":"mock","icao":"a3649b","obs_id":215,"reasons":[],"score":null,"status":"warming","t":-5.1,"track_id":"a3649b"}
+{"detector":"mock","icao":"a76cc0","obs_id":216,"reasons":[],"score":null,"status":"warming","t":-5.1,"track_id":"a76cc0"}
+{"detector":"mock","icao":"a77687","obs_id":217,"reasons":[],"score":1.0,"status":"ok","t":-5.1,"track_id":"a77687"}
+{"detector":"mock","icao":"adb653","obs_id":218,"reasons":[],"score":null,"status":"warming","t":-5.0,"track_id":"adb653"}
+{"detector":"mock","icao":"a03618","obs_id":219,"reasons":[],"score":null,"status":"warming","t":-4.9,"track_id":"a03618"}
+{"detector":"mock","icao":"a04641","obs_id":220,"reasons":[],"score":null,"status":"warming","t":-4.9,"track_id":"a04641"}
+{"detector":"mock","icao":"a3649b","obs_id":221,"reasons":[],"score":null,"status":"warming","t":-4.9,"track_id":"a3649b"}
+{"detector":"mock","icao":"aa9a93","obs_id":222,"reasons":[],"score":null,"status":"warming","t":-4.9,"track_id":"aa9a93"}
+{"detector":"mock","icao":"ac48f2","obs_id":223,"reasons":[],"score":null,"status":"warming","t":-4.9,"track_id":"ac48f2"}
+{"detector":"mock","icao":"a0103b","obs_id":224,"reasons":[],"score":null,"status":"warming","t":-4.8,"track_id":"a0103b"}
+{"detector":"mock","icao":"ac90a0","obs_id":225,"reasons":[],"score":0.616,"status":"ok","t":-4.3,"track_id":"ac90a0"}
+{"detector":"mock","icao":"a46bbe","obs_id":226,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.437}],"score":0.563,"status":"ok","t":-4.2,"track_id":"a46bbe"}
+{"detector":"mock","icao":"aa486f","obs_id":227,"reasons":[],"score":null,"status":"warming","t":-4.2,"track_id":"aa486f"}
+{"detector":"mock","icao":"aa486f","obs_id":228,"reasons":[],"score":null,"status":"warming","t":-4.2,"track_id":"aa486f"}
+{"detector":"mock","icao":"adb653","obs_id":229,"reasons":[],"score":null,"status":"warming","t":-4.2,"track_id":"adb653"}
+{"detector":"mock","icao":"ac90a0","obs_id":230,"reasons":[],"score":0.627,"status":"ok","t":-4.1,"track_id":"ac90a0"}
+{"detector":"mock","icao":"a0e5d7","obs_id":231,"reasons":[],"score":null,"status":"warming","t":-4.0,"track_id":"a0e5d7"}
+{"detector":"mock","icao":"a46bbe","obs_id":232,"reasons":[],"score":0.626,"status":"ok","t":-4.0,"track_id":"a46bbe"}
+{"detector":"mock","icao":"aa486f","obs_id":233,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.52}],"score":0.48,"status":"ok","t":-4.0,"track_id":"aa486f"}
+{"detector":"mock","icao":"aa486f","obs_id":234,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.499}],"score":0.501,"status":"ok","t":-4.0,"track_id":"aa486f"}
+{"detector":"mock","icao":"a16ec2","obs_id":235,"reasons":[],"score":null,"status":"warming","t":-3.9,"track_id":"a16ec2"}
+{"detector":"mock","icao":"a6b833","obs_id":236,"reasons":[],"score":null,"status":"warming","t":-3.7,"track_id":"a6b833"}
+{"detector":"mock","icao":"a094e5","obs_id":237,"reasons":[],"score":null,"status":"warming","t":-3.5,"track_id":"a094e5"}
+{"detector":"mock","icao":"ad5a7f","obs_id":238,"reasons":[],"score":null,"status":"na","t":-3.4,"track_id":"ad5a7f"}
+{"detector":"mock","icao":"a03067","obs_id":239,"reasons":[],"score":null,"status":"warming","t":-3.3,"track_id":"a03067"}
+{"detector":"mock","icao":"a434f9","obs_id":240,"reasons":[],"score":null,"status":"warming","t":-3.3,"track_id":"a434f9"}
+{"detector":"mock","icao":"ab7d44","obs_id":241,"reasons":[],"score":null,"status":"warming","t":-3.3,"track_id":"ab7d44"}
+{"detector":"mock","icao":"ad5a7f","obs_id":242,"reasons":[],"score":null,"status":"na","t":-3.2,"track_id":"ad5a7f"}
+{"detector":"mock","icao":"abe09a","obs_id":243,"reasons":[],"score":null,"status":"warming","t":-3.0,"track_id":"abe09a"}
+{"detector":"mock","icao":"abb5bf","obs_id":244,"reasons":[],"score":null,"status":"warming","t":-2.9,"track_id":"abb5bf"}
+{"detector":"mock","icao":"aa39fd","obs_id":245,"reasons":[],"score":0.679,"status":"ok","t":-2.8,"track_id":"aa39fd"}
+{"detector":"mock","icao":"abe09a","obs_id":246,"reasons":[],"score":null,"status":"warming","t":-2.8,"track_id":"abe09a"}
+{"detector":"mock","icao":"abe4db","obs_id":247,"reasons":[],"score":null,"status":"warming","t":-2.8,"track_id":"abe4db"}
+{"detector":"mock","icao":"a21f57","obs_id":248,"reasons":[],"score":null,"status":"warming","t":-2.7,"track_id":"a21f57"}
+{"detector":"mock","icao":"a8b22f","obs_id":249,"reasons":[],"score":null,"status":"warming","t":-2.6,"track_id":"a8b22f"}
+{"detector":"mock","icao":"ac48d3","obs_id":250,"reasons":[],"score":null,"status":"warming","t":-2.4,"track_id":"ac48d3"}
+{"detector":"mock","icao":"a76668","obs_id":251,"reasons":[],"score":null,"status":"warming","t":-2.3,"track_id":"a76668"}
+{"detector":"mock","icao":"a1b4e1","obs_id":252,"reasons":[],"score":null,"status":"warming","t":-2.1,"track_id":"a1b4e1"}
+{"detector":"mock","icao":"a65019","obs_id":253,"reasons":[],"score":null,"status":"warming","t":-2.1,"track_id":"a65019"}
+{"detector":"mock","icao":"a63a43","obs_id":254,"reasons":[],"score":null,"status":"warming","t":-2.0,"track_id":"a63a43"}
+{"detector":"mock","icao":"a1b4e1","obs_id":255,"reasons":[],"score":null,"status":"warming","t":-1.9,"track_id":"a1b4e1"}
+{"detector":"mock","icao":"a39630","obs_id":256,"reasons":[],"score":null,"status":"warming","t":-1.9,"track_id":"a39630"}
+{"detector":"mock","icao":"a4cc98","obs_id":257,"reasons":[],"score":null,"status":"warming","t":-1.9,"track_id":"a4cc98"}
+{"detector":"mock","icao":"a65019","obs_id":258,"reasons":[],"score":null,"status":"warming","t":-1.9,"track_id":"a65019"}
+{"detector":"mock","icao":"a123e2","obs_id":259,"reasons":[],"score":null,"status":"na","t":-1.8,"track_id":"a123e2"}
+{"detector":"mock","icao":"a59b5e","obs_id":260,"reasons":[],"score":null,"status":"warming","t":-1.8,"track_id":"a59b5e"}
+{"detector":"mock","icao":"a5d1b9","obs_id":261,"reasons":[],"score":null,"status":"warming","t":-1.8,"track_id":"a5d1b9"}
+{"detector":"mock","icao":"a4cc98","obs_id":262,"reasons":[],"score":null,"status":"warming","t":-1.7,"track_id":"a4cc98"}
+{"detector":"mock","icao":"a4cc98","obs_id":263,"reasons":[],"score":1.0,"status":"ok","t":-1.7,"track_id":"a4cc98"}
+{"detector":"mock","icao":"a123e2","obs_id":264,"reasons":[],"score":null,"status":"na","t":-1.6,"track_id":"a123e2"}
+{"detector":"mock","icao":"acaae3","obs_id":265,"reasons":[],"score":null,"status":"warming","t":-1.5,"track_id":"acaae3"}
+{"detector":"mock","icao":"a19b18","obs_id":266,"reasons":[],"score":null,"status":"warming","t":-1.3,"track_id":"a19b18"}
+{"detector":"mock","icao":"a2415a","obs_id":267,"reasons":[],"score":null,"status":"warming","t":-1.3,"track_id":"a2415a"}
+{"detector":"mock","icao":"a7598c","obs_id":268,"reasons":[],"score":null,"status":"warming","t":-1.3,"track_id":"a7598c"}
+{"detector":"mock","icao":"acaae3","obs_id":269,"reasons":[],"score":null,"status":"warming","t":-1.3,"track_id":"acaae3"}
+{"detector":"mock","icao":"adfbe0","obs_id":270,"reasons":[],"score":null,"status":"warming","t":-1.3,"track_id":"adfbe0"}
+{"detector":"mock","icao":"a33734","obs_id":271,"reasons":[],"score":null,"status":"warming","t":-1.2,"track_id":"a33734"}
+{"detector":"mock","icao":"a6f9fa","obs_id":272,"reasons":[],"score":null,"status":"warming","t":-1.2,"track_id":"a6f9fa"}
+{"detector":"mock","icao":"a95d96","obs_id":273,"reasons":[],"score":null,"status":"warming","t":-1.2,"track_id":"a95d96"}
+{"detector":"mock","icao":"ac121a","obs_id":274,"reasons":[],"score":null,"status":"warming","t":-1.2,"track_id":"ac121a"}
+{"detector":"mock","icao":"ac929c","obs_id":275,"reasons":[],"score":null,"status":"warming","t":-1.2,"track_id":"ac929c"}
+{"detector":"mock","icao":"a05dba","obs_id":276,"reasons":[],"score":null,"status":"na","t":-1.1,"track_id":"a05dba"}
+{"detector":"mock","icao":"a0a80e","obs_id":277,"reasons":[],"score":null,"status":"warming","t":-1.1,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a690fb","obs_id":278,"reasons":[],"score":null,"status":"warming","t":-1.1,"track_id":"a690fb"}
+{"detector":"mock","icao":"ab7d44","obs_id":279,"reasons":[],"score":null,"status":"warming","t":-1.1,"track_id":"ab7d44"}
+{"detector":"mock","icao":"abe4db","obs_id":280,"reasons":[],"score":null,"status":"warming","t":-1.1,"track_id":"abe4db"}
+{"detector":"mock","icao":"71bc20","obs_id":281,"reasons":[],"score":null,"status":"warming","t":-1.0,"track_id":"71bc20"}
+{"detector":"mock","icao":"a16ec2","obs_id":282,"reasons":[],"score":null,"status":"warming","t":-1.0,"track_id":"a16ec2"}
+{"detector":"mock","icao":"a63df3","obs_id":283,"reasons":[],"score":null,"status":"warming","t":-1.0,"track_id":"a63df3"}
+{"detector":"mock","icao":"a954cc","obs_id":284,"reasons":[],"score":null,"status":"warming","t":-1.0,"track_id":"a954cc"}
+{"detector":"mock","icao":"a954cc","obs_id":285,"reasons":[],"score":null,"status":"warming","t":-1.0,"track_id":"a954cc"}
+{"detector":"mock","icao":"abadf9","obs_id":286,"reasons":[],"score":null,"status":"warming","t":-1.0,"track_id":"abadf9"}
+{"detector":"mock","icao":"ac1cac","obs_id":287,"reasons":[],"score":null,"status":"warming","t":-1.0,"track_id":"ac1cac"}
+{"detector":"mock","icao":"a4945f","obs_id":288,"reasons":[],"score":null,"status":"warming","t":-0.9,"track_id":"a4945f"}
+{"detector":"mock","icao":"a0b821","obs_id":289,"reasons":[],"score":0.716,"status":"ok","t":-0.8,"track_id":"a0b821"}
+{"detector":"mock","icao":"a63df3","obs_id":290,"reasons":[],"score":null,"status":"warming","t":-0.8,"track_id":"a63df3"}
+{"detector":"mock","icao":"a5cf41","obs_id":291,"reasons":[],"score":null,"status":"warming","t":-0.7,"track_id":"a5cf41"}
+{"detector":"mock","icao":"ad5a7f","obs_id":292,"reasons":[],"score":null,"status":"na","t":-0.7,"track_id":"ad5a7f"}
+{"detector":"mock","icao":"a1c39a","obs_id":293,"reasons":[],"score":null,"status":"warming","t":-0.6,"track_id":"a1c39a"}
+{"detector":"mock","icao":"a690fb","obs_id":294,"reasons":[],"score":null,"status":"warming","t":-0.6,"track_id":"a690fb"}
+{"detector":"mock","icao":"a999d6","obs_id":295,"reasons":[],"score":null,"status":"na","t":-0.6,"track_id":"a999d6"}
+{"detector":"mock","icao":"aa8311","obs_id":296,"reasons":[],"score":null,"status":"warming","t":-0.6,"track_id":"aa8311"}
+{"detector":"mock","icao":"adf993","obs_id":297,"reasons":[],"score":null,"status":"warming","t":-0.6,"track_id":"adf993"}
+{"detector":"mock","icao":"adfbde","obs_id":298,"reasons":[],"score":null,"status":"warming","t":-0.6,"track_id":"adfbde"}
+{"detector":"mock","icao":"a05f92","obs_id":299,"reasons":[],"score":null,"status":"na","t":-0.5,"track_id":"a05f92"}
+{"detector":"mock","icao":"a05f92","obs_id":300,"reasons":[],"score":null,"status":"na","t":-0.5,"track_id":"a05f92"}
+{"detector":"mock","icao":"a16ff1","obs_id":301,"reasons":[],"score":null,"status":"warming","t":-0.5,"track_id":"a16ff1"}
+{"detector":"mock","icao":"a22ac6","obs_id":302,"reasons":[],"score":null,"status":"warming","t":-0.5,"track_id":"a22ac6"}
+{"detector":"mock","icao":"a2ffcb","obs_id":303,"reasons":[],"score":null,"status":"warming","t":-0.5,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a2ffcb","obs_id":304,"reasons":[],"score":null,"status":"warming","t":-0.5,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a46d3c","obs_id":305,"reasons":[],"score":null,"status":"na","t":-0.5,"track_id":"a46d3c"}
+{"detector":"mock","icao":"a46d3c","obs_id":306,"reasons":[],"score":null,"status":"na","t":-0.5,"track_id":"a46d3c"}
+{"detector":"mock","icao":"a56dcf","obs_id":307,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.465}],"score":0.535,"status":"ok","t":-0.5,"track_id":"a56dcf"}
+{"detector":"mock","icao":"abe65a","obs_id":308,"reasons":[],"score":null,"status":"na","t":-0.5,"track_id":"abe65a"}
+{"detector":"mock","icao":"adf994","obs_id":309,"reasons":[],"score":null,"status":"warming","t":-0.5,"track_id":"adf994"}
+{"detector":"mock","icao":"a12f73","obs_id":310,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.432}],"score":0.568,"status":"ok","t":-0.4,"track_id":"a12f73"}
+{"detector":"mock","icao":"a14d7a","obs_id":311,"reasons":[],"score":null,"status":"warming","t":-0.4,"track_id":"a14d7a"}
+{"detector":"mock","icao":"a21729","obs_id":312,"reasons":[],"score":null,"status":"warming","t":-0.4,"track_id":"a21729"}
+{"detector":"mock","icao":"a3aca6","obs_id":313,"reasons":[],"score":null,"status":"warming","t":-0.4,"track_id":"a3aca6"}
+{"detector":"mock","icao":"a54cbc","obs_id":314,"reasons":[],"score":null,"status":"na","t":-0.4,"track_id":"a54cbc"}
+{"detector":"mock","icao":"a5cf41","obs_id":315,"reasons":[],"score":null,"status":"warming","t":-0.4,"track_id":"a5cf41"}
+{"detector":"mock","icao":"a65019","obs_id":316,"reasons":[],"score":0.718,"status":"ok","t":-0.4,"track_id":"a65019"}
+{"detector":"mock","icao":"a6e767","obs_id":317,"reasons":[],"score":null,"status":"warming","t":-0.4,"track_id":"a6e767"}
+{"detector":"mock","icao":"ac6fa4","obs_id":318,"reasons":[],"score":null,"status":"warming","t":-0.4,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"ace621","obs_id":319,"reasons":[],"score":null,"status":"warming","t":-0.4,"track_id":"ace621"}
+{"detector":"mock","icao":"adfbdf","obs_id":320,"reasons":[],"score":null,"status":"warming","t":-0.4,"track_id":"adfbdf"}
+{"detector":"mock","icao":"a0036b","obs_id":321,"reasons":[],"score":null,"status":"warming","t":-0.3,"track_id":"a0036b"}
+{"detector":"mock","icao":"a123e2","obs_id":322,"reasons":[],"score":null,"status":"na","t":-0.3,"track_id":"a123e2"}
+{"detector":"mock","icao":"a29dee","obs_id":323,"reasons":[],"score":null,"status":"na","t":-0.3,"track_id":"a29dee"}
+{"detector":"mock","icao":"a62800","obs_id":324,"reasons":[],"score":null,"status":"warming","t":-0.3,"track_id":"a62800"}
+{"detector":"mock","icao":"a62800","obs_id":325,"reasons":[],"score":null,"status":"warming","t":-0.3,"track_id":"a62800"}
+{"detector":"mock","icao":"a88cbc","obs_id":326,"reasons":[],"score":null,"status":"warming","t":-0.3,"track_id":"a88cbc"}
+{"detector":"mock","icao":"aa7abd","obs_id":327,"reasons":[],"score":null,"status":"warming","t":-0.3,"track_id":"aa7abd"}
+{"detector":"mock","icao":"aa7abd","obs_id":328,"reasons":[],"score":null,"status":"warming","t":-0.3,"track_id":"aa7abd"}
+{"detector":"mock","icao":"abd9d7","obs_id":329,"reasons":[],"score":null,"status":"na","t":-0.3,"track_id":"abd9d7"}
+{"detector":"mock","icao":"abf8e0","obs_id":330,"reasons":[],"score":0.952,"status":"ok","t":-0.3,"track_id":"abf8e0"}
+{"detector":"mock","icao":"abfe42","obs_id":331,"reasons":[],"score":null,"status":"warming","t":-0.3,"track_id":"abfe42"}
+{"detector":"mock","icao":"ac09c2","obs_id":332,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.431}],"score":0.569,"status":"ok","t":-0.3,"track_id":"ac09c2"}
+{"detector":"mock","icao":"ac1cac","obs_id":333,"reasons":[],"score":null,"status":"warming","t":-0.3,"track_id":"ac1cac"}
+{"detector":"mock","icao":"ac8009","obs_id":334,"reasons":[],"score":null,"status":"warming","t":-0.3,"track_id":"ac8009"}
+{"detector":"mock","icao":"adf994","obs_id":335,"reasons":[],"score":null,"status":"warming","t":-0.3,"track_id":"adf994"}
+{"detector":"mock","icao":"adfbdd","obs_id":336,"reasons":[],"score":null,"status":"warming","t":-0.3,"track_id":"adfbdd"}
+{"detector":"mock","icao":"a03067","obs_id":337,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"a03067"}
+{"detector":"mock","icao":"a07f75","obs_id":338,"reasons":[],"score":null,"status":"na","t":-0.2,"track_id":"a07f75"}
+{"detector":"mock","icao":"a07f75","obs_id":339,"reasons":[],"score":null,"status":"na","t":-0.2,"track_id":"a07f75"}
+{"detector":"mock","icao":"a172f8","obs_id":340,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"a172f8"}
+{"detector":"mock","icao":"a172f8","obs_id":341,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"a172f8"}
+{"detector":"mock","icao":"a18b38","obs_id":342,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"a18b38"}
+{"detector":"mock","icao":"a31a96","obs_id":343,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"a31a96"}
+{"detector":"mock","icao":"a31a96","obs_id":344,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"a31a96"}
+{"detector":"mock","icao":"a43b5a","obs_id":345,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a6d88b","obs_id":346,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"a6d88b"}
+{"detector":"mock","icao":"a806e0","obs_id":347,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"a806e0"}
+{"detector":"mock","icao":"a806e0","obs_id":348,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"a806e0"}
+{"detector":"mock","icao":"a8b22f","obs_id":349,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"a8b22f"}
+{"detector":"mock","icao":"a955e9","obs_id":350,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"a955e9"}
+{"detector":"mock","icao":"a9ffeb","obs_id":351,"reasons":[],"score":null,"status":"na","t":-0.2,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"ab3452","obs_id":352,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"ab3452"}
+{"detector":"mock","icao":"ac121a","obs_id":353,"reasons":[],"score":null,"status":"warming","t":-0.2,"track_id":"ac121a"}
+{"detector":"mock","icao":"acaae3","obs_id":354,"reasons":[],"score":0.708,"status":"ok","t":-0.2,"track_id":"acaae3"}
+{"detector":"mock","icao":"a0036b","obs_id":355,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a0036b"}
+{"detector":"mock","icao":"a04641","obs_id":356,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a04641"}
+{"detector":"mock","icao":"a05dba","obs_id":357,"reasons":[],"score":null,"status":"na","t":-0.1,"track_id":"a05dba"}
+{"detector":"mock","icao":"a08714","obs_id":358,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a08714"}
+{"detector":"mock","icao":"a08714","obs_id":359,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a08714"}
+{"detector":"mock","icao":"a094e5","obs_id":360,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a094e5"}
+{"detector":"mock","icao":"a16adc","obs_id":361,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a16adc"}
+{"detector":"mock","icao":"a21729","obs_id":362,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a21729"}
+{"detector":"mock","icao":"a22ac6","obs_id":363,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a22ac6"}
+{"detector":"mock","icao":"a29dee","obs_id":364,"reasons":[],"score":null,"status":"na","t":-0.1,"track_id":"a29dee"}
+{"detector":"mock","icao":"a33734","obs_id":365,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a33734"}
+{"detector":"mock","icao":"a39630","obs_id":366,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a39630"}
+{"detector":"mock","icao":"a3a0ca","obs_id":367,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a3a0ca"}
+{"detector":"mock","icao":"a3aca6","obs_id":368,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a3aca6"}
+{"detector":"mock","icao":"a3b87f","obs_id":369,"reasons":[],"score":null,"status":"na","t":-0.1,"track_id":"a3b87f"}
+{"detector":"mock","icao":"a43b5a","obs_id":370,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a4f790","obs_id":371,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a4f790"}
+{"detector":"mock","icao":"a4f790","obs_id":372,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a4f790"}
+{"detector":"mock","icao":"a5127c","obs_id":373,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a5127c"}
+{"detector":"mock","icao":"a51af8","obs_id":374,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a51af8"}
+{"detector":"mock","icao":"a51af8","obs_id":375,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a51af8"}
+{"detector":"mock","icao":"a6f9fa","obs_id":376,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a6f9fa"}
+{"detector":"mock","icao":"a76668","obs_id":377,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a76668"}
+{"detector":"mock","icao":"a7d769","obs_id":378,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a7d769"}
+{"detector":"mock","icao":"a7d769","obs_id":379,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a7d769"}
+{"detector":"mock","icao":"a88cbc","obs_id":380,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"a88cbc"}
+{"detector":"mock","icao":"a999d6","obs_id":381,"reasons":[],"score":null,"status":"na","t":-0.1,"track_id":"a999d6"}
+{"detector":"mock","icao":"aa477b","obs_id":382,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"aa477b"}
+{"detector":"mock","icao":"ab1c04","obs_id":383,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"ab1c04"}
+{"detector":"mock","icao":"ab1c04","obs_id":384,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"ab1c04"}
+{"detector":"mock","icao":"abfe42","obs_id":385,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"abfe42"}
+{"detector":"mock","icao":"ac8009","obs_id":386,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"ac8009"}
+{"detector":"mock","icao":"ac929c","obs_id":387,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"ac929c"}
+{"detector":"mock","icao":"adf991","obs_id":388,"reasons":[],"score":null,"status":"warming","t":-0.1,"track_id":"adf991"}
+{"detector":"mock","icao":"a0a80e","obs_id":389,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a125a3","obs_id":390,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"a125a3"}
+{"detector":"mock","icao":"a16adc","obs_id":391,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"a16adc"}
+{"detector":"mock","icao":"a16ec2","obs_id":392,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.56}],"score":0.44,"status":"ok","t":0.0,"track_id":"a16ec2"}
+{"detector":"mock","icao":"a4945f","obs_id":393,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"a4945f"}
+{"detector":"mock","icao":"a4aea7","obs_id":394,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a4aea7","obs_id":395,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a57f04","obs_id":396,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"a57f04"}
+{"detector":"mock","icao":"a57f04","obs_id":397,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"a57f04"}
+{"detector":"mock","icao":"a7598c","obs_id":398,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"a7598c"}
+{"detector":"mock","icao":"a955e9","obs_id":399,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"a955e9"}
+{"detector":"mock","icao":"a9ffeb","obs_id":400,"reasons":[],"score":null,"status":"na","t":0.0,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"aa477b","obs_id":401,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"aa477b"}
+{"detector":"mock","icao":"aa8311","obs_id":402,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"aa8311"}
+{"detector":"mock","icao":"aa9a93","obs_id":403,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"aa9a93"}
+{"detector":"mock","icao":"ab3452","obs_id":404,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"ab3452"}
+{"detector":"mock","icao":"abd9d7","obs_id":405,"reasons":[],"score":null,"status":"na","t":0.0,"track_id":"abd9d7"}
+{"detector":"mock","icao":"ac6fa4","obs_id":406,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"ace621","obs_id":407,"reasons":[],"score":null,"status":"warming","t":0.0,"track_id":"ace621"}
+{"detector":"mock","icao":"ad8769","obs_id":408,"reasons":[],"score":null,"status":"na","t":0.0,"track_id":"ad8769"}
+{"detector":"mock","icao":"a16ec2","obs_id":409,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.551}],"score":0.449,"status":"ok","t":0.2,"track_id":"a16ec2"}
+{"detector":"mock","icao":"a434f9","obs_id":410,"reasons":[],"score":null,"status":"warming","t":0.2,"track_id":"a434f9"}
+{"detector":"mock","icao":"a62800","obs_id":411,"reasons":[],"score":1.0,"status":"ok","t":0.2,"track_id":"a62800"}
+{"detector":"mock","icao":"aa9a93","obs_id":412,"reasons":[],"score":0.912,"status":"ok","t":0.2,"track_id":"aa9a93"}
+{"detector":"mock","icao":"a5127c","obs_id":413,"reasons":[],"score":0.62,"status":"ok","t":0.3,"track_id":"a5127c"}
+{"detector":"mock","icao":"a7598c","obs_id":414,"reasons":[],"score":1.0,"status":"ok","t":0.3,"track_id":"a7598c"}
+{"detector":"mock","icao":"ac48d3","obs_id":415,"reasons":[],"score":null,"status":"warming","t":0.3,"track_id":"ac48d3"}
+{"detector":"mock","icao":"ac8009","obs_id":416,"reasons":[],"score":1.0,"status":"ok","t":0.3,"track_id":"ac8009"}
+{"detector":"mock","icao":"a5127c","obs_id":417,"reasons":[],"score":0.669,"status":"ok","t":0.5,"track_id":"a5127c"}
+{"detector":"mock","icao":"a3a0ca","obs_id":418,"reasons":[],"score":0.852,"status":"ok","t":0.6,"track_id":"a3a0ca"}
+{"detector":"mock","icao":"a07f75","obs_id":419,"reasons":[],"score":null,"status":"na","t":0.7,"track_id":"a07f75"}
+{"detector":"mock","icao":"a094e5","obs_id":420,"reasons":[],"score":1.0,"status":"ok","t":0.7,"track_id":"a094e5"}
+{"detector":"mock","icao":"a0a80e","obs_id":421,"reasons":[],"score":0.964,"status":"ok","t":0.7,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a14d7a","obs_id":422,"reasons":[],"score":null,"status":"warming","t":0.7,"track_id":"a14d7a"}
+{"detector":"mock","icao":"a5127c","obs_id":423,"reasons":[],"score":0.624,"status":"ok","t":0.7,"track_id":"a5127c"}
+{"detector":"mock","icao":"a3a0ca","obs_id":424,"reasons":[],"score":0.858,"status":"ok","t":0.8,"track_id":"a3a0ca"}
+{"detector":"mock","icao":"a7d769","obs_id":425,"reasons":[],"score":0.974,"status":"ok","t":0.8,"track_id":"a7d769"}
+{"detector":"mock","icao":"a806e0","obs_id":426,"reasons":[],"score":1.0,"status":"ok","t":0.8,"track_id":"a806e0"}
+{"detector":"mock","icao":"a806e0","obs_id":427,"reasons":[],"score":1.0,"status":"ok","t":0.8,"track_id":"a806e0"}
+{"detector":"mock","icao":"aa7abd","obs_id":428,"reasons":[],"score":0.613,"status":"ok","t":0.8,"track_id":"aa7abd"}
+{"detector":"mock","icao":"abb5bf","obs_id":429,"reasons":[],"score":null,"status":"warming","t":0.8,"track_id":"abb5bf"}
+{"detector":"mock","icao":"abfe42","obs_id":430,"reasons":[],"score":0.986,"status":"ok","t":0.8,"track_id":"abfe42"}
+{"detector":"mock","icao":"a16ff1","obs_id":431,"reasons":[],"score":null,"status":"warming","t":0.9,"track_id":"a16ff1"}
+{"detector":"mock","icao":"a18b38","obs_id":432,"reasons":[],"score":null,"status":"warming","t":0.9,"track_id":"a18b38"}
+{"detector":"mock","icao":"a4aea7","obs_id":433,"reasons":[],"score":0.942,"status":"ok","t":0.9,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a56dcf","obs_id":434,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.557}],"score":0.443,"status":"ok","t":0.9,"track_id":"a56dcf"}
+{"detector":"mock","icao":"a65019","obs_id":435,"reasons":[],"score":0.811,"status":"ok","t":0.9,"track_id":"a65019"}
+{"detector":"mock","icao":"a76668","obs_id":436,"reasons":[],"score":0.702,"status":"ok","t":0.9,"track_id":"a76668"}
+{"detector":"mock","icao":"a76668","obs_id":437,"reasons":[],"score":0.723,"status":"ok","t":0.9,"track_id":"a76668"}
+{"detector":"mock","icao":"a8b22f","obs_id":438,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.42}],"score":0.58,"status":"ok","t":0.9,"track_id":"a8b22f"}
+{"detector":"mock","icao":"a999d6","obs_id":439,"reasons":[],"score":null,"status":"na","t":0.9,"track_id":"a999d6"}
+{"detector":"mock","icao":"aa8311","obs_id":440,"reasons":[],"score":0.886,"status":"ok","t":0.9,"track_id":"aa8311"}
+{"detector":"mock","icao":"abe4db","obs_id":441,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.461}],"score":0.539,"status":"ok","t":0.9,"track_id":"abe4db"}
+{"detector":"mock","icao":"a03067","obs_id":442,"reasons":[],"score":1.0,"status":"ok","t":1.0,"track_id":"a03067"}
+{"detector":"mock","icao":"a6eb1e","obs_id":443,"reasons":[],"score":0.688,"status":"ok","t":1.0,"track_id":"a6eb1e"}
+{"detector":"mock","icao":"adb653","obs_id":444,"reasons":[],"score":0.601,"status":"ok","t":1.0,"track_id":"adb653"}
+{"detector":"mock","icao":"a19b18","obs_id":445,"reasons":[],"score":0.834,"status":"ok","t":1.1,"track_id":"a19b18"}
+{"detector":"mock","icao":"a1c39a","obs_id":446,"reasons":[],"score":0.619,"status":"ok","t":1.1,"track_id":"a1c39a"}
+{"detector":"mock","icao":"a57f04","obs_id":447,"reasons":[],"score":0.636,"status":"ok","t":1.1,"track_id":"a57f04"}
+{"detector":"mock","icao":"a5d1b9","obs_id":448,"reasons":[],"score":0.881,"status":"ok","t":1.1,"track_id":"a5d1b9"}
+{"detector":"mock","icao":"a65019","obs_id":449,"reasons":[],"score":0.738,"status":"ok","t":1.1,"track_id":"a65019"}
+{"detector":"mock","icao":"a8b22f","obs_id":450,"reasons":[],"score":0.703,"status":"ok","t":1.1,"track_id":"a8b22f"}
+{"detector":"mock","icao":"ad08bd","obs_id":451,"reasons":[],"score":null,"status":"warming","t":1.1,"track_id":"ad08bd"}
+{"detector":"mock","icao":"a39630","obs_id":452,"reasons":[],"score":0.62,"status":"ok","t":1.2,"track_id":"a39630"}
+{"detector":"mock","icao":"a43b5a","obs_id":453,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.494}],"score":0.506,"status":"ok","t":1.2,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a43b5a","obs_id":454,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.403}],"score":0.597,"status":"ok","t":1.2,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a6eb1e","obs_id":455,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.432}],"score":0.568,"status":"ok","t":1.2,"track_id":"a6eb1e"}
+{"detector":"mock","icao":"abadf9","obs_id":456,"reasons":[],"score":0.613,"status":"ok","t":1.2,"track_id":"abadf9"}
+{"detector":"mock","icao":"ace621","obs_id":457,"reasons":[],"score":1.0,"status":"ok","t":1.2,"track_id":"ace621"}
+{"detector":"mock","icao":"ad94ee","obs_id":458,"reasons":[],"score":null,"status":"warming","t":1.2,"track_id":"ad94ee"}
+{"detector":"mock","icao":"a08714","obs_id":459,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.518}],"score":0.482,"status":"ok","t":1.3,"track_id":"a08714"}
+{"detector":"mock","icao":"a22ac6","obs_id":460,"reasons":[],"score":0.907,"status":"ok","t":1.3,"track_id":"a22ac6"}
+{"detector":"mock","icao":"a955e9","obs_id":461,"reasons":[],"score":0.693,"status":"ok","t":1.3,"track_id":"a955e9"}
+{"detector":"mock","icao":"ad08bd","obs_id":462,"reasons":[],"score":0.824,"status":"ok","t":1.3,"track_id":"ad08bd"}
+{"detector":"mock","icao":"a31a96","obs_id":463,"reasons":[],"score":0.798,"status":"ok","t":1.4,"track_id":"a31a96"}
+{"detector":"mock","icao":"a33734","obs_id":464,"reasons":[],"score":0.683,"status":"ok","t":1.4,"track_id":"a33734"}
+{"detector":"mock","icao":"a4f790","obs_id":465,"reasons":[],"score":0.607,"status":"ok","t":1.4,"track_id":"a4f790"}
+{"detector":"mock","icao":"a91c89","obs_id":466,"reasons":[],"score":0.602,"status":"ok","t":1.4,"track_id":"a91c89"}
+{"detector":"mock","icao":"acaae3","obs_id":467,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.417}],"score":0.583,"status":"ok","t":1.4,"track_id":"acaae3"}
+{"detector":"mock","icao":"ad94ee","obs_id":468,"reasons":[],"score":0.845,"status":"ok","t":1.4,"track_id":"ad94ee"}
+{"detector":"mock","icao":"a12f73","obs_id":469,"reasons":[],"score":0.622,"status":"ok","t":1.5,"track_id":"a12f73"}
+{"detector":"mock","icao":"a3aca6","obs_id":470,"reasons":[],"score":0.764,"status":"ok","t":1.5,"track_id":"a3aca6"}
+{"detector":"mock","icao":"a5cf41","obs_id":471,"reasons":[],"score":0.641,"status":"ok","t":1.5,"track_id":"a5cf41"}
+{"detector":"mock","icao":"a690fb","obs_id":472,"reasons":[],"score":1.0,"status":"ok","t":1.5,"track_id":"a690fb"}
+{"detector":"mock","icao":"a954cc","obs_id":473,"reasons":[],"score":0.909,"status":"ok","t":1.5,"track_id":"a954cc"}
+{"detector":"mock","icao":"abe4db","obs_id":474,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.462}],"score":0.538,"status":"ok","t":1.5,"track_id":"abe4db"}
+{"detector":"mock","icao":"a0e5d7","obs_id":475,"reasons":[],"score":0.815,"status":"ok","t":1.6,"track_id":"a0e5d7"}
+{"detector":"mock","icao":"a21729","obs_id":476,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.468}],"score":0.532,"status":"ok","t":1.6,"track_id":"a21729"}
+{"detector":"mock","icao":"a88cbc","obs_id":477,"reasons":[],"score":0.835,"status":"ok","t":1.6,"track_id":"a88cbc"}
+{"detector":"mock","icao":"a88cbc","obs_id":478,"reasons":[],"score":0.875,"status":"ok","t":1.6,"track_id":"a88cbc"}
+{"detector":"mock","icao":"a91c89","obs_id":479,"reasons":[],"score":0.698,"status":"ok","t":1.6,"track_id":"a91c89"}
+{"detector":"mock","icao":"ab7d44","obs_id":480,"reasons":[],"score":1.0,"status":"ok","t":1.6,"track_id":"ab7d44"}
+{"detector":"mock","icao":"acaae3","obs_id":481,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.411}],"score":0.589,"status":"ok","t":1.6,"track_id":"acaae3"}
+{"detector":"mock","icao":"adfbdd","obs_id":482,"reasons":[],"score":null,"status":"warming","t":1.6,"track_id":"adfbdd"}
+{"detector":"mock","icao":"a04641","obs_id":483,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.422}],"score":0.578,"status":"ok","t":1.7,"track_id":"a04641"}
+{"detector":"mock","icao":"a05f92","obs_id":484,"reasons":[],"score":null,"status":"na","t":1.7,"track_id":"a05f92"}
+{"detector":"mock","icao":"a094e5","obs_id":485,"reasons":[],"score":1.0,"status":"ok","t":1.7,"track_id":"a094e5"}
+{"detector":"mock","icao":"a1c39a","obs_id":486,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.49}],"score":0.51,"status":"ok","t":1.7,"track_id":"a1c39a"}
+{"detector":"mock","icao":"a2415a","obs_id":487,"reasons":[],"score":null,"status":"warming","t":1.7,"track_id":"a2415a"}
+{"detector":"mock","icao":"a29dee","obs_id":488,"reasons":[],"score":null,"status":"na","t":1.7,"track_id":"a29dee"}
+{"detector":"mock","icao":"a3aca6","obs_id":489,"reasons":[],"score":0.666,"status":"ok","t":1.7,"track_id":"a3aca6"}
+{"detector":"mock","icao":"a3aca6","obs_id":490,"reasons":[],"score":0.672,"status":"ok","t":1.7,"track_id":"a3aca6"}
+{"detector":"mock","icao":"a54cbc","obs_id":491,"reasons":[],"score":null,"status":"na","t":1.7,"track_id":"a54cbc"}
+{"detector":"mock","icao":"a54cbc","obs_id":492,"reasons":[],"score":null,"status":"na","t":1.7,"track_id":"a54cbc"}
+{"detector":"mock","icao":"a62800","obs_id":493,"reasons":[],"score":1.0,"status":"ok","t":1.7,"track_id":"a62800"}
+{"detector":"mock","icao":"a6e767","obs_id":494,"reasons":[],"score":0.893,"status":"ok","t":1.7,"track_id":"a6e767"}
+{"detector":"mock","icao":"aa477b","obs_id":495,"reasons":[],"score":0.674,"status":"ok","t":1.7,"track_id":"aa477b"}
+{"detector":"mock","icao":"aa8311","obs_id":496,"reasons":[],"score":0.88,"status":"ok","t":1.7,"track_id":"aa8311"}
+{"detector":"mock","icao":"abf8e0","obs_id":497,"reasons":[],"score":0.885,"status":"ok","t":1.7,"track_id":"abf8e0"}
+{"detector":"mock","icao":"a0103b","obs_id":498,"reasons":[],"score":null,"status":"warming","t":1.8,"track_id":"a0103b"}
+{"detector":"mock","icao":"a172f8","obs_id":499,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.437}],"score":0.563,"status":"ok","t":1.8,"track_id":"a172f8"}
+{"detector":"mock","icao":"a31a96","obs_id":500,"reasons":[],"score":0.742,"status":"ok","t":1.8,"track_id":"a31a96"}
+{"detector":"mock","icao":"a6e767","obs_id":501,"reasons":[],"score":0.896,"status":"ok","t":1.8,"track_id":"a6e767"}
+{"detector":"mock","icao":"ab1c04","obs_id":502,"reasons":[],"score":1.0,"status":"ok","t":1.8,"track_id":"ab1c04"}
+{"detector":"mock","icao":"ab3452","obs_id":503,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.439}],"score":0.561,"status":"ok","t":1.8,"track_id":"ab3452"}
+{"detector":"mock","icao":"ab7d44","obs_id":504,"reasons":[],"score":1.0,"status":"ok","t":1.8,"track_id":"ab7d44"}
+{"detector":"mock","icao":"ab7d44","obs_id":505,"reasons":[],"score":1.0,"status":"ok","t":1.8,"track_id":"ab7d44"}
+{"detector":"mock","icao":"ac0aac","obs_id":506,"reasons":[],"score":null,"status":"warming","t":1.8,"track_id":"ac0aac"}
+{"detector":"mock","icao":"ad5a7f","obs_id":507,"reasons":[],"score":null,"status":"na","t":1.8,"track_id":"ad5a7f"}
+{"detector":"mock","icao":"adf993","obs_id":508,"reasons":[],"score":null,"status":"warming","t":1.8,"track_id":"adf993"}
+{"detector":"mock","icao":"adfbe0","obs_id":509,"reasons":[],"score":null,"status":"warming","t":1.8,"track_id":"adfbe0"}
+{"detector":"mock","icao":"a0036b","obs_id":510,"reasons":[],"score":0.83,"status":"ok","t":1.9,"track_id":"a0036b"}
+{"detector":"mock","icao":"a04641","obs_id":511,"reasons":[],"score":0.64,"status":"ok","t":1.9,"track_id":"a04641"}
+{"detector":"mock","icao":"a04641","obs_id":512,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.462}],"score":0.538,"status":"ok","t":1.9,"track_id":"a04641"}
+{"detector":"mock","icao":"a0a80e","obs_id":513,"reasons":[],"score":0.888,"status":"ok","t":1.9,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a123e2","obs_id":514,"reasons":[],"score":null,"status":"na","t":1.9,"track_id":"a123e2"}
+{"detector":"mock","icao":"a125a3","obs_id":515,"reasons":[],"score":null,"status":"warming","t":1.9,"track_id":"a125a3"}
+{"detector":"mock","icao":"a16ec2","obs_id":516,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.447}],"score":0.553,"status":"ok","t":1.9,"track_id":"a16ec2"}
+{"detector":"mock","icao":"a2415a","obs_id":517,"reasons":[],"score":1.0,"status":"ok","t":1.9,"track_id":"a2415a"}
+{"detector":"mock","icao":"a2ffcb","obs_id":518,"reasons":[],"score":0.987,"status":"ok","t":1.9,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a95d96","obs_id":519,"reasons":[],"score":0.679,"status":"ok","t":1.9,"track_id":"a95d96"}
+{"detector":"mock","icao":"abadf9","obs_id":520,"reasons":[],"score":0.616,"status":"ok","t":1.9,"track_id":"abadf9"}
+{"detector":"mock","icao":"abd9d7","obs_id":521,"reasons":[],"score":null,"status":"na","t":1.9,"track_id":"abd9d7"}
+{"detector":"mock","icao":"abd9d7","obs_id":522,"reasons":[],"score":null,"status":"na","t":1.9,"track_id":"abd9d7"}
+{"detector":"mock","icao":"ac929c","obs_id":523,"reasons":[],"score":0.83,"status":"ok","t":1.9,"track_id":"ac929c"}
+{"detector":"mock","icao":"adf991","obs_id":524,"reasons":[],"score":null,"status":"warming","t":1.9,"track_id":"adf991"}
+{"detector":"mock","icao":"71bc20","obs_id":525,"reasons":[],"score":null,"status":"warming","t":2.0,"track_id":"71bc20"}
+{"detector":"mock","icao":"a0036b","obs_id":526,"reasons":[],"score":0.696,"status":"ok","t":2.0,"track_id":"a0036b"}
+{"detector":"mock","icao":"a03067","obs_id":527,"reasons":[],"score":1.0,"status":"ok","t":2.0,"track_id":"a03067"}
+{"detector":"mock","icao":"a05dba","obs_id":528,"reasons":[],"score":null,"status":"na","t":2.0,"track_id":"a05dba"}
+{"detector":"mock","icao":"a05dba","obs_id":529,"reasons":[],"score":null,"status":"na","t":2.0,"track_id":"a05dba"}
+{"detector":"mock","icao":"a05f92","obs_id":530,"reasons":[],"score":null,"status":"na","t":2.0,"track_id":"a05f92"}
+{"detector":"mock","icao":"a07f75","obs_id":531,"reasons":[],"score":null,"status":"na","t":2.0,"track_id":"a07f75"}
+{"detector":"mock","icao":"a0e5d7","obs_id":532,"reasons":[],"score":0.822,"status":"ok","t":2.0,"track_id":"a0e5d7"}
+{"detector":"mock","icao":"a16adc","obs_id":533,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.483}],"score":0.517,"status":"ok","t":2.0,"track_id":"a16adc"}
+{"detector":"mock","icao":"a172f8","obs_id":534,"reasons":[],"score":0.601,"status":"ok","t":2.0,"track_id":"a172f8"}
+{"detector":"mock","icao":"a21729","obs_id":535,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.53}],"score":0.47,"status":"ok","t":2.0,"track_id":"a21729"}
+{"detector":"mock","icao":"a21f57","obs_id":536,"reasons":[],"score":null,"status":"warming","t":2.0,"track_id":"a21f57"}
+{"detector":"mock","icao":"a22ac6","obs_id":537,"reasons":[],"score":1.0,"status":"ok","t":2.0,"track_id":"a22ac6"}
+{"detector":"mock","icao":"a33734","obs_id":538,"reasons":[],"score":0.652,"status":"ok","t":2.0,"track_id":"a33734"}
+{"detector":"mock","icao":"a3b87f","obs_id":539,"reasons":[],"score":null,"status":"na","t":2.0,"track_id":"a3b87f"}
+{"detector":"mock","icao":"a46d3c","obs_id":540,"reasons":[],"score":null,"status":"na","t":2.0,"track_id":"a46d3c"}
+{"detector":"mock","icao":"a46d3c","obs_id":541,"reasons":[],"score":null,"status":"na","t":2.0,"track_id":"a46d3c"}
+{"detector":"mock","icao":"a4aea7","obs_id":542,"reasons":[],"score":0.827,"status":"ok","t":2.0,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a4f790","obs_id":543,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.429}],"score":0.571,"status":"ok","t":2.0,"track_id":"a4f790"}
+{"detector":"mock","icao":"a51af8","obs_id":544,"reasons":[],"score":0.788,"status":"ok","t":2.0,"track_id":"a51af8"}
+{"detector":"mock","icao":"a57f04","obs_id":545,"reasons":[],"score":0.694,"status":"ok","t":2.0,"track_id":"a57f04"}
+{"detector":"mock","icao":"a7598c","obs_id":546,"reasons":[],"score":0.892,"status":"ok","t":2.0,"track_id":"a7598c"}
+{"detector":"mock","icao":"a955e9","obs_id":547,"reasons":[],"score":0.692,"status":"ok","t":2.0,"track_id":"a955e9"}
+{"detector":"mock","icao":"a999d6","obs_id":548,"reasons":[],"score":null,"status":"na","t":2.0,"track_id":"a999d6"}
+{"detector":"mock","icao":"a9ffeb","obs_id":549,"reasons":[],"score":null,"status":"na","t":2.0,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"a9ffeb","obs_id":550,"reasons":[],"score":null,"status":"na","t":2.0,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"aa7abd","obs_id":551,"reasons":[],"score":0.697,"status":"ok","t":2.0,"track_id":"aa7abd"}
+{"detector":"mock","icao":"ab1c04","obs_id":552,"reasons":[],"score":0.945,"status":"ok","t":2.0,"track_id":"ab1c04"}
+{"detector":"mock","icao":"ab3452","obs_id":553,"reasons":[],"score":0.684,"status":"ok","t":2.0,"track_id":"ab3452"}
+{"detector":"mock","icao":"abfe42","obs_id":554,"reasons":[],"score":1.0,"status":"ok","t":2.0,"track_id":"abfe42"}
+{"detector":"mock","icao":"ac121a","obs_id":555,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.447}],"score":0.553,"status":"ok","t":2.0,"track_id":"ac121a"}
+{"detector":"mock","icao":"ac36ef","obs_id":556,"reasons":[],"score":null,"status":"warming","t":2.0,"track_id":"ac36ef"}
+{"detector":"mock","icao":"ac6fa4","obs_id":557,"reasons":[],"score":0.714,"status":"ok","t":2.0,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"ac8009","obs_id":558,"reasons":[],"score":1.0,"status":"ok","t":2.0,"track_id":"ac8009"}
+{"detector":"mock","icao":"ad8769","obs_id":559,"reasons":[],"score":null,"status":"na","t":2.0,"track_id":"ad8769"}
+{"detector":"mock","icao":"a08714","obs_id":560,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.516}],"score":0.484,"status":"ok","t":2.1,"track_id":"a08714"}
+{"detector":"mock","icao":"a16adc","obs_id":561,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.57}],"score":0.43,"status":"ok","t":2.1,"track_id":"a16adc"}
+{"detector":"mock","icao":"a172f8","obs_id":562,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.439}],"score":0.561,"status":"ok","t":2.1,"track_id":"a172f8"}
+{"detector":"mock","icao":"a21729","obs_id":563,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.486}],"score":0.514,"status":"ok","t":2.1,"track_id":"a21729"}
+{"detector":"mock","icao":"a29dee","obs_id":564,"reasons":[],"score":null,"status":"na","t":2.1,"track_id":"a29dee"}
+{"detector":"mock","icao":"a4945f","obs_id":565,"reasons":[],"score":0.645,"status":"ok","t":2.1,"track_id":"a4945f"}
+{"detector":"mock","icao":"a51af8","obs_id":566,"reasons":[],"score":0.735,"status":"ok","t":2.1,"track_id":"a51af8"}
+{"detector":"mock","icao":"a57f04","obs_id":567,"reasons":[],"score":0.677,"status":"ok","t":2.1,"track_id":"a57f04"}
+{"detector":"mock","icao":"a59b5e","obs_id":568,"reasons":[],"score":null,"status":"warming","t":2.1,"track_id":"a59b5e"}
+{"detector":"mock","icao":"a5cf41","obs_id":569,"reasons":[],"score":0.641,"status":"ok","t":2.1,"track_id":"a5cf41"}
+{"detector":"mock","icao":"a6d88b","obs_id":570,"reasons":[],"score":null,"status":"warming","t":2.1,"track_id":"a6d88b"}
+{"detector":"mock","icao":"a6f9fa","obs_id":571,"reasons":[],"score":0.712,"status":"ok","t":2.1,"track_id":"a6f9fa"}
+{"detector":"mock","icao":"a7d769","obs_id":572,"reasons":[],"score":1.0,"status":"ok","t":2.1,"track_id":"a7d769"}
+{"detector":"mock","icao":"a8b22f","obs_id":573,"reasons":[],"score":0.64,"status":"ok","t":2.1,"track_id":"a8b22f"}
+{"detector":"mock","icao":"aa477b","obs_id":574,"reasons":[],"score":0.601,"status":"ok","t":2.1,"track_id":"aa477b"}
+{"detector":"mock","icao":"ac121a","obs_id":575,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.419}],"score":0.581,"status":"ok","t":2.1,"track_id":"ac121a"}
+{"detector":"mock","icao":"ac1cac","obs_id":576,"reasons":[],"score":0.634,"status":"ok","t":2.1,"track_id":"ac1cac"}
+{"detector":"mock","icao":"ac6fa4","obs_id":577,"reasons":[],"score":0.716,"status":"ok","t":2.1,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"ac929c","obs_id":578,"reasons":[],"score":0.809,"status":"ok","t":2.1,"track_id":"ac929c"}
+{"detector":"mock","icao":"ace621","obs_id":579,"reasons":[],"score":0.975,"status":"ok","t":2.1,"track_id":"ace621"}
+{"detector":"mock","icao":"a08714","obs_id":580,"reasons":[],"score":0.64,"status":"ok","t":2.2,"track_id":"a08714"}
+{"detector":"mock","icao":"a6f9fa","obs_id":581,"reasons":[],"score":0.811,"status":"ok","t":2.2,"track_id":"a6f9fa"}
+{"detector":"mock","icao":"a7598c","obs_id":582,"reasons":[],"score":0.889,"status":"ok","t":2.2,"track_id":"a7598c"}
+{"detector":"mock","icao":"aa477b","obs_id":583,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.401}],"score":0.599,"status":"ok","t":2.2,"track_id":"aa477b"}
+{"detector":"mock","icao":"a22ac6","obs_id":584,"reasons":[],"score":0.948,"status":"ok","t":2.3,"track_id":"a22ac6"}
+{"detector":"mock","icao":"adfbde","obs_id":585,"reasons":[],"score":null,"status":"warming","t":2.3,"track_id":"adfbde"}
+{"detector":"mock","icao":"a3a0ca","obs_id":586,"reasons":[],"score":0.74,"status":"ok","t":2.4,"track_id":"a3a0ca"}
+{"detector":"mock","icao":"a4aea7","obs_id":587,"reasons":[],"score":0.822,"status":"ok","t":2.4,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a4cc98","obs_id":588,"reasons":[],"score":1.0,"status":"ok","t":2.4,"track_id":"a4cc98"}
+{"detector":"mock","icao":"a63a43","obs_id":589,"reasons":[],"score":null,"status":"warming","t":2.4,"track_id":"a63a43"}
+{"detector":"mock","icao":"a999d6","obs_id":590,"reasons":[],"score":null,"status":"na","t":2.4,"track_id":"a999d6"}
+{"detector":"mock","icao":"abd9d7","obs_id":591,"reasons":[],"score":null,"status":"na","t":2.4,"track_id":"abd9d7"}
+{"detector":"mock","icao":"ac36ef","obs_id":592,"reasons":[],"score":0.952,"status":"ok","t":2.4,"track_id":"ac36ef"}
+{"detector":"mock","icao":"a12f73","obs_id":593,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.438}],"score":0.562,"status":"ok","t":2.5,"track_id":"a12f73"}
+{"detector":"mock","icao":"a3aca6","obs_id":594,"reasons":[],"score":0.625,"status":"ok","t":2.5,"track_id":"a3aca6"}
+{"detector":"mock","icao":"a46d3c","obs_id":595,"reasons":[],"score":null,"status":"na","t":2.5,"track_id":"a46d3c"}
+{"detector":"mock","icao":"ac48d3","obs_id":596,"reasons":[],"score":0.671,"status":"ok","t":2.5,"track_id":"ac48d3"}
+{"detector":"mock","icao":"adfbdd","obs_id":597,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.432}],"score":0.568,"status":"ok","t":2.5,"track_id":"adfbdd"}
+{"detector":"mock","icao":"a07f75","obs_id":598,"reasons":[],"score":null,"status":"na","t":2.6,"track_id":"a07f75"}
+{"detector":"mock","icao":"a094e5","obs_id":599,"reasons":[],"score":1.0,"status":"ok","t":2.6,"track_id":"a094e5"}
+{"detector":"mock","icao":"a0e5d7","obs_id":600,"reasons":[],"score":0.878,"status":"ok","t":2.6,"track_id":"a0e5d7"}
+{"detector":"mock","icao":"a16ff1","obs_id":601,"reasons":[],"score":null,"status":"error","t":2.6,"track_id":"a16ff1"}
+{"detector":"mock","icao":"a29dee","obs_id":602,"reasons":[],"score":null,"status":"na","t":2.6,"track_id":"a29dee"}
+{"detector":"mock","icao":"a3a0ca","obs_id":603,"reasons":[],"score":0.806,"status":"ok","t":2.6,"track_id":"a3a0ca"}
+{"detector":"mock","icao":"a3a0ca","obs_id":604,"reasons":[],"score":0.82,"status":"ok","t":2.6,"track_id":"a3a0ca"}
+{"detector":"mock","icao":"a62800","obs_id":605,"reasons":[],"score":0.923,"status":"ok","t":2.6,"track_id":"a62800"}
+{"detector":"mock","icao":"a62800","obs_id":606,"reasons":[],"score":0.996,"status":"ok","t":2.6,"track_id":"a62800"}
+{"detector":"mock","icao":"a63a43","obs_id":607,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.412}],"score":0.588,"status":"ok","t":2.6,"track_id":"a63a43"}
+{"detector":"mock","icao":"ad5a7f","obs_id":608,"reasons":[],"score":null,"status":"na","t":2.6,"track_id":"ad5a7f"}
+{"detector":"mock","icao":"adf991","obs_id":609,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.502}],"score":0.498,"status":"ok","t":2.6,"track_id":"adf991"}
+{"detector":"mock","icao":"a2ffcb","obs_id":610,"reasons":[],"score":0.966,"status":"ok","t":2.7,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a2ffcb","obs_id":611,"reasons":[],"score":1.0,"status":"ok","t":2.7,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a3b87f","obs_id":612,"reasons":[],"score":null,"status":"na","t":2.7,"track_id":"a3b87f"}
+{"detector":"mock","icao":"a43b5a","obs_id":613,"reasons":[],"score":0.62,"status":"ok","t":2.7,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a4aea7","obs_id":614,"reasons":[],"score":0.794,"status":"ok","t":2.7,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a690fb","obs_id":615,"reasons":[],"score":1.0,"status":"ok","t":2.7,"track_id":"a690fb"}
+{"detector":"mock","icao":"a7d769","obs_id":616,"reasons":[],"score":1.0,"status":"ok","t":2.7,"track_id":"a7d769"}
+{"detector":"mock","icao":"a7d769","obs_id":617,"reasons":[],"score":0.947,"status":"ok","t":2.7,"track_id":"a7d769"}
+{"detector":"mock","icao":"a955e9","obs_id":618,"reasons":[],"score":0.664,"status":"ok","t":2.7,"track_id":"a955e9"}
+{"detector":"mock","icao":"aa8311","obs_id":619,"reasons":[],"score":0.91,"status":"ok","t":2.7,"track_id":"aa8311"}
+{"detector":"mock","icao":"abfe42","obs_id":620,"reasons":[],"score":0.985,"status":"ok","t":2.7,"track_id":"abfe42"}
+{"detector":"mock","icao":"abfe42","obs_id":621,"reasons":[],"score":1.0,"status":"ok","t":2.7,"track_id":"abfe42"}
+{"detector":"mock","icao":"ac0aac","obs_id":622,"reasons":[],"score":0.953,"status":"ok","t":2.7,"track_id":"ac0aac"}
+{"detector":"mock","icao":"ac1cac","obs_id":623,"reasons":[],"score":0.674,"status":"ok","t":2.7,"track_id":"ac1cac"}
+{"detector":"mock","icao":"ad8769","obs_id":624,"reasons":[],"score":null,"status":"na","t":2.7,"track_id":"ad8769"}
+{"detector":"mock","icao":"a0036b","obs_id":625,"reasons":[],"score":0.808,"status":"ok","t":2.8,"track_id":"a0036b"}
+{"detector":"mock","icao":"a05dba","obs_id":626,"reasons":[],"score":null,"status":"na","t":2.8,"track_id":"a05dba"}
+{"detector":"mock","icao":"a05f92","obs_id":627,"reasons":[],"score":null,"status":"na","t":2.8,"track_id":"a05f92"}
+{"detector":"mock","icao":"a18b38","obs_id":628,"reasons":[],"score":1.0,"status":"ok","t":2.8,"track_id":"a18b38"}
+{"detector":"mock","icao":"a19b18","obs_id":629,"reasons":[],"score":0.78,"status":"ok","t":2.8,"track_id":"a19b18"}
+{"detector":"mock","icao":"a1c39a","obs_id":630,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.495}],"score":0.505,"status":"ok","t":2.8,"track_id":"a1c39a"}
+{"detector":"mock","icao":"a690fb","obs_id":631,"reasons":[],"score":1.0,"status":"ok","t":2.8,"track_id":"a690fb"}
+{"detector":"mock","icao":"a6e767","obs_id":632,"reasons":[],"score":0.939,"status":"ok","t":2.8,"track_id":"a6e767"}
+{"detector":"mock","icao":"aa7abd","obs_id":633,"reasons":[],"score":0.734,"status":"ok","t":2.8,"track_id":"aa7abd"}
+{"detector":"mock","icao":"ac121a","obs_id":634,"reasons":[],"score":0.614,"status":"ok","t":2.8,"track_id":"ac121a"}
+{"detector":"mock","icao":"ac929c","obs_id":635,"reasons":[],"score":0.917,"status":"ok","t":2.8,"track_id":"ac929c"}
+{"detector":"mock","icao":"adfbdf","obs_id":636,"reasons":[],"score":null,"status":"warming","t":2.8,"track_id":"adfbdf"}
+{"detector":"mock","icao":"a094e5","obs_id":637,"reasons":[],"score":1.0,"status":"ok","t":2.9,"track_id":"a094e5"}
+{"detector":"mock","icao":"a0e5d7","obs_id":638,"reasons":[],"score":0.79,"status":"ok","t":2.9,"track_id":"a0e5d7"}
+{"detector":"mock","icao":"a16ec2","obs_id":639,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.477}],"score":0.523,"status":"ok","t":2.9,"track_id":"a16ec2"}
+{"detector":"mock","icao":"a33734","obs_id":640,"reasons":[],"score":0.727,"status":"ok","t":2.9,"track_id":"a33734"}
+{"detector":"mock","icao":"a33734","obs_id":641,"reasons":[],"score":0.725,"status":"ok","t":2.9,"track_id":"a33734"}
+{"detector":"mock","icao":"a39630","obs_id":642,"reasons":[],"score":0.66,"status":"ok","t":2.9,"track_id":"a39630"}
+{"detector":"mock","icao":"a43b5a","obs_id":643,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.485}],"score":0.515,"status":"ok","t":2.9,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a4f790","obs_id":644,"reasons":[],"score":0.617,"status":"ok","t":2.9,"track_id":"a4f790"}
+{"detector":"mock","icao":"a54cbc","obs_id":645,"reasons":[],"score":null,"status":"na","t":2.9,"track_id":"a54cbc"}
+{"detector":"mock","icao":"a6d88b","obs_id":646,"reasons":[],"score":0.647,"status":"ok","t":2.9,"track_id":"a6d88b"}
+{"detector":"mock","icao":"a806e0","obs_id":647,"reasons":[],"score":1.0,"status":"ok","t":2.9,"track_id":"a806e0"}
+{"detector":"mock","icao":"a806e0","obs_id":648,"reasons":[],"score":1.0,"status":"ok","t":2.9,"track_id":"a806e0"}
+{"detector":"mock","icao":"a954cc","obs_id":649,"reasons":[],"score":0.821,"status":"ok","t":2.9,"track_id":"a954cc"}
+{"detector":"mock","icao":"a95d96","obs_id":650,"reasons":[],"score":0.638,"status":"ok","t":2.9,"track_id":"a95d96"}
+{"detector":"mock","icao":"ab1c04","obs_id":651,"reasons":[],"score":0.929,"status":"ok","t":2.9,"track_id":"ab1c04"}
+{"detector":"mock","icao":"ab3452","obs_id":652,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.464}],"score":0.536,"status":"ok","t":2.9,"track_id":"ab3452"}
+{"detector":"mock","icao":"abb5bf","obs_id":653,"reasons":[],"score":0.779,"status":"ok","t":2.9,"track_id":"abb5bf"}
+{"detector":"mock","icao":"abe4db","obs_id":654,"reasons":[],"score":0.61,"status":"ok","t":2.9,"track_id":"abe4db"}
+{"detector":"mock","icao":"ac1cac","obs_id":655,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.421}],"score":0.579,"status":"ok","t":2.9,"track_id":"ac1cac"}
+{"detector":"mock","icao":"ac6fa4","obs_id":656,"reasons":[],"score":0.86,"status":"ok","t":2.9,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"ac929c","obs_id":657,"reasons":[],"score":0.854,"status":"ok","t":2.9,"track_id":"ac929c"}
+{"detector":"mock","icao":"ad8769","obs_id":658,"reasons":[],"score":null,"status":"na","t":2.9,"track_id":"ad8769"}
+{"detector":"mock","icao":"a0036b","obs_id":659,"reasons":[],"score":0.713,"status":"ok","t":3.0,"track_id":"a0036b"}
+{"detector":"mock","icao":"a03067","obs_id":660,"reasons":[],"score":1.0,"status":"ok","t":3.0,"track_id":"a03067"}
+{"detector":"mock","icao":"a08714","obs_id":661,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.477}],"score":0.523,"status":"ok","t":3.0,"track_id":"a08714"}
+{"detector":"mock","icao":"a125a3","obs_id":662,"reasons":[],"score":0.933,"status":"ok","t":3.0,"track_id":"a125a3"}
+{"detector":"mock","icao":"a16adc","obs_id":663,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.519}],"score":0.481,"status":"ok","t":3.0,"track_id":"a16adc"}
+{"detector":"mock","icao":"a16adc","obs_id":664,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.46}],"score":0.54,"status":"ok","t":3.0,"track_id":"a16adc"}
+{"detector":"mock","icao":"a29dee","obs_id":665,"reasons":[],"score":null,"status":"na","t":3.0,"track_id":"a29dee"}
+{"detector":"mock","icao":"a46d3c","obs_id":666,"reasons":[],"score":null,"status":"na","t":3.0,"track_id":"a46d3c"}
+{"detector":"mock","icao":"a4f790","obs_id":667,"reasons":[],"score":0.612,"status":"ok","t":3.0,"track_id":"a4f790"}
+{"detector":"mock","icao":"a51af8","obs_id":668,"reasons":[],"score":0.826,"status":"ok","t":3.0,"track_id":"a51af8"}
+{"detector":"mock","icao":"a51af8","obs_id":669,"reasons":[],"score":0.851,"status":"ok","t":3.0,"track_id":"a51af8"}
+{"detector":"mock","icao":"a57f04","obs_id":670,"reasons":[],"score":0.691,"status":"ok","t":3.0,"track_id":"a57f04"}
+{"detector":"mock","icao":"a59b5e","obs_id":671,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.467}],"score":0.533,"status":"ok","t":3.0,"track_id":"a59b5e"}
+{"detector":"mock","icao":"a5d1b9","obs_id":672,"reasons":[],"score":0.809,"status":"ok","t":3.0,"track_id":"a5d1b9"}
+{"detector":"mock","icao":"a5d1b9","obs_id":673,"reasons":[],"score":0.74,"status":"ok","t":3.0,"track_id":"a5d1b9"}
+{"detector":"mock","icao":"a6f9fa","obs_id":674,"reasons":[],"score":0.853,"status":"ok","t":3.0,"track_id":"a6f9fa"}
+{"detector":"mock","icao":"a7598c","obs_id":675,"reasons":[],"score":0.919,"status":"ok","t":3.0,"track_id":"a7598c"}
+{"detector":"mock","icao":"a76668","obs_id":676,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.407}],"score":0.593,"status":"ok","t":3.0,"track_id":"a76668"}
+{"detector":"mock","icao":"a88cbc","obs_id":677,"reasons":[],"score":0.947,"status":"ok","t":3.0,"track_id":"a88cbc"}
+{"detector":"mock","icao":"a8b22f","obs_id":678,"reasons":[],"score":0.674,"status":"ok","t":3.0,"track_id":"a8b22f"}
+{"detector":"mock","icao":"a954cc","obs_id":679,"reasons":[],"score":0.992,"status":"ok","t":3.0,"track_id":"a954cc"}
+{"detector":"mock","icao":"a9ffeb","obs_id":680,"reasons":[],"score":null,"status":"na","t":3.0,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"aa477b","obs_id":681,"reasons":[],"score":0.64,"status":"ok","t":3.0,"track_id":"aa477b"}
+{"detector":"mock","icao":"ac6fa4","obs_id":682,"reasons":[],"score":0.781,"status":"ok","t":3.0,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"ac8009","obs_id":683,"reasons":[],"score":1.0,"status":"ok","t":3.0,"track_id":"ac8009"}
+{"detector":"mock","icao":"a03067","obs_id":684,"reasons":[],"score":1.0,"status":"ok","t":3.1,"track_id":"a03067"}
+{"detector":"mock","icao":"a04641","obs_id":685,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.415}],"score":0.585,"status":"ok","t":3.1,"track_id":"a04641"}
+{"detector":"mock","icao":"a05f92","obs_id":686,"reasons":[],"score":null,"status":"na","t":3.1,"track_id":"a05f92"}
+{"detector":"mock","icao":"a07f75","obs_id":687,"reasons":[],"score":null,"status":"na","t":3.1,"track_id":"a07f75"}
+{"detector":"mock","icao":"a0a80e","obs_id":688,"reasons":[],"score":0.874,"status":"ok","t":3.1,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a172f8","obs_id":689,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.545}],"score":0.455,"status":"ok","t":3.1,"track_id":"a172f8"}
+{"detector":"mock","icao":"a21729","obs_id":690,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.519}],"score":0.481,"status":"ok","t":3.1,"track_id":"a21729"}
+{"detector":"mock","icao":"a21f57","obs_id":691,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.528}],"score":0.472,"status":"ok","t":3.1,"track_id":"a21f57"}
+{"detector":"mock","icao":"a22ac6","obs_id":692,"reasons":[],"score":0.998,"status":"ok","t":3.1,"track_id":"a22ac6"}
+{"detector":"mock","icao":"a31a96","obs_id":693,"reasons":[],"score":0.913,"status":"ok","t":3.1,"track_id":"a31a96"}
+{"detector":"mock","icao":"a4945f","obs_id":694,"reasons":[],"score":0.615,"status":"ok","t":3.1,"track_id":"a4945f"}
+{"detector":"mock","icao":"a76cc0","obs_id":695,"reasons":[],"score":null,"status":"warming","t":3.1,"track_id":"a76cc0"}
+{"detector":"mock","icao":"a7d769","obs_id":696,"reasons":[],"score":0.972,"status":"ok","t":3.1,"track_id":"a7d769"}
+{"detector":"mock","icao":"a954cc","obs_id":697,"reasons":[],"score":0.956,"status":"ok","t":3.1,"track_id":"a954cc"}
+{"detector":"mock","icao":"a955e9","obs_id":698,"reasons":[],"score":0.728,"status":"ok","t":3.1,"track_id":"a955e9"}
+{"detector":"mock","icao":"a9ffeb","obs_id":699,"reasons":[],"score":null,"status":"na","t":3.1,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"aa7abd","obs_id":700,"reasons":[],"score":0.699,"status":"ok","t":3.1,"track_id":"aa7abd"}
+{"detector":"mock","icao":"aa8311","obs_id":701,"reasons":[],"score":0.779,"status":"ok","t":3.1,"track_id":"aa8311"}
+{"detector":"mock","icao":"ab3452","obs_id":702,"reasons":[],"score":0.635,"status":"ok","t":3.1,"track_id":"ab3452"}
+{"detector":"mock","icao":"abadf9","obs_id":703,"reasons":[],"score":0.638,"status":"ok","t":3.1,"track_id":"abadf9"}
+{"detector":"mock","icao":"abadf9","obs_id":704,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.402}],"score":0.598,"status":"ok","t":3.1,"track_id":"abadf9"}
+{"detector":"mock","icao":"abb5bf","obs_id":705,"reasons":[],"score":0.74,"status":"ok","t":3.1,"track_id":"abb5bf"}
+{"detector":"mock","icao":"abd9d7","obs_id":706,"reasons":[],"score":null,"status":"na","t":3.1,"track_id":"abd9d7"}
+{"detector":"mock","icao":"ac121a","obs_id":707,"reasons":[],"score":0.615,"status":"ok","t":3.1,"track_id":"ac121a"}
+{"detector":"mock","icao":"ac1cac","obs_id":708,"reasons":[],"score":0.608,"status":"ok","t":3.1,"track_id":"ac1cac"}
+{"detector":"mock","icao":"ace621","obs_id":709,"reasons":[],"score":1.0,"status":"ok","t":3.1,"track_id":"ace621"}
+{"detector":"mock","icao":"ace621","obs_id":710,"reasons":[],"score":0.967,"status":"ok","t":3.1,"track_id":"ace621"}
+{"detector":"mock","icao":"adf992","obs_id":711,"reasons":[],"score":null,"status":"warming","t":3.1,"track_id":"adf992"}
+{"detector":"mock","icao":"a4aea7","obs_id":712,"reasons":[],"score":0.847,"status":"ok","t":3.2,"track_id":"a4aea7"}
+{"detector":"mock","icao":"ac48d3","obs_id":713,"reasons":[],"score":0.829,"status":"ok","t":3.2,"track_id":"ac48d3"}
+{"detector":"mock","icao":"ac8009","obs_id":714,"reasons":[],"score":1.0,"status":"ok","t":3.2,"track_id":"ac8009"}
+{"detector":"mock","icao":"a16ff1","obs_id":715,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.525}],"score":0.475,"status":"ok","t":3.3,"track_id":"a16ff1"}
+{"detector":"mock","icao":"a22ac6","obs_id":716,"reasons":[],"score":1.0,"status":"ok","t":3.3,"track_id":"a22ac6"}
+{"detector":"mock","icao":"a3aca6","obs_id":717,"reasons":[],"score":0.672,"status":"ok","t":3.3,"track_id":"a3aca6"}
+{"detector":"mock","icao":"a8b22f","obs_id":718,"reasons":[],"score":0.652,"status":"ok","t":3.3,"track_id":"a8b22f"}
+{"detector":"mock","icao":"ac48f2","obs_id":719,"reasons":[],"score":null,"status":"warming","t":3.3,"track_id":"ac48f2"}
+{"detector":"mock","icao":"a16adc","obs_id":720,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.519}],"score":0.481,"status":"ok","t":3.4,"track_id":"a16adc"}
+{"detector":"mock","icao":"a51af8","obs_id":721,"reasons":[],"score":0.834,"status":"ok","t":3.4,"track_id":"a51af8"}
+{"detector":"mock","icao":"adf993","obs_id":722,"reasons":[],"score":0.652,"status":"ok","t":3.4,"track_id":"adf993"}
+{"detector":"mock","icao":"a04641","obs_id":723,"reasons":[],"score":0.665,"status":"ok","t":3.5,"track_id":"a04641"}
+{"detector":"mock","icao":"a07f75","obs_id":724,"reasons":[],"score":null,"status":"na","t":3.5,"track_id":"a07f75"}
+{"detector":"mock","icao":"a29dee","obs_id":725,"reasons":[],"score":null,"status":"na","t":3.5,"track_id":"a29dee"}
+{"detector":"mock","icao":"a6e767","obs_id":726,"reasons":[],"score":0.876,"status":"ok","t":3.5,"track_id":"a6e767"}
+{"detector":"mock","icao":"a7598c","obs_id":727,"reasons":[],"score":0.905,"status":"ok","t":3.5,"track_id":"a7598c"}
+{"detector":"mock","icao":"adf991","obs_id":728,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.591}],"score":0.409,"status":"ok","t":3.5,"track_id":"adf991"}
+{"detector":"mock","icao":"adfbde","obs_id":729,"reasons":[],"score":0.72,"status":"ok","t":3.5,"track_id":"adfbde"}
+{"detector":"mock","icao":"a07f75","obs_id":730,"reasons":[],"score":null,"status":"na","t":3.6,"track_id":"a07f75"}
+{"detector":"mock","icao":"a22ac6","obs_id":731,"reasons":[],"score":0.898,"status":"ok","t":3.6,"track_id":"a22ac6"}
+{"detector":"mock","icao":"a54cbc","obs_id":732,"reasons":[],"score":null,"status":"na","t":3.6,"track_id":"a54cbc"}
+{"detector":"mock","icao":"a59b5e","obs_id":733,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.43}],"score":0.57,"status":"ok","t":3.6,"track_id":"a59b5e"}
+{"detector":"mock","icao":"a88cbc","obs_id":734,"reasons":[],"score":0.808,"status":"ok","t":3.6,"track_id":"a88cbc"}
+{"detector":"mock","icao":"a88cbc","obs_id":735,"reasons":[],"score":0.923,"status":"ok","t":3.6,"track_id":"a88cbc"}
+{"detector":"mock","icao":"a95d96","obs_id":736,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.46}],"score":0.54,"status":"ok","t":3.6,"track_id":"a95d96"}
+{"detector":"mock","icao":"aa8311","obs_id":737,"reasons":[],"score":0.754,"status":"ok","t":3.6,"track_id":"aa8311"}
+{"detector":"mock","icao":"abfe42","obs_id":738,"reasons":[],"score":0.98,"status":"ok","t":3.6,"track_id":"abfe42"}
+{"detector":"mock","icao":"ace621","obs_id":739,"reasons":[],"score":1.0,"status":"ok","t":3.6,"track_id":"ace621"}
+{"detector":"mock","icao":"a18b38","obs_id":740,"reasons":[],"score":1.0,"status":"ok","t":3.7,"track_id":"a18b38"}
+{"detector":"mock","icao":"a21f57","obs_id":741,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.548}],"score":0.452,"status":"ok","t":3.7,"track_id":"a21f57"}
+{"detector":"mock","icao":"a2ffcb","obs_id":742,"reasons":[],"score":1.0,"status":"ok","t":3.7,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a2ffcb","obs_id":743,"reasons":[],"score":1.0,"status":"ok","t":3.7,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"ab7d44","obs_id":744,"reasons":[],"score":1.0,"status":"ok","t":3.7,"track_id":"ab7d44"}
+{"detector":"mock","icao":"adfbdd","obs_id":745,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.475}],"score":0.525,"status":"ok","t":3.7,"track_id":"adfbdd"}
+{"detector":"mock","icao":"a0036b","obs_id":746,"reasons":[],"score":0.845,"status":"ok","t":3.8,"track_id":"a0036b"}
+{"detector":"mock","icao":"a05f92","obs_id":747,"reasons":[],"score":null,"status":"na","t":3.8,"track_id":"a05f92"}
+{"detector":"mock","icao":"a08714","obs_id":748,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.543}],"score":0.457,"status":"ok","t":3.8,"track_id":"a08714"}
+{"detector":"mock","icao":"a172f8","obs_id":749,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.559}],"score":0.441,"status":"ok","t":3.8,"track_id":"a172f8"}
+{"detector":"mock","icao":"a434f9","obs_id":750,"reasons":[],"score":0.773,"status":"ok","t":3.8,"track_id":"a434f9"}
+{"detector":"mock","icao":"a46d3c","obs_id":751,"reasons":[],"score":null,"status":"na","t":3.8,"track_id":"a46d3c"}
+{"detector":"mock","icao":"a6f9fa","obs_id":752,"reasons":[],"score":0.665,"status":"ok","t":3.8,"track_id":"a6f9fa"}
+{"detector":"mock","icao":"a7d769","obs_id":753,"reasons":[],"score":0.987,"status":"ok","t":3.8,"track_id":"a7d769"}
+{"detector":"mock","icao":"a806e0","obs_id":754,"reasons":[],"score":1.0,"status":"ok","t":3.8,"track_id":"a806e0"}
+{"detector":"mock","icao":"a955e9","obs_id":755,"reasons":[],"score":0.642,"status":"ok","t":3.8,"track_id":"a955e9"}
+{"detector":"mock","icao":"aa477b","obs_id":756,"reasons":[],"score":0.651,"status":"ok","t":3.8,"track_id":"aa477b"}
+{"detector":"mock","icao":"ab1c04","obs_id":757,"reasons":[],"score":0.931,"status":"ok","t":3.8,"track_id":"ab1c04"}
+{"detector":"mock","icao":"adf992","obs_id":758,"reasons":[],"score":0.879,"status":"ok","t":3.8,"track_id":"adf992"}
+{"detector":"mock","icao":"adfbdf","obs_id":759,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.458}],"score":0.542,"status":"ok","t":3.8,"track_id":"adfbdf"}
+{"detector":"mock","icao":"adfbe0","obs_id":760,"reasons":[],"score":1.0,"status":"ok","t":3.8,"track_id":"adfbe0"}
+{"detector":"mock","icao":"a125a3","obs_id":761,"reasons":[],"score":0.871,"status":"ok","t":3.9,"track_id":"a125a3"}
+{"detector":"mock","icao":"a21f57","obs_id":762,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.455}],"score":0.545,"status":"ok","t":3.9,"track_id":"a21f57"}
+{"detector":"mock","icao":"a33734","obs_id":763,"reasons":[],"score":0.811,"status":"ok","t":3.9,"track_id":"a33734"}
+{"detector":"mock","icao":"a33734","obs_id":764,"reasons":[],"score":0.776,"status":"ok","t":3.9,"track_id":"a33734"}
+{"detector":"mock","icao":"a43b5a","obs_id":765,"reasons":[],"score":null,"status":"error","t":3.9,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a4945f","obs_id":766,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.548}],"score":0.452,"status":"ok","t":3.9,"track_id":"a4945f"}
+{"detector":"mock","icao":"a4aea7","obs_id":767,"reasons":[],"score":0.82,"status":"ok","t":3.9,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a4f790","obs_id":768,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.497}],"score":0.503,"status":"ok","t":3.9,"track_id":"a4f790"}
+{"detector":"mock","icao":"a4f790","obs_id":769,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.427}],"score":0.573,"status":"ok","t":3.9,"track_id":"a4f790"}
+{"detector":"mock","icao":"a5cf41","obs_id":770,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.429}],"score":0.571,"status":"ok","t":3.9,"track_id":"a5cf41"}
+{"detector":"mock","icao":"a955e9","obs_id":771,"reasons":[],"score":0.7,"status":"ok","t":3.9,"track_id":"a955e9"}
+{"detector":"mock","icao":"a999d6","obs_id":772,"reasons":[],"score":null,"status":"na","t":3.9,"track_id":"a999d6"}
+{"detector":"mock","icao":"aa7abd","obs_id":773,"reasons":[],"score":0.61,"status":"ok","t":3.9,"track_id":"aa7abd"}
+{"detector":"mock","icao":"abadf9","obs_id":774,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.487}],"score":0.513,"status":"ok","t":3.9,"track_id":"abadf9"}
+{"detector":"mock","icao":"ac8009","obs_id":775,"reasons":[],"score":0.973,"status":"ok","t":3.9,"track_id":"ac8009"}
+{"detector":"mock","icao":"ad5a7f","obs_id":776,"reasons":[],"score":null,"status":"na","t":3.9,"track_id":"ad5a7f"}
+{"detector":"mock","icao":"ad8769","obs_id":777,"reasons":[],"score":null,"status":"na","t":3.9,"track_id":"ad8769"}
+{"detector":"mock","icao":"a0036b","obs_id":778,"reasons":[],"score":0.839,"status":"ok","t":4.0,"track_id":"a0036b"}
+{"detector":"mock","icao":"a05dba","obs_id":779,"reasons":[],"score":null,"status":"na","t":4.0,"track_id":"a05dba"}
+{"detector":"mock","icao":"a05f92","obs_id":780,"reasons":[],"score":null,"status":"na","t":4.0,"track_id":"a05f92"}
+{"detector":"mock","icao":"a08714","obs_id":781,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.448}],"score":0.552,"status":"ok","t":4.0,"track_id":"a08714"}
+{"detector":"mock","icao":"a094e5","obs_id":782,"reasons":[],"score":0.999,"status":"ok","t":4.0,"track_id":"a094e5"}
+{"detector":"mock","icao":"a094e5","obs_id":783,"reasons":[],"score":1.0,"status":"ok","t":4.0,"track_id":"a094e5"}
+{"detector":"mock","icao":"a0a80e","obs_id":784,"reasons":[],"score":0.844,"status":"ok","t":4.0,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a0e5d7","obs_id":785,"reasons":[],"score":0.93,"status":"ok","t":4.0,"track_id":"a0e5d7"}
+{"detector":"mock","icao":"a0e5d7","obs_id":786,"reasons":[],"score":0.923,"status":"ok","t":4.0,"track_id":"a0e5d7"}
+{"detector":"mock","icao":"a16adc","obs_id":787,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.547}],"score":0.453,"status":"ok","t":4.0,"track_id":"a16adc"}
+{"detector":"mock","icao":"a16ec2","obs_id":788,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.527}],"score":0.473,"status":"ok","t":4.0,"track_id":"a16ec2"}
+{"detector":"mock","icao":"a172f8","obs_id":789,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.553}],"score":0.447,"status":"ok","t":4.0,"track_id":"a172f8"}
+{"detector":"mock","icao":"a19b18","obs_id":790,"reasons":[],"score":0.796,"status":"ok","t":4.0,"track_id":"a19b18"}
+{"detector":"mock","icao":"a21729","obs_id":791,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.519}],"score":0.481,"status":"ok","t":4.0,"track_id":"a21729"}
+{"detector":"mock","icao":"a21729","obs_id":792,"reasons":[],"score":0.632,"status":"ok","t":4.0,"track_id":"a21729"}
+{"detector":"mock","icao":"a21f57","obs_id":793,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.595}],"score":0.405,"status":"ok","t":4.0,"track_id":"a21f57"}
+{"detector":"mock","icao":"a29dee","obs_id":794,"reasons":[],"score":null,"status":"na","t":4.0,"track_id":"a29dee"}
+{"detector":"mock","icao":"a31a96","obs_id":795,"reasons":[],"score":0.918,"status":"ok","t":4.0,"track_id":"a31a96"}
+{"detector":"mock","icao":"a31a96","obs_id":796,"reasons":[],"score":0.882,"status":"ok","t":4.0,"track_id":"a31a96"}
+{"detector":"mock","icao":"a39630","obs_id":797,"reasons":[],"score":0.679,"status":"ok","t":4.0,"track_id":"a39630"}
+{"detector":"mock","icao":"a39630","obs_id":798,"reasons":[],"score":0.64,"status":"ok","t":4.0,"track_id":"a39630"}
+{"detector":"mock","icao":"a3b87f","obs_id":799,"reasons":[],"score":null,"status":"na","t":4.0,"track_id":"a3b87f"}
+{"detector":"mock","icao":"a46d3c","obs_id":800,"reasons":[],"score":null,"status":"na","t":4.0,"track_id":"a46d3c"}
+{"detector":"mock","icao":"a62800","obs_id":801,"reasons":[],"score":0.97,"status":"ok","t":4.0,"track_id":"a62800"}
+{"detector":"mock","icao":"a690fb","obs_id":802,"reasons":[],"score":1.0,"status":"ok","t":4.0,"track_id":"a690fb"}
+{"detector":"mock","icao":"a690fb","obs_id":803,"reasons":[],"score":1.0,"status":"ok","t":4.0,"track_id":"a690fb"}
+{"detector":"mock","icao":"a6d88b","obs_id":804,"reasons":[],"score":0.737,"status":"ok","t":4.0,"track_id":"a6d88b"}
+{"detector":"mock","icao":"a999d6","obs_id":805,"reasons":[],"score":null,"status":"na","t":4.0,"track_id":"a999d6"}
+{"detector":"mock","icao":"ab3452","obs_id":806,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.419}],"score":0.581,"status":"ok","t":4.0,"track_id":"ab3452"}
+{"detector":"mock","icao":"ab3452","obs_id":807,"reasons":[],"score":0.634,"status":"ok","t":4.0,"track_id":"ab3452"}
+{"detector":"mock","icao":"abd9d7","obs_id":808,"reasons":[],"score":null,"status":"na","t":4.0,"track_id":"abd9d7"}
+{"detector":"mock","icao":"abd9d7","obs_id":809,"reasons":[],"score":null,"status":"na","t":4.0,"track_id":"abd9d7"}
+{"detector":"mock","icao":"abfe42","obs_id":810,"reasons":[],"score":0.998,"status":"ok","t":4.0,"track_id":"abfe42"}
+{"detector":"mock","icao":"ac1cac","obs_id":811,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.428}],"score":0.572,"status":"ok","t":4.0,"track_id":"ac1cac"}
+{"detector":"mock","icao":"ac6fa4","obs_id":812,"reasons":[],"score":0.823,"status":"ok","t":4.0,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"ac6fa4","obs_id":813,"reasons":[],"score":0.777,"status":"ok","t":4.0,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"71bc20","obs_id":814,"reasons":[],"score":1.0,"status":"ok","t":4.1,"track_id":"71bc20"}
+{"detector":"mock","icao":"a03067","obs_id":815,"reasons":[],"score":1.0,"status":"ok","t":4.1,"track_id":"a03067"}
+{"detector":"mock","icao":"a3a0ca","obs_id":816,"reasons":[],"score":0.898,"status":"ok","t":4.1,"track_id":"a3a0ca"}
+{"detector":"mock","icao":"a51af8","obs_id":817,"reasons":[],"score":0.719,"status":"ok","t":4.1,"track_id":"a51af8"}
+{"detector":"mock","icao":"a57f04","obs_id":818,"reasons":[],"score":0.791,"status":"ok","t":4.1,"track_id":"a57f04"}
+{"detector":"mock","icao":"a7598c","obs_id":819,"reasons":[],"score":0.915,"status":"ok","t":4.1,"track_id":"a7598c"}
+{"detector":"mock","icao":"a76668","obs_id":820,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.413}],"score":0.587,"status":"ok","t":4.1,"track_id":"a76668"}
+{"detector":"mock","icao":"a76668","obs_id":821,"reasons":[],"score":0.715,"status":"ok","t":4.1,"track_id":"a76668"}
+{"detector":"mock","icao":"a806e0","obs_id":822,"reasons":[],"score":1.0,"status":"ok","t":4.1,"track_id":"a806e0"}
+{"detector":"mock","icao":"a9ffeb","obs_id":823,"reasons":[],"score":null,"status":"na","t":4.1,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"aa477b","obs_id":824,"reasons":[],"score":0.636,"status":"ok","t":4.1,"track_id":"aa477b"}
+{"detector":"mock","icao":"ab1c04","obs_id":825,"reasons":[],"score":0.905,"status":"ok","t":4.1,"track_id":"ab1c04"}
+{"detector":"mock","icao":"abe4db","obs_id":826,"reasons":[],"score":0.601,"status":"ok","t":4.1,"track_id":"abe4db"}
+{"detector":"mock","icao":"ac121a","obs_id":827,"reasons":[],"score":null,"status":"error","t":4.1,"track_id":"ac121a"}
+{"detector":"mock","icao":"ac121a","obs_id":828,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.468}],"score":0.532,"status":"ok","t":4.1,"track_id":"ac121a"}
+{"detector":"mock","icao":"ac929c","obs_id":829,"reasons":[],"score":0.904,"status":"ok","t":4.1,"track_id":"ac929c"}
+{"detector":"mock","icao":"ace621","obs_id":830,"reasons":[],"score":0.963,"status":"ok","t":4.1,"track_id":"ace621"}
+{"detector":"mock","icao":"adb653","obs_id":831,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.446}],"score":0.554,"status":"ok","t":4.1,"track_id":"adb653"}
+{"detector":"mock","icao":"a22ac6","obs_id":832,"reasons":[],"score":0.957,"status":"ok","t":4.2,"track_id":"a22ac6"}
+{"detector":"mock","icao":"aa477b","obs_id":833,"reasons":[],"score":0.67,"status":"ok","t":4.3,"track_id":"aa477b"}
+{"detector":"mock","icao":"ac48f2","obs_id":834,"reasons":[],"score":1.0,"status":"ok","t":4.3,"track_id":"ac48f2"}
+{"detector":"mock","icao":"adf993","obs_id":835,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.463}],"score":0.537,"status":"ok","t":4.3,"track_id":"adf993"}
+{"detector":"mock","icao":"a0103b","obs_id":836,"reasons":[],"score":0.769,"status":"ok","t":4.4,"track_id":"a0103b"}
+{"detector":"mock","icao":"a04641","obs_id":837,"reasons":[],"score":0.622,"status":"ok","t":4.4,"track_id":"a04641"}
+{"detector":"mock","icao":"a3aca6","obs_id":838,"reasons":[],"score":0.606,"status":"ok","t":4.4,"track_id":"a3aca6"}
+{"detector":"mock","icao":"a4945f","obs_id":839,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.508}],"score":0.492,"status":"ok","t":4.4,"track_id":"a4945f"}
+{"detector":"mock","icao":"a59b5e","obs_id":840,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.458}],"score":0.542,"status":"ok","t":4.4,"track_id":"a59b5e"}
+{"detector":"mock","icao":"a806e0","obs_id":841,"reasons":[],"score":1.0,"status":"ok","t":4.4,"track_id":"a806e0"}
+{"detector":"mock","icao":"a95d96","obs_id":842,"reasons":[],"score":0.678,"status":"ok","t":4.4,"track_id":"a95d96"}
+{"detector":"mock","icao":"abadf9","obs_id":843,"reasons":[],"score":0.655,"status":"ok","t":4.4,"track_id":"abadf9"}
+{"detector":"mock","icao":"abe4db","obs_id":844,"reasons":[],"score":0.613,"status":"ok","t":4.4,"track_id":"abe4db"}
+{"detector":"mock","icao":"a0e5d7","obs_id":845,"reasons":[],"score":0.885,"status":"ok","t":4.5,"track_id":"a0e5d7"}
+{"detector":"mock","icao":"a19b18","obs_id":846,"reasons":[],"score":0.826,"status":"ok","t":4.5,"track_id":"a19b18"}
+{"detector":"mock","icao":"a21729","obs_id":847,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.453}],"score":0.547,"status":"ok","t":4.5,"track_id":"a21729"}
+{"detector":"mock","icao":"a54cbc","obs_id":848,"reasons":[],"score":null,"status":"na","t":4.5,"track_id":"a54cbc"}
+{"detector":"mock","icao":"a6e767","obs_id":849,"reasons":[],"score":0.848,"status":"ok","t":4.5,"track_id":"a6e767"}
+{"detector":"mock","icao":"a76668","obs_id":850,"reasons":[],"score":0.641,"status":"ok","t":4.5,"track_id":"a76668"}
+{"detector":"mock","icao":"ab7d44","obs_id":851,"reasons":[],"score":1.0,"status":"ok","t":4.5,"track_id":"ab7d44"}
+{"detector":"mock","icao":"ad8769","obs_id":852,"reasons":[],"score":null,"status":"na","t":4.5,"track_id":"ad8769"}
+{"detector":"mock","icao":"adfbdd","obs_id":853,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.429}],"score":0.571,"status":"ok","t":4.5,"track_id":"adfbdd"}
+{"detector":"mock","icao":"adfbe0","obs_id":854,"reasons":[],"score":1.0,"status":"ok","t":4.5,"track_id":"adfbe0"}
+{"detector":"mock","icao":"a03067","obs_id":855,"reasons":[],"score":0.964,"status":"ok","t":4.6,"track_id":"a03067"}
+{"detector":"mock","icao":"a07f75","obs_id":856,"reasons":[],"score":null,"status":"na","t":4.6,"track_id":"a07f75"}
+{"detector":"mock","icao":"a2ffcb","obs_id":857,"reasons":[],"score":1.0,"status":"ok","t":4.6,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a3b87f","obs_id":858,"reasons":[],"score":null,"status":"na","t":4.6,"track_id":"a3b87f"}
+{"detector":"mock","icao":"a4aea7","obs_id":859,"reasons":[],"score":0.869,"status":"ok","t":4.6,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a6b833","obs_id":860,"reasons":[],"score":null,"status":"warming","t":4.6,"track_id":"a6b833"}
+{"detector":"mock","icao":"a7d769","obs_id":861,"reasons":[],"score":0.93,"status":"ok","t":4.6,"track_id":"a7d769"}
+{"detector":"mock","icao":"ab1c04","obs_id":862,"reasons":[],"score":0.892,"status":"ok","t":4.6,"track_id":"ab1c04"}
+{"detector":"mock","icao":"ace621","obs_id":863,"reasons":[],"score":1.0,"status":"ok","t":4.6,"track_id":"ace621"}
+{"detector":"mock","icao":"adfbdf","obs_id":864,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.562}],"score":0.438,"status":"ok","t":4.6,"track_id":"adfbdf"}
+{"detector":"mock","icao":"a08714","obs_id":865,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.449}],"score":0.551,"status":"ok","t":4.7,"track_id":"a08714"}
+{"detector":"mock","icao":"a16adc","obs_id":866,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.545}],"score":0.455,"status":"ok","t":4.7,"track_id":"a16adc"}
+{"detector":"mock","icao":"a46d3c","obs_id":867,"reasons":[],"score":null,"status":"na","t":4.7,"track_id":"a46d3c"}
+{"detector":"mock","icao":"aa7abd","obs_id":868,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.403}],"score":0.597,"status":"ok","t":4.7,"track_id":"aa7abd"}
+{"detector":"mock","icao":"ac929c","obs_id":869,"reasons":[],"score":0.824,"status":"ok","t":4.7,"track_id":"ac929c"}
+{"detector":"mock","icao":"a05dba","obs_id":870,"reasons":[],"score":null,"status":"na","t":4.8,"track_id":"a05dba"}
+{"detector":"mock","icao":"a05f92","obs_id":871,"reasons":[],"score":null,"status":"na","t":4.8,"track_id":"a05f92"}
+{"detector":"mock","icao":"a094e5","obs_id":872,"reasons":[],"score":0.987,"status":"ok","t":4.8,"track_id":"a094e5"}
+{"detector":"mock","icao":"a21729","obs_id":873,"reasons":[],"score":0.619,"status":"ok","t":4.8,"track_id":"a21729"}
+{"detector":"mock","icao":"a3b87f","obs_id":874,"reasons":[],"score":null,"status":"na","t":4.8,"track_id":"a3b87f"}
+{"detector":"mock","icao":"a46d3c","obs_id":875,"reasons":[],"score":null,"status":"na","t":4.8,"track_id":"a46d3c"}
+{"detector":"mock","icao":"a51af8","obs_id":876,"reasons":[],"score":0.862,"status":"ok","t":4.8,"track_id":"a51af8"}
+{"detector":"mock","icao":"a7d769","obs_id":877,"reasons":[],"score":0.979,"status":"ok","t":4.8,"track_id":"a7d769"}
+{"detector":"mock","icao":"a955e9","obs_id":878,"reasons":[],"score":0.786,"status":"ok","t":4.8,"track_id":"a955e9"}
+{"detector":"mock","icao":"abe4db","obs_id":879,"reasons":[],"score":0.609,"status":"ok","t":4.8,"track_id":"abe4db"}
+{"detector":"mock","icao":"abfe42","obs_id":880,"reasons":[],"score":1.0,"status":"ok","t":4.8,"track_id":"abfe42"}
+{"detector":"mock","icao":"a05dba","obs_id":881,"reasons":[],"score":null,"status":"na","t":4.9,"track_id":"a05dba"}
+{"detector":"mock","icao":"a07f75","obs_id":882,"reasons":[],"score":null,"status":"na","t":4.9,"track_id":"a07f75"}
+{"detector":"mock","icao":"a0a80e","obs_id":883,"reasons":[],"score":0.88,"status":"ok","t":4.9,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a125a3","obs_id":884,"reasons":[],"score":0.917,"status":"ok","t":4.9,"track_id":"a125a3"}
+{"detector":"mock","icao":"a172f8","obs_id":885,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.514}],"score":0.486,"status":"ok","t":4.9,"track_id":"a172f8"}
+{"detector":"mock","icao":"a172f8","obs_id":886,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.532}],"score":0.468,"status":"ok","t":4.9,"track_id":"a172f8"}
+{"detector":"mock","icao":"a18b38","obs_id":887,"reasons":[],"score":1.0,"status":"ok","t":4.9,"track_id":"a18b38"}
+{"detector":"mock","icao":"a21f57","obs_id":888,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.535}],"score":0.465,"status":"ok","t":4.9,"track_id":"a21f57"}
+{"detector":"mock","icao":"a22ac6","obs_id":889,"reasons":[],"score":1.0,"status":"ok","t":4.9,"track_id":"a22ac6"}
+{"detector":"mock","icao":"a31a96","obs_id":890,"reasons":[],"score":0.77,"status":"ok","t":4.9,"track_id":"a31a96"}
+{"detector":"mock","icao":"a39630","obs_id":891,"reasons":[],"score":0.751,"status":"ok","t":4.9,"track_id":"a39630"}
+{"detector":"mock","icao":"a3a0ca","obs_id":892,"reasons":[],"score":0.762,"status":"ok","t":4.9,"track_id":"a3a0ca"}
+{"detector":"mock","icao":"a43b5a","obs_id":893,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.53}],"score":0.47,"status":"ok","t":4.9,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a4945f","obs_id":894,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.462}],"score":0.538,"status":"ok","t":4.9,"track_id":"a4945f"}
+{"detector":"mock","icao":"a57f04","obs_id":895,"reasons":[],"score":0.807,"status":"ok","t":4.9,"track_id":"a57f04"}
+{"detector":"mock","icao":"a5cf41","obs_id":896,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.469}],"score":0.531,"status":"ok","t":4.9,"track_id":"a5cf41"}
+{"detector":"mock","icao":"a5cf41","obs_id":897,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.444}],"score":0.556,"status":"ok","t":4.9,"track_id":"a5cf41"}
+{"detector":"mock","icao":"a5d1b9","obs_id":898,"reasons":[],"score":0.83,"status":"ok","t":4.9,"track_id":"a5d1b9"}
+{"detector":"mock","icao":"a955e9","obs_id":899,"reasons":[],"score":0.672,"status":"ok","t":4.9,"track_id":"a955e9"}
+{"detector":"mock","icao":"a999d6","obs_id":900,"reasons":[],"score":null,"status":"na","t":4.9,"track_id":"a999d6"}
+{"detector":"mock","icao":"ac6fa4","obs_id":901,"reasons":[],"score":0.764,"status":"ok","t":4.9,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"ac8009","obs_id":902,"reasons":[],"score":1.0,"status":"ok","t":4.9,"track_id":"ac8009"}
+{"detector":"mock","icao":"71bc20","obs_id":903,"reasons":[],"score":0.976,"status":"ok","t":5.0,"track_id":"71bc20"}
+{"detector":"mock","icao":"a0036b","obs_id":904,"reasons":[],"score":0.753,"status":"ok","t":5.0,"track_id":"a0036b"}
+{"detector":"mock","icao":"a03067","obs_id":905,"reasons":[],"score":1.0,"status":"ok","t":5.0,"track_id":"a03067"}
+{"detector":"mock","icao":"a05f92","obs_id":906,"reasons":[],"score":null,"status":"na","t":5.0,"track_id":"a05f92"}
+{"detector":"mock","icao":"a0a80e","obs_id":907,"reasons":[],"score":0.802,"status":"ok","t":5.0,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a123e2","obs_id":908,"reasons":[],"score":null,"status":"na","t":5.0,"track_id":"a123e2"}
+{"detector":"mock","icao":"a16ec2","obs_id":909,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.458}],"score":0.542,"status":"ok","t":5.0,"track_id":"a16ec2"}
+{"detector":"mock","icao":"a2ffcb","obs_id":910,"reasons":[],"score":1.0,"status":"ok","t":5.0,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a33734","obs_id":911,"reasons":[],"score":0.661,"status":"ok","t":5.0,"track_id":"a33734"}
+{"detector":"mock","icao":"a4aea7","obs_id":912,"reasons":[],"score":0.879,"status":"ok","t":5.0,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a4f790","obs_id":913,"reasons":[],"score":0.632,"status":"ok","t":5.0,"track_id":"a4f790"}
+{"detector":"mock","icao":"a51af8","obs_id":914,"reasons":[],"score":0.682,"status":"ok","t":5.0,"track_id":"a51af8"}
+{"detector":"mock","icao":"a5d1b9","obs_id":915,"reasons":[],"score":0.838,"status":"ok","t":5.0,"track_id":"a5d1b9"}
+{"detector":"mock","icao":"a62800","obs_id":916,"reasons":[],"score":0.943,"status":"ok","t":5.0,"track_id":"a62800"}
+{"detector":"mock","icao":"a6d88b","obs_id":917,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.409}],"score":0.591,"status":"ok","t":5.0,"track_id":"a6d88b"}
+{"detector":"mock","icao":"a6e767","obs_id":918,"reasons":[],"score":0.89,"status":"ok","t":5.0,"track_id":"a6e767"}
+{"detector":"mock","icao":"a7598c","obs_id":919,"reasons":[],"score":0.962,"status":"ok","t":5.0,"track_id":"a7598c"}
+{"detector":"mock","icao":"a7598c","obs_id":920,"reasons":[],"score":0.926,"status":"ok","t":5.0,"track_id":"a7598c"}
+{"detector":"mock","icao":"a76cc0","obs_id":921,"reasons":[],"score":0.78,"status":"ok","t":5.0,"track_id":"a76cc0"}
+{"detector":"mock","icao":"a88cbc","obs_id":922,"reasons":[],"score":0.908,"status":"ok","t":5.0,"track_id":"a88cbc"}
+{"detector":"mock","icao":"a9ffeb","obs_id":923,"reasons":[],"score":null,"status":"na","t":5.0,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"aa8311","obs_id":924,"reasons":[],"score":0.806,"status":"ok","t":5.0,"track_id":"aa8311"}
+{"detector":"mock","icao":"aa8311","obs_id":925,"reasons":[],"score":0.731,"status":"ok","t":5.0,"track_id":"aa8311"}
+{"detector":"mock","icao":"ab1c04","obs_id":926,"reasons":[],"score":0.933,"status":"ok","t":5.0,"track_id":"ab1c04"}
+{"detector":"mock","icao":"ab3452","obs_id":927,"reasons":[],"score":0.6,"status":"ok","t":5.0,"track_id":"ab3452"}
+{"detector":"mock","icao":"ab3452","obs_id":928,"reasons":[],"score":0.696,"status":"ok","t":5.0,"track_id":"ab3452"}
+{"detector":"mock","icao":"ac121a","obs_id":929,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.557}],"score":0.443,"status":"ok","t":5.0,"track_id":"ac121a"}
+{"detector":"mock","icao":"ac6fa4","obs_id":930,"reasons":[],"score":0.716,"status":"ok","t":5.0,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"ad5a7f","obs_id":931,"reasons":[],"score":null,"status":"na","t":5.0,"track_id":"ad5a7f"}
+{"detector":"mock","icao":"a03067","obs_id":932,"reasons":[],"score":0.972,"status":"ok","t":5.1,"track_id":"a03067"}
+{"detector":"mock","icao":"a08714","obs_id":933,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.466}],"score":0.534,"status":"ok","t":5.1,"track_id":"a08714"}
+{"detector":"mock","icao":"a0b821","obs_id":934,"reasons":[],"score":0.882,"status":"ok","t":5.1,"track_id":"a0b821"}
+{"detector":"mock","icao":"a0e5d7","obs_id":935,"reasons":[],"score":0.825,"status":"ok","t":5.1,"track_id":"a0e5d7"}
+{"detector":"mock","icao":"a16adc","obs_id":936,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.488}],"score":0.512,"status":"ok","t":5.1,"track_id":"a16adc"}
+{"detector":"mock","icao":"a18b38","obs_id":937,"reasons":[],"score":1.0,"status":"ok","t":5.1,"track_id":"a18b38"}
+{"detector":"mock","icao":"a1c39a","obs_id":938,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.462}],"score":0.538,"status":"ok","t":5.1,"track_id":"a1c39a"}
+{"detector":"mock","icao":"a29dee","obs_id":939,"reasons":[],"score":null,"status":"na","t":5.1,"track_id":"a29dee"}
+{"detector":"mock","icao":"a29dee","obs_id":940,"reasons":[],"score":null,"status":"na","t":5.1,"track_id":"a29dee"}
+{"detector":"mock","icao":"a2ffcb","obs_id":941,"reasons":[],"score":1.0,"status":"ok","t":5.1,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a31a96","obs_id":942,"reasons":[],"score":0.814,"status":"ok","t":5.1,"track_id":"a31a96"}
+{"detector":"mock","icao":"a33734","obs_id":943,"reasons":[],"score":0.703,"status":"ok","t":5.1,"track_id":"a33734"}
+{"detector":"mock","icao":"a57f04","obs_id":944,"reasons":[],"score":0.668,"status":"ok","t":5.1,"track_id":"a57f04"}
+{"detector":"mock","icao":"a690fb","obs_id":945,"reasons":[],"score":0.952,"status":"ok","t":5.1,"track_id":"a690fb"}
+{"detector":"mock","icao":"a6f9fa","obs_id":946,"reasons":[],"score":0.726,"status":"ok","t":5.1,"track_id":"a6f9fa"}
+{"detector":"mock","icao":"a6f9fa","obs_id":947,"reasons":[],"score":0.69,"status":"ok","t":5.1,"track_id":"a6f9fa"}
+{"detector":"mock","icao":"a999d6","obs_id":948,"reasons":[],"score":null,"status":"na","t":5.1,"track_id":"a999d6"}
+{"detector":"mock","icao":"a9ffeb","obs_id":949,"reasons":[],"score":null,"status":"na","t":5.1,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"aa477b","obs_id":950,"reasons":[],"score":0.674,"status":"ok","t":5.1,"track_id":"aa477b"}
+{"detector":"mock","icao":"aa7abd","obs_id":951,"reasons":[],"score":0.635,"status":"ok","t":5.1,"track_id":"aa7abd"}
+{"detector":"mock","icao":"abd9d7","obs_id":952,"reasons":[],"score":null,"status":"na","t":5.1,"track_id":"abd9d7"}
+{"detector":"mock","icao":"abd9d7","obs_id":953,"reasons":[],"score":null,"status":"na","t":5.1,"track_id":"abd9d7"}
+{"detector":"mock","icao":"ac121a","obs_id":954,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.472}],"score":0.528,"status":"ok","t":5.1,"track_id":"ac121a"}
+{"detector":"mock","icao":"ac1cac","obs_id":955,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.45}],"score":0.55,"status":"ok","t":5.1,"track_id":"ac1cac"}
+{"detector":"mock","icao":"ac929c","obs_id":956,"reasons":[],"score":0.747,"status":"ok","t":5.1,"track_id":"ac929c"}
+{"detector":"mock","icao":"ace621","obs_id":957,"reasons":[],"score":1.0,"status":"ok","t":5.1,"track_id":"ace621"}
+{"detector":"mock","icao":"ad8769","obs_id":958,"reasons":[],"score":null,"status":"na","t":5.1,"track_id":"ad8769"}
+{"detector":"mock","icao":"a05dba","obs_id":959,"reasons":[],"score":null,"status":"na","t":5.2,"track_id":"a05dba"}
+{"detector":"mock","icao":"a05f92","obs_id":960,"reasons":[],"score":null,"status":"na","t":5.2,"track_id":"a05f92"}
+{"detector":"mock","icao":"a16ff1","obs_id":961,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.408}],"score":0.592,"status":"ok","t":5.2,"track_id":"a16ff1"}
+{"detector":"mock","icao":"a22ac6","obs_id":962,"reasons":[],"score":0.904,"status":"ok","t":5.2,"track_id":"a22ac6"}
+{"detector":"mock","icao":"a4945f","obs_id":963,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.486}],"score":0.514,"status":"ok","t":5.2,"track_id":"a4945f"}
+{"detector":"mock","icao":"a51af8","obs_id":964,"reasons":[],"score":0.854,"status":"ok","t":5.2,"track_id":"a51af8"}
+{"detector":"mock","icao":"ab1c04","obs_id":965,"reasons":[],"score":0.956,"status":"ok","t":5.2,"track_id":"ab1c04"}
+{"detector":"mock","icao":"ac929c","obs_id":966,"reasons":[],"score":0.856,"status":"ok","t":5.2,"track_id":"ac929c"}
+{"detector":"mock","icao":"adf993","obs_id":967,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.424}],"score":0.576,"status":"ok","t":5.2,"track_id":"adf993"}
+{"detector":"mock","icao":"a21729","obs_id":968,"reasons":[],"score":0.618,"status":"ok","t":5.3,"track_id":"a21729"}
+{"detector":"mock","icao":"a39630","obs_id":969,"reasons":[],"score":0.667,"status":"ok","t":5.3,"track_id":"a39630"}
+{"detector":"mock","icao":"a3aca6","obs_id":970,"reasons":[],"score":0.737,"status":"ok","t":5.3,"track_id":"a3aca6"}
+{"detector":"mock","icao":"adfbde","obs_id":971,"reasons":[],"score":0.823,"status":"ok","t":5.3,"track_id":"adfbde"}
+{"detector":"mock","icao":"a094e5","obs_id":972,"reasons":[],"score":1.0,"status":"ok","t":5.4,"track_id":"a094e5"}
+{"detector":"mock","icao":"a3a0ca","obs_id":973,"reasons":[],"score":0.728,"status":"ok","t":5.4,"track_id":"a3a0ca"}
+{"detector":"mock","icao":"a4f790","obs_id":974,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.514}],"score":0.486,"status":"ok","t":5.4,"track_id":"a4f790"}
+{"detector":"mock","icao":"a6e767","obs_id":975,"reasons":[],"score":0.985,"status":"ok","t":5.4,"track_id":"a6e767"}
+{"detector":"mock","icao":"ac48d3","obs_id":976,"reasons":[],"score":0.722,"status":"ok","t":5.4,"track_id":"ac48d3"}
+{"detector":"mock","icao":"a0e5d7","obs_id":977,"reasons":[],"score":0.972,"status":"ok","t":5.5,"track_id":"a0e5d7"}
+{"detector":"mock","icao":"a3b87f","obs_id":978,"reasons":[],"score":null,"status":"na","t":5.5,"track_id":"a3b87f"}
+{"detector":"mock","icao":"a59b5e","obs_id":979,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.437}],"score":0.563,"status":"ok","t":5.5,"track_id":"a59b5e"}
+{"detector":"mock","icao":"a7598c","obs_id":980,"reasons":[],"score":1.0,"status":"ok","t":5.5,"track_id":"a7598c"}
+{"detector":"mock","icao":"a95d96","obs_id":981,"reasons":[],"score":0.735,"status":"ok","t":5.5,"track_id":"a95d96"}
+{"detector":"mock","icao":"a9ffeb","obs_id":982,"reasons":[],"score":null,"status":"na","t":5.5,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"ad8769","obs_id":983,"reasons":[],"score":null,"status":"na","t":5.5,"track_id":"ad8769"}
+{"detector":"mock","icao":"adfbdd","obs_id":984,"reasons":[],"score":null,"status":"error","t":5.5,"track_id":"adfbdd"}
+{"detector":"mock","icao":"adfbe0","obs_id":985,"reasons":[],"score":1.0,"status":"ok","t":5.5,"track_id":"adfbe0"}
+{"detector":"mock","icao":"71bc20","obs_id":986,"reasons":[],"score":0.997,"status":"ok","t":5.6,"track_id":"71bc20"}
+{"detector":"mock","icao":"a0036b","obs_id":987,"reasons":[],"score":0.715,"status":"ok","t":5.6,"track_id":"a0036b"}
+{"detector":"mock","icao":"a04641","obs_id":988,"reasons":[],"score":0.629,"status":"ok","t":5.6,"track_id":"a04641"}
+{"detector":"mock","icao":"a21729","obs_id":989,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.506}],"score":0.494,"status":"ok","t":5.6,"track_id":"a21729"}
+{"detector":"mock","icao":"a3b87f","obs_id":990,"reasons":[],"score":null,"status":"na","t":5.6,"track_id":"a3b87f"}
+{"detector":"mock","icao":"a434f9","obs_id":991,"reasons":[],"score":0.687,"status":"ok","t":5.6,"track_id":"a434f9"}
+{"detector":"mock","icao":"a43b5a","obs_id":992,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.447}],"score":0.553,"status":"ok","t":5.6,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a43b5a","obs_id":993,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.448}],"score":0.552,"status":"ok","t":5.6,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a4cc98","obs_id":994,"reasons":[],"score":0.983,"status":"ok","t":5.6,"track_id":"a4cc98"}
+{"detector":"mock","icao":"a5d1b9","obs_id":995,"reasons":[],"score":0.802,"status":"ok","t":5.6,"track_id":"a5d1b9"}
+{"detector":"mock","icao":"a7d769","obs_id":996,"reasons":[],"score":1.0,"status":"ok","t":5.6,"track_id":"a7d769"}
+{"detector":"mock","icao":"a7d769","obs_id":997,"reasons":[],"score":1.0,"status":"ok","t":5.6,"track_id":"a7d769"}
+{"detector":"mock","icao":"a955e9","obs_id":998,"reasons":[],"score":0.794,"status":"ok","t":5.6,"track_id":"a955e9"}
+{"detector":"mock","icao":"ace621","obs_id":999,"reasons":[],"score":1.0,"status":"ok","t":5.6,"track_id":"ace621"}
+{"detector":"mock","icao":"adfbdf","obs_id":1000,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.527}],"score":0.473,"status":"ok","t":5.6,"track_id":"adfbdf"}
+{"detector":"mock","icao":"a0103b","obs_id":1001,"reasons":[],"score":0.783,"status":"ok","t":5.7,"track_id":"a0103b"}
+{"detector":"mock","icao":"a08714","obs_id":1002,"reasons":[],"score":0.624,"status":"ok","t":5.7,"track_id":"a08714"}
+{"detector":"mock","icao":"a16adc","obs_id":1003,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.48}],"score":0.52,"status":"ok","t":5.7,"track_id":"a16adc"}
+{"detector":"mock","icao":"a4aea7","obs_id":1004,"reasons":[],"score":0.884,"status":"ok","t":5.7,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a5127c","obs_id":1005,"reasons":[],"score":0.678,"status":"ok","t":5.7,"track_id":"a5127c"}
+{"detector":"mock","icao":"a806e0","obs_id":1006,"reasons":[],"score":1.0,"status":"ok","t":5.7,"track_id":"a806e0"}
+{"detector":"mock","icao":"aa2a54","obs_id":1007,"reasons":[],"score":null,"status":"na","t":5.7,"track_id":"aa2a54"}
+{"detector":"mock","icao":"aa7abd","obs_id":1008,"reasons":[],"score":0.677,"status":"ok","t":5.7,"track_id":"aa7abd"}
+{"detector":"mock","icao":"abe4db","obs_id":1009,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.485}],"score":0.515,"status":"ok","t":5.7,"track_id":"abe4db"}
+{"detector":"mock","icao":"a172f8","obs_id":1010,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.534}],"score":0.466,"status":"ok","t":5.8,"track_id":"a172f8"}
+{"detector":"mock","icao":"a1c39a","obs_id":1011,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.418}],"score":0.582,"status":"ok","t":5.8,"track_id":"a1c39a"}
+{"detector":"mock","icao":"a1c39a","obs_id":1012,"reasons":[],"score":0.628,"status":"ok","t":5.8,"track_id":"a1c39a"}
+{"detector":"mock","icao":"a21f57","obs_id":1013,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.519}],"score":0.481,"status":"ok","t":5.8,"track_id":"a21f57"}
+{"detector":"mock","icao":"a31a96","obs_id":1014,"reasons":[],"score":0.81,"status":"ok","t":5.8,"track_id":"a31a96"}
+{"detector":"mock","icao":"a33734","obs_id":1015,"reasons":[],"score":0.7,"status":"ok","t":5.8,"track_id":"a33734"}
+{"detector":"mock","icao":"a57f04","obs_id":1016,"reasons":[],"score":0.651,"status":"ok","t":5.8,"track_id":"a57f04"}
+{"detector":"mock","icao":"a6f9fa","obs_id":1017,"reasons":[],"score":0.85,"status":"ok","t":5.8,"track_id":"a6f9fa"}
+{"detector":"mock","icao":"aa477b","obs_id":1018,"reasons":[],"score":0.741,"status":"ok","t":5.8,"track_id":"aa477b"}
+{"detector":"mock","icao":"ab1c04","obs_id":1019,"reasons":[],"score":1.0,"status":"ok","t":5.8,"track_id":"ab1c04"}
+{"detector":"mock","icao":"abf8e0","obs_id":1020,"reasons":[],"score":0.872,"status":"ok","t":5.8,"track_id":"abf8e0"}
+{"detector":"mock","icao":"ac1cac","obs_id":1021,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.459}],"score":0.541,"status":"ok","t":5.8,"track_id":"ac1cac"}
+{"detector":"mock","icao":"ac6fa4","obs_id":1022,"reasons":[],"score":0.794,"status":"ok","t":5.8,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"adb653","obs_id":1023,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.438}],"score":0.562,"status":"ok","t":5.8,"track_id":"adb653"}
+{"detector":"mock","icao":"adb653","obs_id":1024,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.517}],"score":0.483,"status":"ok","t":5.8,"track_id":"adb653"}
+{"detector":"mock","icao":"a19b18","obs_id":1025,"reasons":[],"score":0.871,"status":"ok","t":5.9,"track_id":"a19b18"}
+{"detector":"mock","icao":"a46d3c","obs_id":1026,"reasons":[],"score":null,"status":"na","t":5.9,"track_id":"a46d3c"}
+{"detector":"mock","icao":"a51af8","obs_id":1027,"reasons":[],"score":0.756,"status":"ok","t":5.9,"track_id":"a51af8"}
+{"detector":"mock","icao":"a54cbc","obs_id":1028,"reasons":[],"score":null,"status":"na","t":5.9,"track_id":"a54cbc"}
+{"detector":"mock","icao":"a5cf41","obs_id":1029,"reasons":[],"score":0.62,"status":"ok","t":5.9,"track_id":"a5cf41"}
+{"detector":"mock","icao":"a62800","obs_id":1030,"reasons":[],"score":0.948,"status":"ok","t":5.9,"track_id":"a62800"}
+{"detector":"mock","icao":"a62800","obs_id":1031,"reasons":[],"score":1.0,"status":"ok","t":5.9,"track_id":"a62800"}
+{"detector":"mock","icao":"a6d88b","obs_id":1032,"reasons":[],"score":0.77,"status":"ok","t":5.9,"track_id":"a6d88b"}
+{"detector":"mock","icao":"a6e767","obs_id":1033,"reasons":[],"score":1.0,"status":"ok","t":5.9,"track_id":"a6e767"}
+{"detector":"mock","icao":"a7598c","obs_id":1034,"reasons":[],"score":0.93,"status":"ok","t":5.9,"track_id":"a7598c"}
+{"detector":"mock","icao":"a8b22f","obs_id":1035,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.41}],"score":0.59,"status":"ok","t":5.9,"track_id":"a8b22f"}
+{"detector":"mock","icao":"a999d6","obs_id":1036,"reasons":[],"score":null,"status":"na","t":5.9,"track_id":"a999d6"}
+{"detector":"mock","icao":"ab3452","obs_id":1037,"reasons":[],"score":0.628,"status":"ok","t":5.9,"track_id":"ab3452"}
+{"detector":"mock","icao":"ab3452","obs_id":1038,"reasons":[],"score":0.616,"status":"ok","t":5.9,"track_id":"ab3452"}
+{"detector":"mock","icao":"ac121a","obs_id":1039,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.561}],"score":0.439,"status":"ok","t":5.9,"track_id":"ac121a"}
+{"detector":"mock","icao":"ace621","obs_id":1040,"reasons":[],"score":1.0,"status":"ok","t":5.9,"track_id":"ace621"}
+{"detector":"mock","icao":"adf992","obs_id":1041,"reasons":[],"score":0.749,"status":"ok","t":5.9,"track_id":"adf992"}
+{"detector":"mock","icao":"a03067","obs_id":1042,"reasons":[],"score":1.0,"status":"ok","t":6.0,"track_id":"a03067"}
+{"detector":"mock","icao":"a05f92","obs_id":1043,"reasons":[],"score":null,"status":"na","t":6.0,"track_id":"a05f92"}
+{"detector":"mock","icao":"a07f75","obs_id":1044,"reasons":[],"score":null,"status":"na","t":6.0,"track_id":"a07f75"}
+{"detector":"mock","icao":"a094e5","obs_id":1045,"reasons":[],"score":1.0,"status":"ok","t":6.0,"track_id":"a094e5"}
+{"detector":"mock","icao":"a0a80e","obs_id":1046,"reasons":[],"score":0.922,"status":"ok","t":6.0,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a0a80e","obs_id":1047,"reasons":[],"score":0.974,"status":"ok","t":6.0,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a16ec2","obs_id":1048,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.497}],"score":0.503,"status":"ok","t":6.0,"track_id":"a16ec2"}
+{"detector":"mock","icao":"a19b18","obs_id":1049,"reasons":[],"score":0.872,"status":"ok","t":6.0,"track_id":"a19b18"}
+{"detector":"mock","icao":"a2ffcb","obs_id":1050,"reasons":[],"score":1.0,"status":"ok","t":6.0,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a31a96","obs_id":1051,"reasons":[],"score":0.855,"status":"ok","t":6.0,"track_id":"a31a96"}
+{"detector":"mock","icao":"a4aea7","obs_id":1052,"reasons":[],"score":0.98,"status":"ok","t":6.0,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a5cf41","obs_id":1053,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.471}],"score":0.529,"status":"ok","t":6.0,"track_id":"a5cf41"}
+{"detector":"mock","icao":"a675e8","obs_id":1054,"reasons":[],"score":null,"status":"warming","t":6.0,"track_id":"a675e8"}
+{"detector":"mock","icao":"a690fb","obs_id":1055,"reasons":[],"score":1.0,"status":"ok","t":6.0,"track_id":"a690fb"}
+{"detector":"mock","icao":"a76668","obs_id":1056,"reasons":[],"score":0.689,"status":"ok","t":6.0,"track_id":"a76668"}
+{"detector":"mock","icao":"a76668","obs_id":1057,"reasons":[],"score":0.677,"status":"ok","t":6.0,"track_id":"a76668"}
+{"detector":"mock","icao":"a806e0","obs_id":1058,"reasons":[],"score":1.0,"status":"ok","t":6.0,"track_id":"a806e0"}
+{"detector":"mock","icao":"a88cbc","obs_id":1059,"reasons":[],"score":0.785,"status":"ok","t":6.0,"track_id":"a88cbc"}
+{"detector":"mock","icao":"a954cc","obs_id":1060,"reasons":[],"score":0.909,"status":"ok","t":6.0,"track_id":"a954cc"}
+{"detector":"mock","icao":"a9ffeb","obs_id":1061,"reasons":[],"score":null,"status":"na","t":6.0,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"aa477b","obs_id":1062,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.419}],"score":0.581,"status":"ok","t":6.0,"track_id":"aa477b"}
+{"detector":"mock","icao":"aa7abd","obs_id":1063,"reasons":[],"score":0.645,"status":"ok","t":6.0,"track_id":"aa7abd"}
+{"detector":"mock","icao":"aa8311","obs_id":1064,"reasons":[],"score":0.753,"status":"ok","t":6.0,"track_id":"aa8311"}
+{"detector":"mock","icao":"abadf9","obs_id":1065,"reasons":[],"score":0.669,"status":"ok","t":6.0,"track_id":"abadf9"}
+{"detector":"mock","icao":"ac6fa4","obs_id":1066,"reasons":[],"score":0.866,"status":"ok","t":6.0,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"71bc20","obs_id":1067,"reasons":[],"score":1.0,"status":"ok","t":6.1,"track_id":"71bc20"}
+{"detector":"mock","icao":"a0036b","obs_id":1068,"reasons":[],"score":0.825,"status":"ok","t":6.1,"track_id":"a0036b"}
+{"detector":"mock","icao":"a04641","obs_id":1069,"reasons":[],"score":0.614,"status":"ok","t":6.1,"track_id":"a04641"}
+{"detector":"mock","icao":"a08714","obs_id":1070,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.466}],"score":0.534,"status":"ok","t":6.1,"track_id":"a08714"}
+{"detector":"mock","icao":"a0e5d7","obs_id":1071,"reasons":[],"score":0.847,"status":"ok","t":6.1,"track_id":"a0e5d7"}
+{"detector":"mock","icao":"a125a3","obs_id":1072,"reasons":[],"score":0.795,"status":"ok","t":6.1,"track_id":"a125a3"}
+{"detector":"mock","icao":"a16adc","obs_id":1073,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.542}],"score":0.458,"status":"ok","t":6.1,"track_id":"a16adc"}
+{"detector":"mock","icao":"a21f57","obs_id":1074,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.618}],"score":0.382,"status":"ok","t":6.1,"track_id":"a21f57"}
+{"detector":"mock","icao":"a22ac6","obs_id":1075,"reasons":[],"score":0.905,"status":"ok","t":6.1,"track_id":"a22ac6"}
+{"detector":"mock","icao":"a29dee","obs_id":1076,"reasons":[],"score":null,"status":"na","t":6.1,"track_id":"a29dee"}
+{"detector":"mock","icao":"a33734","obs_id":1077,"reasons":[],"score":0.721,"status":"ok","t":6.1,"track_id":"a33734"}
+{"detector":"mock","icao":"a3aca6","obs_id":1078,"reasons":[],"score":0.604,"status":"ok","t":6.1,"track_id":"a3aca6"}
+{"detector":"mock","icao":"a4f790","obs_id":1079,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.417}],"score":0.583,"status":"ok","t":6.1,"track_id":"a4f790"}
+{"detector":"mock","icao":"a57f04","obs_id":1080,"reasons":[],"score":0.813,"status":"ok","t":6.1,"track_id":"a57f04"}
+{"detector":"mock","icao":"a955e9","obs_id":1081,"reasons":[],"score":0.718,"status":"ok","t":6.1,"track_id":"a955e9"}
+{"detector":"mock","icao":"a999d6","obs_id":1082,"reasons":[],"score":null,"status":"na","t":6.1,"track_id":"a999d6"}
+{"detector":"mock","icao":"ab7d44","obs_id":1083,"reasons":[],"score":1.0,"status":"ok","t":6.1,"track_id":"ab7d44"}
+{"detector":"mock","icao":"abd9d7","obs_id":1084,"reasons":[],"score":null,"status":"na","t":6.1,"track_id":"abd9d7"}
+{"detector":"mock","icao":"abd9d7","obs_id":1085,"reasons":[],"score":null,"status":"na","t":6.1,"track_id":"abd9d7"}
+{"detector":"mock","icao":"abe4db","obs_id":1086,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.447}],"score":0.553,"status":"ok","t":6.1,"track_id":"abe4db"}
+{"detector":"mock","icao":"abe4db","obs_id":1087,"reasons":[],"score":0.647,"status":"ok","t":6.1,"track_id":"abe4db"}
+{"detector":"mock","icao":"abfe42","obs_id":1088,"reasons":[],"score":0.942,"status":"ok","t":6.1,"track_id":"abfe42"}
+{"detector":"mock","icao":"abfe42","obs_id":1089,"reasons":[],"score":0.955,"status":"ok","t":6.1,"track_id":"abfe42"}
+{"detector":"mock","icao":"ac8009","obs_id":1090,"reasons":[],"score":0.971,"status":"ok","t":6.1,"track_id":"ac8009"}
+{"detector":"mock","icao":"ac8009","obs_id":1091,"reasons":[],"score":0.978,"status":"ok","t":6.1,"track_id":"ac8009"}
+{"detector":"mock","icao":"ac929c","obs_id":1092,"reasons":[],"score":0.882,"status":"ok","t":6.1,"track_id":"ac929c"}
+{"detector":"mock","icao":"ad8769","obs_id":1093,"reasons":[],"score":null,"status":"na","t":6.1,"track_id":"ad8769"}
+{"detector":"mock","icao":"a0036b","obs_id":1094,"reasons":[],"score":0.848,"status":"ok","t":6.2,"track_id":"a0036b"}
+{"detector":"mock","icao":"a0103b","obs_id":1095,"reasons":[],"score":0.703,"status":"ok","t":6.2,"track_id":"a0103b"}
+{"detector":"mock","icao":"a05f92","obs_id":1096,"reasons":[],"score":null,"status":"na","t":6.2,"track_id":"a05f92"}
+{"detector":"mock","icao":"a533bd","obs_id":1097,"reasons":[],"score":null,"status":"warming","t":6.2,"track_id":"a533bd"}
+{"detector":"mock","icao":"a62800","obs_id":1098,"reasons":[],"score":1.0,"status":"ok","t":6.2,"track_id":"a62800"}
+{"detector":"mock","icao":"abe65a","obs_id":1099,"reasons":[],"score":null,"status":"na","t":6.2,"track_id":"abe65a"}
+{"detector":"mock","icao":"ac6fa4","obs_id":1100,"reasons":[],"score":0.712,"status":"ok","t":6.2,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"a3aca6","obs_id":1101,"reasons":[],"score":0.663,"status":"ok","t":6.3,"track_id":"a3aca6"}
+{"detector":"mock","icao":"a4f790","obs_id":1102,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.503}],"score":0.497,"status":"ok","t":6.3,"track_id":"a4f790"}
+{"detector":"mock","icao":"a51af8","obs_id":1103,"reasons":[],"score":0.771,"status":"ok","t":6.3,"track_id":"a51af8"}
+{"detector":"mock","icao":"a57f04","obs_id":1104,"reasons":[],"score":0.775,"status":"ok","t":6.3,"track_id":"a57f04"}
+{"detector":"mock","icao":"adb653","obs_id":1105,"reasons":[],"score":0.647,"status":"ok","t":6.3,"track_id":"adb653"}
+{"detector":"mock","icao":"adfbde","obs_id":1106,"reasons":[],"score":0.729,"status":"ok","t":6.3,"track_id":"adfbde"}
+{"detector":"mock","icao":"a094e5","obs_id":1107,"reasons":[],"score":1.0,"status":"ok","t":6.4,"track_id":"a094e5"}
+{"detector":"mock","icao":"a6e767","obs_id":1108,"reasons":[],"score":1.0,"status":"ok","t":6.4,"track_id":"a6e767"}
+{"detector":"mock","icao":"a8543a","obs_id":1109,"reasons":[],"score":0.779,"status":"ok","t":6.4,"track_id":"a8543a"}
+{"detector":"mock","icao":"abadf9","obs_id":1110,"reasons":[],"score":0.625,"status":"ok","t":6.4,"track_id":"abadf9"}
+{"detector":"mock","icao":"ac0aac","obs_id":1111,"reasons":[],"score":0.809,"status":"ok","t":6.4,"track_id":"ac0aac"}
+{"detector":"mock","icao":"a2ffcb","obs_id":1112,"reasons":[],"score":1.0,"status":"ok","t":6.5,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a434f9","obs_id":1113,"reasons":[],"score":0.621,"status":"ok","t":6.5,"track_id":"a434f9"}
+{"detector":"mock","icao":"a46d3c","obs_id":1114,"reasons":[],"score":null,"status":"na","t":6.5,"track_id":"a46d3c"}
+{"detector":"mock","icao":"a46d3c","obs_id":1115,"reasons":[],"score":null,"status":"na","t":6.5,"track_id":"a46d3c"}
+{"detector":"mock","icao":"a54cbc","obs_id":1116,"reasons":[],"score":null,"status":"na","t":6.5,"track_id":"a54cbc"}
+{"detector":"mock","icao":"a08714","obs_id":1117,"reasons":[],"score":0.624,"status":"ok","t":6.6,"track_id":"a08714"}
+{"detector":"mock","icao":"a18b38","obs_id":1118,"reasons":[],"score":1.0,"status":"ok","t":6.6,"track_id":"a18b38"}
+{"detector":"mock","icao":"a3b87f","obs_id":1119,"reasons":[],"score":null,"status":"na","t":6.6,"track_id":"a3b87f"}
+{"detector":"mock","icao":"a7d769","obs_id":1120,"reasons":[],"score":0.947,"status":"ok","t":6.6,"track_id":"a7d769"}
+{"detector":"mock","icao":"ab1c04","obs_id":1121,"reasons":[],"score":0.906,"status":"ok","t":6.6,"track_id":"ab1c04"}
+{"detector":"mock","icao":"abfe42","obs_id":1122,"reasons":[],"score":1.0,"status":"ok","t":6.6,"track_id":"abfe42"}
+{"detector":"mock","icao":"ac09c2","obs_id":1123,"reasons":[],"score":0.684,"status":"ok","t":6.6,"track_id":"ac09c2"}
+{"detector":"mock","icao":"ac929c","obs_id":1124,"reasons":[],"score":0.932,"status":"ok","t":6.6,"track_id":"ac929c"}
+{"detector":"mock","icao":"a4945f","obs_id":1125,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.461}],"score":0.539,"status":"ok","t":6.7,"track_id":"a4945f"}
+{"detector":"mock","icao":"a4aea7","obs_id":1126,"reasons":[],"score":0.926,"status":"ok","t":6.7,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a76668","obs_id":1127,"reasons":[],"score":0.69,"status":"ok","t":6.7,"track_id":"a76668"}
+{"detector":"mock","icao":"aa7abd","obs_id":1128,"reasons":[],"score":0.719,"status":"ok","t":6.7,"track_id":"aa7abd"}
+{"detector":"mock","icao":"ab3452","obs_id":1129,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.419}],"score":0.581,"status":"ok","t":6.7,"track_id":"ab3452"}
+{"detector":"mock","icao":"ace621","obs_id":1130,"reasons":[],"score":0.978,"status":"ok","t":6.7,"track_id":"ace621"}
+{"detector":"mock","icao":"adfbdf","obs_id":1131,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.559}],"score":0.441,"status":"ok","t":6.7,"track_id":"adfbdf"}
+{"detector":"mock","icao":"a0036b","obs_id":1132,"reasons":[],"score":0.662,"status":"ok","t":6.8,"track_id":"a0036b"}
+{"detector":"mock","icao":"a125a3","obs_id":1133,"reasons":[],"score":0.808,"status":"ok","t":6.8,"track_id":"a125a3"}
+{"detector":"mock","icao":"a16ec2","obs_id":1134,"reasons":[],"score":0.605,"status":"ok","t":6.8,"track_id":"a16ec2"}
+{"detector":"mock","icao":"a21729","obs_id":1135,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.561}],"score":0.439,"status":"ok","t":6.8,"track_id":"a21729"}
+{"detector":"mock","icao":"a21729","obs_id":1136,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.458}],"score":0.542,"status":"ok","t":6.8,"track_id":"a21729"}
+{"detector":"mock","icao":"a56dcf","obs_id":1137,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.466}],"score":0.534,"status":"ok","t":6.8,"track_id":"a56dcf"}
+{"detector":"mock","icao":"a6f9fa","obs_id":1138,"reasons":[],"score":0.697,"status":"ok","t":6.8,"track_id":"a6f9fa"}
+{"detector":"mock","icao":"ab1c04","obs_id":1139,"reasons":[],"score":0.983,"status":"ok","t":6.8,"track_id":"ab1c04"}
+{"detector":"mock","icao":"abfe42","obs_id":1140,"reasons":[],"score":0.933,"status":"ok","t":6.8,"track_id":"abfe42"}
+{"detector":"mock","icao":"ac8009","obs_id":1141,"reasons":[],"score":0.996,"status":"ok","t":6.8,"track_id":"ac8009"}
+{"detector":"mock","icao":"a094e5","obs_id":1142,"reasons":[],"score":1.0,"status":"ok","t":6.9,"track_id":"a094e5"}
+{"detector":"mock","icao":"a0a80e","obs_id":1143,"reasons":[],"score":0.869,"status":"ok","t":6.9,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a16ec2","obs_id":1144,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.426}],"score":0.574,"status":"ok","t":6.9,"track_id":"a16ec2"}
+{"detector":"mock","icao":"a172f8","obs_id":1145,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.532}],"score":0.468,"status":"ok","t":6.9,"track_id":"a172f8"}
+{"detector":"mock","icao":"a31a96","obs_id":1146,"reasons":[],"score":0.873,"status":"ok","t":6.9,"track_id":"a31a96"}
+{"detector":"mock","icao":"a33734","obs_id":1147,"reasons":[],"score":0.685,"status":"ok","t":6.9,"track_id":"a33734"}
+{"detector":"mock","icao":"a39630","obs_id":1148,"reasons":[],"score":0.681,"status":"ok","t":6.9,"track_id":"a39630"}
+{"detector":"mock","icao":"a39630","obs_id":1149,"reasons":[],"score":0.74,"status":"ok","t":6.9,"track_id":"a39630"}
+{"detector":"mock","icao":"a62800","obs_id":1150,"reasons":[],"score":1.0,"status":"ok","t":6.9,"track_id":"a62800"}
+{"detector":"mock","icao":"a7598c","obs_id":1151,"reasons":[],"score":1.0,"status":"ok","t":6.9,"track_id":"a7598c"}
+{"detector":"mock","icao":"a86b87","obs_id":1152,"reasons":[],"score":null,"status":"warming","t":6.9,"track_id":"a86b87"}
+{"detector":"mock","icao":"a8b22f","obs_id":1153,"reasons":[],"score":0.683,"status":"ok","t":6.9,"track_id":"a8b22f"}
+{"detector":"mock","icao":"aa39fd","obs_id":1154,"reasons":[],"score":0.638,"status":"ok","t":6.9,"track_id":"aa39fd"}
+{"detector":"mock","icao":"aa477b","obs_id":1155,"reasons":[],"score":0.608,"status":"ok","t":6.9,"track_id":"aa477b"}
+{"detector":"mock","icao":"aa7abd","obs_id":1156,"reasons":[],"score":0.749,"status":"ok","t":6.9,"track_id":"aa7abd"}
+{"detector":"mock","icao":"ab3452","obs_id":1157,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.475}],"score":0.525,"status":"ok","t":6.9,"track_id":"ab3452"}
+{"detector":"mock","icao":"abadf9","obs_id":1158,"reasons":[],"score":0.633,"status":"ok","t":6.9,"track_id":"abadf9"}
+{"detector":"mock","icao":"ac36ef","obs_id":1159,"reasons":[],"score":0.856,"status":"ok","t":6.9,"track_id":"ac36ef"}
+{"detector":"mock","icao":"a07f75","obs_id":1160,"reasons":[],"score":null,"status":"na","t":7.0,"track_id":"a07f75"}
+{"detector":"mock","icao":"a0a80e","obs_id":1161,"reasons":[],"score":0.906,"status":"ok","t":7.0,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a172f8","obs_id":1162,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.473}],"score":0.527,"status":"ok","t":7.0,"track_id":"a172f8"}
+{"detector":"mock","icao":"a19b18","obs_id":1163,"reasons":[],"score":0.926,"status":"ok","t":7.0,"track_id":"a19b18"}
+{"detector":"mock","icao":"a1c39a","obs_id":1164,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.46}],"score":0.54,"status":"ok","t":7.0,"track_id":"a1c39a"}
+{"detector":"mock","icao":"a29dee","obs_id":1165,"reasons":[],"score":null,"status":"na","t":7.0,"track_id":"a29dee"}
+{"detector":"mock","icao":"a29dee","obs_id":1166,"reasons":[],"score":null,"status":"na","t":7.0,"track_id":"a29dee"}
+{"detector":"mock","icao":"a2ffcb","obs_id":1167,"reasons":[],"score":1.0,"status":"ok","t":7.0,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a43b5a","obs_id":1168,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.566}],"score":0.434,"status":"ok","t":7.0,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a43b5a","obs_id":1169,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.408}],"score":0.592,"status":"ok","t":7.0,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a4f790","obs_id":1170,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.462}],"score":0.538,"status":"ok","t":7.0,"track_id":"a4f790"}
+{"detector":"mock","icao":"a51af8","obs_id":1171,"reasons":[],"score":0.753,"status":"ok","t":7.0,"track_id":"a51af8"}
+{"detector":"mock","icao":"a54cbc","obs_id":1172,"reasons":[],"score":null,"status":"na","t":7.0,"track_id":"a54cbc"}
+{"detector":"mock","icao":"a57f04","obs_id":1173,"reasons":[],"score":0.639,"status":"ok","t":7.0,"track_id":"a57f04"}
+{"detector":"mock","icao":"a5cf41","obs_id":1174,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.415}],"score":0.585,"status":"ok","t":7.0,"track_id":"a5cf41"}
+{"detector":"mock","icao":"a690fb","obs_id":1175,"reasons":[],"score":0.986,"status":"ok","t":7.0,"track_id":"a690fb"}
+{"detector":"mock","icao":"a690fb","obs_id":1176,"reasons":[],"score":1.0,"status":"ok","t":7.0,"track_id":"a690fb"}
+{"detector":"mock","icao":"a6e767","obs_id":1177,"reasons":[],"score":0.951,"status":"ok","t":7.0,"track_id":"a6e767"}
+{"detector":"mock","icao":"a7598c","obs_id":1178,"reasons":[],"score":1.0,"status":"ok","t":7.0,"track_id":"a7598c"}
+{"detector":"mock","icao":"a7d769","obs_id":1179,"reasons":[],"score":0.985,"status":"ok","t":7.0,"track_id":"a7d769"}
+{"detector":"mock","icao":"a955e9","obs_id":1180,"reasons":[],"score":0.642,"status":"ok","t":7.0,"track_id":"a955e9"}
+{"detector":"mock","icao":"a955e9","obs_id":1181,"reasons":[],"score":0.773,"status":"ok","t":7.0,"track_id":"a955e9"}
+{"detector":"mock","icao":"a999d6","obs_id":1182,"reasons":[],"score":null,"status":"na","t":7.0,"track_id":"a999d6"}
+{"detector":"mock","icao":"a9ffeb","obs_id":1183,"reasons":[],"score":null,"status":"na","t":7.0,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"a9ffeb","obs_id":1184,"reasons":[],"score":null,"status":"na","t":7.0,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"abd9d7","obs_id":1185,"reasons":[],"score":null,"status":"na","t":7.0,"track_id":"abd9d7"}
+{"detector":"mock","icao":"abd9d7","obs_id":1186,"reasons":[],"score":null,"status":"na","t":7.0,"track_id":"abd9d7"}
+{"detector":"mock","icao":"abe4db","obs_id":1187,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.454}],"score":0.546,"status":"ok","t":7.0,"track_id":"abe4db"}
+{"detector":"mock","icao":"ac121a","obs_id":1188,"reasons":[],"score":0.624,"status":"ok","t":7.0,"track_id":"ac121a"}
+{"detector":"mock","icao":"ac1cac","obs_id":1189,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.401}],"score":0.599,"status":"ok","t":7.0,"track_id":"ac1cac"}
+{"detector":"mock","icao":"ac929c","obs_id":1190,"reasons":[],"score":0.855,"status":"ok","t":7.0,"track_id":"ac929c"}
+{"detector":"mock","icao":"ad8769","obs_id":1191,"reasons":[],"score":null,"status":"na","t":7.0,"track_id":"ad8769"}
+{"detector":"mock","icao":"adf993","obs_id":1192,"reasons":[],"score":0.609,"status":"ok","t":7.0,"track_id":"adf993"}
+{"detector":"mock","icao":"a03067","obs_id":1193,"reasons":[],"score":1.0,"status":"ok","t":7.1,"track_id":"a03067"}
+{"detector":"mock","icao":"a03067","obs_id":1194,"reasons":[],"score":1.0,"status":"ok","t":7.1,"track_id":"a03067"}
+{"detector":"mock","icao":"a04641","obs_id":1195,"reasons":[],"score":0.645,"status":"ok","t":7.1,"track_id":"a04641"}
+{"detector":"mock","icao":"a05f92","obs_id":1196,"reasons":[],"score":null,"status":"na","t":7.1,"track_id":"a05f92"}
+{"detector":"mock","icao":"a07f75","obs_id":1197,"reasons":[],"score":null,"status":"na","t":7.1,"track_id":"a07f75"}
+{"detector":"mock","icao":"a08714","obs_id":1198,"reasons":[],"score":0.616,"status":"ok","t":7.1,"track_id":"a08714"}
+{"detector":"mock","icao":"a123e2","obs_id":1199,"reasons":[],"score":null,"status":"na","t":7.1,"track_id":"a123e2"}
+{"detector":"mock","icao":"a123e2","obs_id":1200,"reasons":[],"score":null,"status":"na","t":7.1,"track_id":"a123e2"}
+{"detector":"mock","icao":"a16adc","obs_id":1201,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.497}],"score":0.503,"status":"ok","t":7.1,"track_id":"a16adc"}
+{"detector":"mock","icao":"a16adc","obs_id":1202,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.502}],"score":0.498,"status":"ok","t":7.1,"track_id":"a16adc"}
+{"detector":"mock","icao":"a22ac6","obs_id":1203,"reasons":[],"score":0.975,"status":"ok","t":7.1,"track_id":"a22ac6"}
+{"detector":"mock","icao":"a22ac6","obs_id":1204,"reasons":[],"score":1.0,"status":"ok","t":7.1,"track_id":"a22ac6"}
+{"detector":"mock","icao":"a31a96","obs_id":1205,"reasons":[],"score":0.855,"status":"ok","t":7.1,"track_id":"a31a96"}
+{"detector":"mock","icao":"a4aea7","obs_id":1206,"reasons":[],"score":0.909,"status":"ok","t":7.1,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a6d88b","obs_id":1207,"reasons":[],"score":0.641,"status":"ok","t":7.1,"track_id":"a6d88b"}
+{"detector":"mock","icao":"a806e0","obs_id":1208,"reasons":[],"score":1.0,"status":"ok","t":7.1,"track_id":"a806e0"}
+{"detector":"mock","icao":"a88cbc","obs_id":1209,"reasons":[],"score":0.861,"status":"ok","t":7.1,"track_id":"a88cbc"}
+{"detector":"mock","icao":"a999d6","obs_id":1210,"reasons":[],"score":null,"status":"na","t":7.1,"track_id":"a999d6"}
+{"detector":"mock","icao":"abf8e0","obs_id":1211,"reasons":[],"score":0.812,"status":"ok","t":7.1,"track_id":"abf8e0"}
+{"detector":"mock","icao":"ac6fa4","obs_id":1212,"reasons":[],"score":0.894,"status":"ok","t":7.1,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"ace621","obs_id":1213,"reasons":[],"score":0.993,"status":"ok","t":7.1,"track_id":"ace621"}
+{"detector":"mock","icao":"ad5a7f","obs_id":1214,"reasons":[],"score":null,"status":"na","t":7.1,"track_id":"ad5a7f"}
+{"detector":"mock","icao":"ad8769","obs_id":1215,"reasons":[],"score":null,"status":"na","t":7.1,"track_id":"ad8769"}
+{"detector":"mock","icao":"a51af8","obs_id":1216,"reasons":[],"score":0.693,"status":"ok","t":7.2,"track_id":"a51af8"}
+{"detector":"mock","icao":"a5d1b9","obs_id":1217,"reasons":[],"score":0.703,"status":"ok","t":7.2,"track_id":"a5d1b9"}
+{"detector":"mock","icao":"ace621","obs_id":1218,"reasons":[],"score":1.0,"status":"ok","t":7.2,"track_id":"ace621"}
+{"detector":"mock","icao":"adfbdd","obs_id":1219,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.501}],"score":0.499,"status":"ok","t":7.2,"track_id":"adfbdd"}
+{"detector":"mock","icao":"a9ffeb","obs_id":1220,"reasons":[],"score":null,"status":"na","t":7.4,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"adfbe0","obs_id":1221,"reasons":[],"score":1.0,"status":"ok","t":7.4,"track_id":"adfbe0"}
+{"detector":"mock","icao":"a03067","obs_id":1222,"reasons":[],"score":1.0,"status":"ok","t":7.5,"track_id":"a03067"}
+{"detector":"mock","icao":"a08714","obs_id":1223,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.496}],"score":0.504,"status":"ok","t":7.5,"track_id":"a08714"}
+{"detector":"mock","icao":"a6b833","obs_id":1224,"reasons":[],"score":0.87,"status":"ok","t":7.5,"track_id":"a6b833"}
+{"detector":"mock","icao":"a6e767","obs_id":1225,"reasons":[],"score":0.908,"status":"ok","t":7.5,"track_id":"a6e767"}
+{"detector":"mock","icao":"a95d96","obs_id":1226,"reasons":[],"score":0.681,"status":"ok","t":7.5,"track_id":"a95d96"}
+{"detector":"mock","icao":"ab1c04","obs_id":1227,"reasons":[],"score":0.902,"status":"ok","t":7.5,"track_id":"ab1c04"}
+{"detector":"mock","icao":"ab7d44","obs_id":1228,"reasons":[],"score":1.0,"status":"ok","t":7.5,"track_id":"ab7d44"}
+{"detector":"mock","icao":"adfbdf","obs_id":1229,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.559}],"score":0.441,"status":"ok","t":7.5,"track_id":"adfbdf"}
+{"detector":"mock","icao":"a04641","obs_id":1230,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.474}],"score":0.526,"status":"ok","t":7.6,"track_id":"a04641"}
+{"detector":"mock","icao":"a434f9","obs_id":1231,"reasons":[],"score":0.722,"status":"ok","t":7.6,"track_id":"a434f9"}
+{"detector":"mock","icao":"ab3452","obs_id":1232,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.473}],"score":0.527,"status":"ok","t":7.6,"track_id":"ab3452"}
+{"detector":"mock","icao":"abe65a","obs_id":1233,"reasons":[],"score":null,"status":"na","t":7.6,"track_id":"abe65a"}
+{"detector":"mock","icao":"adf991","obs_id":1234,"reasons":[],"score":null,"status":"error","t":7.6,"track_id":"adf991"}
+{"detector":"mock","icao":"a16ec2","obs_id":1235,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.48}],"score":0.52,"status":"ok","t":7.7,"track_id":"a16ec2"}
+{"detector":"mock","icao":"a19b18","obs_id":1236,"reasons":[],"score":0.872,"status":"ok","t":7.7,"track_id":"a19b18"}
+{"detector":"mock","icao":"a56dcf","obs_id":1237,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.453}],"score":0.547,"status":"ok","t":7.7,"track_id":"a56dcf"}
+{"detector":"mock","icao":"a675e8","obs_id":1238,"reasons":[],"score":0.934,"status":"ok","t":7.7,"track_id":"a675e8"}
+{"detector":"mock","icao":"ac6fa4","obs_id":1239,"reasons":[],"score":0.857,"status":"ok","t":7.7,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"ac929c","obs_id":1240,"reasons":[],"score":0.857,"status":"ok","t":7.7,"track_id":"ac929c"}
+{"detector":"mock","icao":"adf992","obs_id":1241,"reasons":[],"score":0.723,"status":"ok","t":7.7,"track_id":"adf992"}
+{"detector":"mock","icao":"a0103b","obs_id":1242,"reasons":[],"score":0.884,"status":"ok","t":7.8,"track_id":"a0103b"}
+{"detector":"mock","icao":"a03067","obs_id":1243,"reasons":[],"score":0.992,"status":"ok","t":7.8,"track_id":"a03067"}
+{"detector":"mock","icao":"a094e5","obs_id":1244,"reasons":[],"score":1.0,"status":"ok","t":7.8,"track_id":"a094e5"}
+{"detector":"mock","icao":"a094e5","obs_id":1245,"reasons":[],"score":1.0,"status":"ok","t":7.8,"track_id":"a094e5"}
+{"detector":"mock","icao":"a0a80e","obs_id":1246,"reasons":[],"score":0.936,"status":"ok","t":7.8,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a21729","obs_id":1247,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.5}],"score":0.5,"status":"ok","t":7.8,"track_id":"a21729"}
+{"detector":"mock","icao":"a31a96","obs_id":1248,"reasons":[],"score":0.84,"status":"ok","t":7.8,"track_id":"a31a96"}
+{"detector":"mock","icao":"a3a0ca","obs_id":1249,"reasons":[],"score":0.772,"status":"ok","t":7.8,"track_id":"a3a0ca"}
+{"detector":"mock","icao":"a3aca6","obs_id":1250,"reasons":[],"score":0.673,"status":"ok","t":7.8,"track_id":"a3aca6"}
+{"detector":"mock","icao":"a4aea7","obs_id":1251,"reasons":[],"score":0.827,"status":"ok","t":7.8,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a57f04","obs_id":1252,"reasons":[],"score":0.794,"status":"ok","t":7.8,"track_id":"a57f04"}
+{"detector":"mock","icao":"a62800","obs_id":1253,"reasons":[],"score":0.971,"status":"ok","t":7.8,"track_id":"a62800"}
+{"detector":"mock","icao":"a6e767","obs_id":1254,"reasons":[],"score":0.99,"status":"ok","t":7.8,"track_id":"a6e767"}
+{"detector":"mock","icao":"a806e0","obs_id":1255,"reasons":[],"score":1.0,"status":"ok","t":7.8,"track_id":"a806e0"}
+{"detector":"mock","icao":"a999d6","obs_id":1256,"reasons":[],"score":null,"status":"na","t":7.8,"track_id":"a999d6"}
+{"detector":"mock","icao":"aa7abd","obs_id":1257,"reasons":[],"score":0.674,"status":"ok","t":7.8,"track_id":"aa7abd"}
+{"detector":"mock","icao":"aa7abd","obs_id":1258,"reasons":[],"score":0.709,"status":"ok","t":7.8,"track_id":"aa7abd"}
+{"detector":"mock","icao":"ab3452","obs_id":1259,"reasons":[],"score":0.64,"status":"ok","t":7.8,"track_id":"ab3452"}
+{"detector":"mock","icao":"adb653","obs_id":1260,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.437}],"score":0.563,"status":"ok","t":7.8,"track_id":"adb653"}
+{"detector":"mock","icao":"a12f73","obs_id":1261,"reasons":[],"score":0.628,"status":"ok","t":7.9,"track_id":"a12f73"}
+{"detector":"mock","icao":"a21f57","obs_id":1262,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.533}],"score":0.467,"status":"ok","t":7.9,"track_id":"a21f57"}
+{"detector":"mock","icao":"a22ac6","obs_id":1263,"reasons":[],"score":0.908,"status":"ok","t":7.9,"track_id":"a22ac6"}
+{"detector":"mock","icao":"a43b5a","obs_id":1264,"reasons":[],"score":0.616,"status":"ok","t":7.9,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a43b5a","obs_id":1265,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.501}],"score":0.499,"status":"ok","t":7.9,"track_id":"a43b5a"}
+{"detector":"mock","icao":"a51af8","obs_id":1266,"reasons":[],"score":0.813,"status":"ok","t":7.9,"track_id":"a51af8"}
+{"detector":"mock","icao":"a54cbc","obs_id":1267,"reasons":[],"score":null,"status":"na","t":7.9,"track_id":"a54cbc"}
+{"detector":"mock","icao":"a57f04","obs_id":1268,"reasons":[],"score":0.671,"status":"ok","t":7.9,"track_id":"a57f04"}
+{"detector":"mock","icao":"a7598c","obs_id":1269,"reasons":[],"score":1.0,"status":"ok","t":7.9,"track_id":"a7598c"}
+{"detector":"mock","icao":"a955e9","obs_id":1270,"reasons":[],"score":0.809,"status":"ok","t":7.9,"track_id":"a955e9"}
+{"detector":"mock","icao":"a955e9","obs_id":1271,"reasons":[],"score":0.625,"status":"ok","t":7.9,"track_id":"a955e9"}
+{"detector":"mock","icao":"a999d6","obs_id":1272,"reasons":[],"score":null,"status":"na","t":7.9,"track_id":"a999d6"}
+{"detector":"mock","icao":"abe4db","obs_id":1273,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.449}],"score":0.551,"status":"ok","t":7.9,"track_id":"abe4db"}
+{"detector":"mock","icao":"abe4db","obs_id":1274,"reasons":[],"score":0.658,"status":"ok","t":7.9,"track_id":"abe4db"}
+{"detector":"mock","icao":"abfe42","obs_id":1275,"reasons":[],"score":1.0,"status":"ok","t":7.9,"track_id":"abfe42"}
+{"detector":"mock","icao":"abfe42","obs_id":1276,"reasons":[],"score":1.0,"status":"ok","t":7.9,"track_id":"abfe42"}
+{"detector":"mock","icao":"ac121a","obs_id":1277,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.465}],"score":0.535,"status":"ok","t":7.9,"track_id":"ac121a"}
+{"detector":"mock","icao":"ac8009","obs_id":1278,"reasons":[],"score":1.0,"status":"ok","t":7.9,"track_id":"ac8009"}
+{"detector":"mock","icao":"ac8009","obs_id":1279,"reasons":[],"score":0.997,"status":"ok","t":7.9,"track_id":"ac8009"}
+{"detector":"mock","icao":"ac929c","obs_id":1280,"reasons":[],"score":0.864,"status":"ok","t":7.9,"track_id":"ac929c"}
+{"detector":"mock","icao":"71bc20","obs_id":1281,"reasons":[],"score":1.0,"status":"ok","t":8.0,"track_id":"71bc20"}
+{"detector":"mock","icao":"a05f92","obs_id":1282,"reasons":[],"score":null,"status":"na","t":8.0,"track_id":"a05f92"}
+{"detector":"mock","icao":"a05f92","obs_id":1283,"reasons":[],"score":null,"status":"na","t":8.0,"track_id":"a05f92"}
+{"detector":"mock","icao":"a07f75","obs_id":1284,"reasons":[],"score":null,"status":"na","t":8.0,"track_id":"a07f75"}
+{"detector":"mock","icao":"a07f75","obs_id":1285,"reasons":[],"score":null,"status":"na","t":8.0,"track_id":"a07f75"}
+{"detector":"mock","icao":"a08714","obs_id":1286,"reasons":[],"score":0.644,"status":"ok","t":8.0,"track_id":"a08714"}
+{"detector":"mock","icao":"a125a3","obs_id":1287,"reasons":[],"score":0.85,"status":"ok","t":8.0,"track_id":"a125a3"}
+{"detector":"mock","icao":"a16adc","obs_id":1288,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.417}],"score":0.583,"status":"ok","t":8.0,"track_id":"a16adc"}
+{"detector":"mock","icao":"a16ec2","obs_id":1289,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.421}],"score":0.579,"status":"ok","t":8.0,"track_id":"a16ec2"}
+{"detector":"mock","icao":"a172f8","obs_id":1290,"reasons":[{"code":"MOCK_JUMP","evidence":{"distance_km":12.3,"dt_s":1.0},"message":"Position jumped 12.3 km in 1.0 s (mock)","severity":0.556}],"score":0.444,"status":"ok","t":8.0,"track_id":"a172f8"}
+{"detector":"mock","icao":"a21729","obs_id":1291,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.511}],"score":0.489,"status":"ok","t":8.0,"track_id":"a21729"}
+{"detector":"mock","icao":"a31a96","obs_id":1292,"reasons":[],"score":0.721,"status":"ok","t":8.0,"track_id":"a31a96"}
+{"detector":"mock","icao":"a39630","obs_id":1293,"reasons":[],"score":0.658,"status":"ok","t":8.0,"track_id":"a39630"}
+{"detector":"mock","icao":"a3b87f","obs_id":1294,"reasons":[],"score":null,"status":"na","t":8.0,"track_id":"a3b87f"}
+{"detector":"mock","icao":"a4945f","obs_id":1295,"reasons":[],"score":0.646,"status":"ok","t":8.0,"track_id":"a4945f"}
+{"detector":"mock","icao":"a4aea7","obs_id":1296,"reasons":[],"score":null,"status":"error","t":8.0,"track_id":"a4aea7"}
+{"detector":"mock","icao":"a4f790","obs_id":1297,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.513}],"score":0.487,"status":"ok","t":8.0,"track_id":"a4f790"}
+{"detector":"mock","icao":"a62800","obs_id":1298,"reasons":[],"score":0.903,"status":"ok","t":8.0,"track_id":"a62800"}
+{"detector":"mock","icao":"a690fb","obs_id":1299,"reasons":[],"score":1.0,"status":"ok","t":8.0,"track_id":"a690fb"}
+{"detector":"mock","icao":"a7598c","obs_id":1300,"reasons":[],"score":1.0,"status":"ok","t":8.0,"track_id":"a7598c"}
+{"detector":"mock","icao":"a806e0","obs_id":1301,"reasons":[],"score":1.0,"status":"ok","t":8.0,"track_id":"a806e0"}
+{"detector":"mock","icao":"a9ffeb","obs_id":1302,"reasons":[],"score":null,"status":"na","t":8.0,"track_id":"a9ffeb"}
+{"detector":"mock","icao":"aa477b","obs_id":1303,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.448}],"score":0.552,"status":"ok","t":8.0,"track_id":"aa477b"}
+{"detector":"mock","icao":"ab1c04","obs_id":1304,"reasons":[],"score":1.0,"status":"ok","t":8.0,"track_id":"ab1c04"}
+{"detector":"mock","icao":"abadf9","obs_id":1305,"reasons":[{"code":"MOCK_RSSI","evidence":{"range_km":150.0,"residual_db":18.0},"message":"Signal is 18 dB stronger than expected for 150 km (mock)","severity":0.452}],"score":0.548,"status":"ok","t":8.0,"track_id":"abadf9"}
+{"detector":"mock","icao":"abadf9","obs_id":1306,"reasons":[],"score":0.697,"status":"ok","t":8.0,"track_id":"abadf9"}
+{"detector":"mock","icao":"ac1cac","obs_id":1307,"reasons":[],"score":0.694,"status":"ok","t":8.0,"track_id":"ac1cac"}
+{"detector":"mock","icao":"ac6fa4","obs_id":1308,"reasons":[],"score":0.751,"status":"ok","t":8.0,"track_id":"ac6fa4"}
+{"detector":"mock","icao":"ace621","obs_id":1309,"reasons":[],"score":1.0,"status":"ok","t":8.0,"track_id":"ace621"}
+{"detector":"mock","icao":"ad8769","obs_id":1310,"reasons":[],"score":null,"status":"na","t":8.0,"track_id":"ad8769"}
+{"detector":"mock","icao":"a0036b","obs_id":1311,"reasons":[],"score":0.755,"status":"ok","t":8.1,"track_id":"a0036b"}
+{"detector":"mock","icao":"a0036b","obs_id":1312,"reasons":[],"score":0.688,"status":"ok","t":8.1,"track_id":"a0036b"}
+{"detector":"mock","icao":"a0a80e","obs_id":1313,"reasons":[],"score":0.837,"status":"ok","t":8.1,"track_id":"a0a80e"}
+{"detector":"mock","icao":"a16adc","obs_id":1314,"reasons":[{"code":"MOCK_DUP","evidence":{"tracks":2},"message":"Two tracks share this ICAO address (mock)","severity":0.504}],"score":0.496,"status":"ok","t":8.1,"track_id":"a16adc"}
+{"detector":"mock","icao":"a29dee","obs_id":1315,"reasons":[],"score":null,"status":"na","t":8.1,"track_id":"a29dee"}
+{"detector":"mock","icao":"a29dee","obs_id":1316,"reasons":[],"score":null,"status":"na","t":8.1,"track_id":"a29dee"}
+{"detector":"mock","icao":"a2ffcb","obs_id":1317,"reasons":[],"score":0.968,"status":"ok","t":8.1,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a2ffcb","obs_id":1318,"reasons":[],"score":1.0,"status":"ok","t":8.1,"track_id":"a2ffcb"}
+{"detector":"mock","icao":"a33734","obs_id":1319,"reasons":[],"score":0.687,"status":"ok","t":8.1,"track_id":"a33734"}
+{"detector":"mock","icao":"a46d3c","obs_id":1320,"reasons":[],"score":null,"status":"na","t":8.1,"track_id":"a46d3c"}
+{"detector":"mock","icao":"a46d3c","obs_id":1321,"reasons":[],"score":null,"status":"na","t":8.1,"track_id":"a46d3c"}
+{"detector":"mock","icao":"a5cf41","obs_id":1322,"reasons":[],"score":0.608,"status":"ok","t":8.1,"track_id":"a5cf41"}
+{"detector":"mock","icao":"a6d88b","obs_id":1323,"reasons":[],"score":0.637,"status":"ok","t":8.1,"track_id":"a6d88b"}
+{"detector":"mock","icao":"a76668","obs_id":1324,"reasons":[],"score":0.77,"status":"ok","t":8.1,"track_id":"a76668"}
+{"detector":"mock","icao":"a8b22f","obs_id":1325,"reasons":[],"score":0.612,"status":"ok","t":8.1,"track_id":"a8b22f"}
+{"detector":"mock","icao":"a95d96","obs_id":1326,"reasons":[],"score":0.614,"status":"ok","t":8.1,"track_id":"a95d96"}
+{"detector":"mock","icao":"aa8311","obs_id":1327,"reasons":[],"score":0.738,"status":"ok","t":8.1,"track_id":"aa8311"}
+{"detector":"mock","icao":"abd9d7","obs_id":1328,"reasons":[],"score":null,"status":"na","t":8.1,"track_id":"abd9d7"}
+{"detector":"mock","icao":"abd9d7","obs_id":1329,"reasons":[],"score":null,"status":"na","t":8.1,"track_id":"abd9d7"}
+{"detector":"mock","icao":"ad8769","obs_id":1330,"reasons":[],"score":null,"status":"na","t":8.1,"track_id":"ad8769"}

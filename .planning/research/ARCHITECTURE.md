@@ -1,5 +1,7 @@
 # Architecture Research
 
+> Note (2026-12-10): the `legacy/` folder referenced below is now `group_10_project-main/`.
+
 **Domain:** Testing framework for ADS-B spoofing-detection algorithms (pluggable detectors + labeled scenario datasets + batch/streaming test runner + metrics + globe visualization of any algorithm's output)
 **Researched:** 2026-12-10
 **Confidence:** MEDIUM-HIGH. Boundaries and schemas are derived from first-party code (`legacy/cesium_app`) and `PROJECT.md` (HIGH). Beast/SBS/pyModeS specifics are MEDIUM (community docs, one README). The raw-frame injector and the professor's feed format are LOW (unknown or unverified).

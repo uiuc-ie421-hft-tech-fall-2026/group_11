@@ -4,7 +4,7 @@
 **Domain:** TCP feed replay, asyncio relay, WebSocket fan-out, CesiumJS globe performance and testing
 **Confidence:** HIGH for library APIs and versions (verified by running them), MEDIUM for performance targets (laptop GPU not measured yet)
 
-> Paths: `legacy/` is renamed to `group_10_project-main/` by Phase 1 (01-01 Task 1). Line numbers below refer to the files as they are on `main` today, which are identical in either folder.
+> Paths: Phase 1 renamed `legacy/` to `group_10_project-main/` (PR #2). Line numbers below refer to the unchanged files in that folder.
 
 Every external fact below has a source in § Sources (numbered [S1]...). "Measured" means we ran it in this planning session on 2026-12-10. "Judgment" marks our own design reasoning with no outside source.
 
@@ -92,7 +92,7 @@ So Beast output only works for recordings that already contain raw frames, becau
 
 Checked 2026-12-10 unless noted. [S1]-[S2] are previous-group work, credited in `CREDITS.md`.
 
-- [S1] Group 10, Hesperus, `LICENSE` (MIT, (c) 2025 Derek Warner), in `group_10_project-main/` (currently `legacy/`) on `main`.
+- [S1] Group 10, Hesperus, `LICENSE` (MIT, (c) 2025 Derek Warner), in `group_10_project-main/` on `main`.
 - [S2] Group 10, Hesperus, `README.md` (team) and `final_report.md` (§ Contributions, § Frontend Visualization), same folder.
 - [S3] FlightAware, dump1090-fa source: `net_io.c` (Beast and SBS writers, signal byte, heartbeat, verbatim), `track.c` (position speed check), https://github.com/flightaware/dump1090 . Facts as recorded in `.planning/research/STACK.md` §2-3 and PITFALLS.md Pitfalls 5, 7, 17 (read 2026-12-10 by the project research step; not re-fetched here because GitHub web pages are blocked from this container).
 - [S4] Jetvision, "Mode-S Beast: Data Output Formats", https://wiki.jetvision.de/wiki/Mode-S_Beast:Data_Output_Formats (via STACK.md; cross-check only).

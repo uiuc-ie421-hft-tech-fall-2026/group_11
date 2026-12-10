@@ -1,0 +1,63 @@
+{
+  "capabilities": [
+    "identity",
+    "integrity",
+    "position",
+    "rssi",
+    "velocity"
+  ],
+  "converter": {
+    "name": "hesperus-json",
+    "options": {
+      "snapshot_interval": null,
+      "snapshots": 8
+    },
+    "pymodes_version": null,
+    "version": "0.1.0"
+  },
+  "counts": {
+    "aircraft": 204,
+    "by_kind": {
+      "position": 430,
+      "snapshot": 901
+    },
+    "by_src": {
+      "ajson": 1331
+    },
+    "observations": 1331,
+    "positions": 430,
+    "skipped": {
+      "blank_lines": 0,
+      "stale_positions": 311,
+      "stale_snapshots": 726
+    },
+    "t_backwards": 0
+  },
+  "name": "hesperus_testtxt",
+  "output": {
+    "file": "obs.jsonl",
+    "sha256": "d04a46e84fb6b77b6208e6f53f34013b8d1ea9a16c2c8f9b12495f815388b45e"
+  },
+  "receiver": {
+    "alt_m": null,
+    "lat": null,
+    "lon": null,
+    "provenance": "unknown"
+  },
+  "schema_version": "1.0",
+  "source": {
+    "file": "test.txt",
+    "format": "hesperus-json",
+    "sha256": "921f5443c7d845a857822b91a99c75bd2ac7742eeffd2e9b6907dfecbdf37e74",
+    "size_bytes": 583740
+  },
+  "synthetic": false,
+  "t_max": 8.1,
+  "t_min": -290.2,
+  "time": {
+    "kind": "inferred",
+    "method": "inferred_from_seen_deltas; gaps_s=2.1,1,1,1,1,1,1",
+    "origin": null,
+    "synthetic_time": true
+  }
+}

@@ -3,7 +3,7 @@
 **Gathered:** 2026-12-10
 **Status:** Ready for planning (decisions below were made by Claude at its discretion; Matthew can override any of them in PR review)
 
-> Paths: Phase 1 (plan 01-01, Task 1) renames `legacy/` to `group_10_project-main/`. These docs use the new path. Until Phase 1 lands, read `group_10_project-main/` as `legacy/`.
+> Paths: Phase 1 renamed `legacy/` to `group_10_project-main/` (merged in PR #2); these docs use the new path.
 
 <domain>
 ## Phase Boundary

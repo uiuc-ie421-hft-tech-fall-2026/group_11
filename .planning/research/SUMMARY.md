@@ -1,5 +1,7 @@
 # Project Research Summary
 
+> Note (2026-12-10): the `legacy/` folder referenced below is now `group_10_project-main/`.
+
 **Project:** group-11-spoofing-visualization (testing framework for ADS-B spoofing-detection algorithms)
 **Researched:** 2026-12-10
 **Confidence:** MEDIUM (stack and feed facts HIGH; detector efficacy, RSSI, and the professor's feed unknown)
