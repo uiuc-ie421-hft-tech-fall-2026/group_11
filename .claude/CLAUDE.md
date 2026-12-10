@@ -4,9 +4,9 @@
 
 **group-11-spoofing-visualization**
 
-A testing framework for ADS-B spoofing-detection algorithms, built by UIUC Group 11. It lets the team plug in a detection algorithm, run it against labeled scenarios (real recordings with injected spoofs such as ghosts, altered paths, replays, and duplicate ICAO addresses), and get repeatable metrics on how well it catches each attack type. The same algorithms can also run live against a dump1090 feed (first a fake TCP replay feed, later the professor's receiver), with their per-aircraft trust outputs shown on a 3D Cesium globe with alerts and replay.
+A test suite for ADS-B spoofing-detection algorithms, built by UIUC Group 11. Each run ingests standard ADS-B data, injects spoofs while tracking every injected or changed message (the answer key), runs the plugged-in detection algorithm, and scores its detections against the answer key. The algorithms are published methods, each saved as its own plugin and cited config; they are compared on the same suite, and the winner drives a live 3D Cesium globe (fake TCP replay feed first, the professor's receiver later) with trust colors, alerts, and replay.
 
-**Core Value:** Any spoofing-detection algorithm can be plugged in and objectively, repeatably measured against labeled spoof scenarios, with results visible both as metrics and live on the globe.
+**Core Value:** Any published spoofing-detection method can be plugged in and objectively, repeatably scored against tracked spoof injections, so the team can pick the best one on evidence and show it working live on the globe.
 
 ### Constraints
 
