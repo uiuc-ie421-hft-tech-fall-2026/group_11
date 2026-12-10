@@ -58,7 +58,7 @@ Not reused. Listed because the project is scoped to avoid overlapping their work
 | FlightAware dump1090-fa, `net_io.c` (https://github.com/flightaware/dump1090) | Beast framing, `0x1A` escaping, heartbeat frame, signal byte encoding (`round(sqrt(power) * 255)`, hence `20*log10(byte/255)`), SBS (port 30003) field layout and local-time behaviour. |
 | Jetvision, "Mode-S Beast: Data Output Formats" (https://wiki.jetvision.de/wiki/Mode-S_Beast:Data_Output_Formats) | Beast frame types and escape rule (cross-check). |
 | dump1090-fa `README-json.md` (same repository) | Meaning of aircraft.json fields (`seen`, `seen_pos`, `rssi`, `nic`, `nac_p`, ...). |
-| Junzi Sun, *The 1090 Megahertz Riddle: A Guide to Decoding Mode S and ADS-B Signals*, 2nd ed., TU Delft OPEN Publishing, 2021 (https://mode-s.org/decode/) | Mode S / ADS-B message structure and CPR position encoding. The example frames in `fixtures/captures/sample.beast` are the worked examples used in this book and the pyModeS documentation. |
+| Junzi Sun, *The 1090 Megahertz Riddle: A Guide to Decoding Mode S and ADS-B Signals*, 2nd ed., TU Delft OPEN Publishing, 2021 (https://mode-s.org/decode/) | Mode S / ADS-B message structure, CPR position encoding, and the 1090ES waveform (preamble timing, pulse-position bits) used by the synthetic IQ generator (`adsb_trust/iq/synth.py`). The example frames in `fixtures/captures/sample.beast` and in synthetic IQ are the worked examples from this book and the pyModeS documentation. |
 
 ## Pipeline tools and sources (refocus, 2026-12-10)
 
@@ -66,9 +66,12 @@ Full list with dates and how far each was checked: `.planning/research/PIPELINE.
 
 | Source | Used for |
 |--------|----------|
-| readsb, wiedehopf fork (https://github.com/wiedehopf/readsb), GPL-3.0-or-later | Planned first decoder: reads IQ from a file or stdin, serves Beast/SBS/aircraft.json. Run as a separate program; not copied into this repo. |
+| readsb, wiedehopf fork (https://github.com/wiedehopf/readsb), GPL-3.0-or-later | First decoder: reads IQ from a file or stdin, serves Beast/SBS/aircraft.json. Run as a separate program; not copied into this repo. Its `convert.c` scaling defines our IQ formats (`adsb_trust/iq/formats.py`). |
 | FlightAware dump1090-fa (https://github.com/flightaware/dump1090), GPL-2.0-or-later | Planned alternative decoder. |
-| Analog Devices libiio / `iiod` (https://github.com/analogdevicesinc/libiio), LGPL-2.1-or-later | Planned live IQ input from the Pluto+ over the network. |
+| Analog Devices libiio / `iiod` and libiio-utils 0.25 (`iio_attr`, `iio_readdev`) (https://github.com/analogdevicesinc/libiio), LGPL-2.1-or-later (library) / GPL-2.0 (utilities) | Live IQ input from the Pluto+ (`adsb_trust/iq/source.py`): run as separate programs, not bundled. |
+| Analog Devices AD9361 Linux driver documentation (https://analogdevicesinc.github.io/linux/drivers/iio-transceiver/ad9361.html) | Attribute names used to tune the Pluto+ (RX LO frequency, sampling frequency, gain control mode). |
+| SigMF specification (https://github.com/sigmf/SigMF/blob/main/sigmf-spec.md) | Reading `.sigmf-meta` datatype, sample rate and centre frequency (`adsb_trust/iq/files.py`). |
+| GNU Radio File Sink (https://wiki.gnuradio.org/index.php/File_Sink) | The `cf32` complex-float file format we convert from. |
 | mbuffer, Thomas Maier-Komor (https://man.archlinux.org/man/mbuffer.1.en) | Planned buffering and splitting of the IQ stream (professor's suggestion). |
 | PostgreSQL (https://www.postgresql.org) | Planned database engine. |
 | E. F. Codd, "Further Normalization of the Data Base Relational Model", IBM RJ909, 1971 | What "normalized" means in the database design. |
@@ -79,7 +82,7 @@ Full list with dates and how far each was checked: `.planning/research/PIPELINE.
 |---------|---------|----------|
 | pyModeS 3.7.0, Junzi Sun et al. (https://github.com/junzis/pyModeS) | GPL-3.0 | Decoding Mode S frames and CPR position pairs. Because of this dependency the backend package is GPL-3.0-or-later. |
 | pydantic 2.14.4 (https://docs.pydantic.dev) | MIT | Manifest model and JSON Schema generation. |
-| NumPy 2.5.5 (https://numpy.org) | BSD-3-Clause | Parked spoofing suite: seeded random numbers for the simulator and the injector (one stream per attack, sources.toml S13). |
+| NumPy 2.5.5 (https://numpy.org) | BSD-3-Clause | IQ sample conversion, levels and synthetic IQ (`adsb_trust/iq/`); in the parked spoofing suite, seeded random numbers for the simulator and injector (sources.toml S13). |
 | scikit-learn 1.10.0 (https://scikit-learn.org) | BSD-3-Clause | Parked spoofing suite: leakage probe (gradient boosting, GroupKFold, AUROC). Pedregosa et al., JMLR 12, 2011 (S15). |
 | Typer 0.29.3 (https://typer.tiangolo.com) | MIT | `adsbt` command line. |
 | pytest, Hypothesis, mypy, ruff, import-linter, pytest-cov, uv, hatchling | various OSS | Testing, type checking, linting, packaging. |

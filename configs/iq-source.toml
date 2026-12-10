@@ -1,0 +1,30 @@
+# Which IQ source feeds the decoder (adsbt iq source configs/iq-source.toml | readsb ...).
+# Switching from a replayed file to a live radio is a change to this file only.
+# Paths are relative to this file. See docs/iq.md.
+
+[source]
+kind = "file"   # file | tcp | pluto
+
+[file]
+# An IQ recording folder (samples.<format> + manifest.json), a SigMF pair, or a bare file
+# (then also set format and rate). Make a test one with: adsbt iq synth data/iq/synth
+path = "../data/iq/synth"
+speed = 1.0     # 1 = real time; 4 = four times faster; 0 = as fast as possible
+loop = false
+
+[tcp]
+# An IQ stream over TCP, for example `adsbt iq serve` on another machine.
+host = "127.0.0.1"
+port = 31001
+format = "sc16q11"
+
+[pluto]
+# The professor's Pluto+ over the network (iiod). Not yet tested on the real hardware:
+# check the sample type with `iio_attr -u URI -c cf-ad9361-lpc voltage0` and set format.
+uri = "ip:pluto.local"
+center_freq_hz = 1090000000
+sample_rate_hz = 2400000
+gain_mode = "slow_attack"   # manual | fast_attack | slow_attack | hybrid
+# gain_db = 40              # only with gain_mode = "manual"
+buffer_samples = 65536
+format = "sc16q11"

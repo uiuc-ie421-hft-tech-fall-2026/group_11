@@ -8,6 +8,7 @@ from typing import Any
 
 from pydantic import TypeAdapter
 
+from adsb_trust.schema.iq import IqManifest
 from adsb_trust.schema.manifest import RecordingManifest
 from adsb_trust.schema.observation import Observation
 
@@ -18,6 +19,7 @@ def schemas() -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {
         "observation.v1.json": TypeAdapter(Observation).json_schema(),
         "manifest.v1.json": RecordingManifest.model_json_schema(),
+        "iq-manifest.v1.json": IqManifest.model_json_schema(),
     }
     for name, schema in out.items():
         schema["$schema"] = "https://json-schema.org/draft/2020-12/schema"

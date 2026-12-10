@@ -1,0 +1,237 @@
+{
+  "$defs": {
+    "IqOrigin": {
+      "additionalProperties": false,
+      "description": "Where the samples came from.",
+      "properties": {
+        "file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Original file name (no directories)",
+          "title": "File"
+        },
+        "format": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Original format or SigMF datatype",
+          "title": "Format"
+        },
+        "kind": {
+          "description": "converted: from another file; synthetic: made by adsbt iq synth; captured: saved from a live stream; described: an existing file given a manifest",
+          "enum": [
+            "converted",
+            "synthetic",
+            "captured",
+            "described"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "IqOrigin",
+      "type": "object"
+    },
+    "SynthInfo": {
+      "additionalProperties": false,
+      "description": "How a synthetic file was made; truth.jsonl next to it lists every burst.",
+      "properties": {
+        "amplitude": {
+          "description": "Pulse amplitude, fraction of full scale",
+          "title": "Amplitude",
+          "type": "number"
+        },
+        "bursts": {
+          "minimum": 0,
+          "title": "Bursts",
+          "type": "integer"
+        },
+        "carrier_offset_hz": {
+          "title": "Carrier Offset Hz",
+          "type": "number"
+        },
+        "frames": {
+          "description": "Hex of the distinct frames used",
+          "items": {
+            "type": "string"
+          },
+          "title": "Frames",
+          "type": "array"
+        },
+        "noise_rms": {
+          "description": "Noise standard deviation per I or Q, fraction of full scale",
+          "title": "Noise Rms",
+          "type": "number"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seed",
+        "bursts",
+        "frames",
+        "amplitude",
+        "noise_rms",
+        "carrier_offset_hz"
+      ],
+      "title": "SynthInfo",
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/mguerra5/group-11-adsb-spoofing/docs/schema/iq-manifest.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "center_freq_hz": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Omitted when unknown",
+      "title": "Center Freq Hz"
+    },
+    "clipped_values": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "I or Q values clipped during conversion, if converted",
+      "title": "Clipped Values"
+    },
+    "data_file": {
+      "title": "Data File",
+      "type": "string"
+    },
+    "duration_s": {
+      "minimum": 0,
+      "title": "Duration S",
+      "type": "number"
+    },
+    "format": {
+      "enum": [
+        "sc16q11",
+        "sc16",
+        "uc8",
+        "cf32"
+      ],
+      "title": "Format",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "origin": {
+      "$ref": "#/$defs/IqOrigin"
+    },
+    "sample_rate_hz": {
+      "exclusiveMinimum": 0,
+      "title": "Sample Rate Hz",
+      "type": "number"
+    },
+    "samples": {
+      "minimum": 0,
+      "title": "Samples",
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "size_bytes": {
+      "minimum": 0,
+      "title": "Size Bytes",
+      "type": "integer"
+    },
+    "synth": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SynthInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "synthetic": {
+      "description": "True if the signal itself is made up",
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "name",
+    "data_file",
+    "format",
+    "sample_rate_hz",
+    "samples",
+    "duration_s",
+    "size_bytes",
+    "sha256",
+    "synthetic",
+    "origin"
+  ],
+  "title": "IqManifest",
+  "type": "object"
+}

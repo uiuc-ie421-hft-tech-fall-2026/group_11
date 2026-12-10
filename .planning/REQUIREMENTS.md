@@ -15,11 +15,11 @@
 
 ### IQ Source (the "mock socket stream")
 
-- [ ] **IQ-01**: Developer can replay a recorded IQ file at its real sample rate, or at a chosen multiple of it, to stdout, a named pipe (FIFO) or a TCP socket, and the replay keeps pace without drifting (measured: samples sent vs wall time)
-- [ ] **IQ-02**: A TCP IQ server serves a replayed file to any client that connects, the same way a networked SDR would, so downstream programs cannot tell replay from live
+- [x] **IQ-01**: Developer can replay a recorded IQ file at its real sample rate, or at a chosen multiple of it, to stdout, a named pipe (FIFO) or a TCP socket, and the replay keeps pace without drifting (measured: samples sent vs wall time)
+- [x] **IQ-02**: A TCP IQ server serves a replayed file to any client that connects, the same way a networked SDR would, so downstream programs cannot tell replay from live
 - [ ] **IQ-03**: Developer can read IQ live from a Pluto+ over the network (libiio `iiod`, or readsb's built-in Pluto driver as a fallback), and switching between file replay and live is a config change only
 - [ ] **IQ-04**: Developer can inspect an IQ file (format, sample rate, centre frequency, length, signal level) and convert the formats we may receive (int16 at 12-bit scale, 8-bit unsigned, complex float32, SigMF, MATLAB) into the decoder's input format, with metadata in a manifest like Phase 1's
-- [ ] **IQ-05**: A synthetic IQ generator writes ADS-B bursts of known messages into IQ, so tests can check the whole pipeline against a known answer without real recordings
+- [x] **IQ-05**: A synthetic IQ generator writes ADS-B bursts of known messages into IQ, so tests can check the whole pipeline against a known answer without real recordings
 
 ### Stream Splitting
 
@@ -92,11 +92,11 @@
 | DATA-01 | Phase 1 | Complete |
 | DATA-02 | Phase 1 | Complete |
 | DATA-03 | Phase 1 | Complete |
-| IQ-01 | Phase 2 | Pending |
-| IQ-02 | Phase 2 | Pending |
-| IQ-03 | Phase 2 | Pending |
-| IQ-04 | Phase 2 | Pending |
-| IQ-05 | Phase 2 | Pending |
+| IQ-01 | Phase 2 | Complete |
+| IQ-02 | Phase 2 | Complete |
+| IQ-03 | Phase 2 | Partial (no hardware yet) |
+| IQ-04 | Phase 2 | Partial (MATLAB files pending) |
+| IQ-05 | Phase 2 | Complete |
 | DEC-01 | Phase 3 | Pending |
 | DEC-02 | Phase 3 | Pending |
 | DEC-03 | Phase 3 | Pending |
