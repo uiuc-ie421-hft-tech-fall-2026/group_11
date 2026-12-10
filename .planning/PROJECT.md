@@ -1,123 +1,158 @@
-# group-11-spoofing-visualization
+# group-11-adsb-pipeline
 
 ## What This Is
 
-A test suite for ADS-B spoofing-detection algorithms, built by UIUC Group 11. One run of the suite does four things:
+A live ADS-B pipeline built by UIUC Group 11 (IE 421). It takes raw radio samples (IQ) from a
+software-defined radio, turns them into aircraft messages with an off-the-shelf decoder, shows
+the aircraft on a 3D globe in real time, and writes every decoded message into a normalized SQL
+database at the same time, so the data can be kept 24/7 from several antennas and receivers and
+analysed later.
 
-1. **Ingest** standard ADS-B data (recordings or a dump1090-style feed in Beast, SBS, or aircraft.json form).
-2. **Inject** spoofs into that data (ghost aircraft, altered paths, replayed tracks, duplicate ICAO addresses, slow drift) and keep a record of every message it added or changed. That record is the answer key.
-3. **Run** whichever detection algorithm is plugged in for that run.
-4. **Score** the algorithm's detections against the answer key: what it caught, what it missed, what it flagged by mistake, and how fast it noticed.
+```
+                                         ┌──► globe (Group 5's Cesium app, real time)
+ IQ source ──► (split) ──► decoder ──────┤
+ file replay     │        (readsb)       └──► database writer ──► PostgreSQL (normalized)
+ or TCP from     └──► raw IQ to disk
+ the Pluto+ SDR
+```
 
-The algorithms are not our inventions. They are published detection methods from papers, each saved as its own plugin plus a config file that cites the paper. We run all of them through the same suite, compare their scores, and the best one drives the live view: a 3D Cesium globe that colors each aircraft by how trustworthy it looks, fed first by a fake TCP replay feed and later by the professor's receiver.
+The order of work follows the professor's priorities (2026-12-10): first get IQ through a decoder
+onto the globe in real time, then split the streams, then the database. The database layer is the
+main contribution. Spoofing detection was the original focus and is parked in
+`SpoofingTestSuite/` for later (see "Parked work").
 
 ## How It Works, in Plain Words
 
-ADS-B is the radio message every airliner broadcasts about itself ("I am aircraft A1B2C3, I'm here, at this altitude, going this fast"). Nothing in the message proves it is real, so anyone with a radio could broadcast fake aircraft. That is "spoofing". We never transmit anything. We only add fake messages to data files and feeds in software.
+ADS-B is the radio message every airliner broadcasts about itself: "I am aircraft A1B2C3, I'm
+here, at this altitude, going this fast." The professor's Pluto+ radios sit on the network and
+send the raw radio signal around 1090 MHz as a stream of number pairs called IQ samples (about
+2.4 million pairs per second). IQ is not readable yet; a **decoder** program finds the message
+pulses in it and turns them into messages.
 
-Real spoofing attacks are rare in recorded data, so researchers test detectors the same way we will: take real traffic, add fake messages on purpose, and since you know exactly which ones you added, you can check whether the detector found them. Our test suite automates that loop and keeps it fair, so every method is judged on the same data with the same rules.
+1. **IQ source.** For now we play back a recorded IQ file at its real speed (or faster), so it
+   looks exactly like a live radio. Later the same pipeline reads IQ over TCP from a real Pluto+.
+   Swapping one for the other is a config change.
+2. **Split.** Standard Linux tools (pipes, FIFOs, `tee`, `mbuffer`) copy the IQ stream so one copy
+   goes to disk (to keep the raw signal) and one or two copies go to decoders.
+3. **Decoder.** An existing open-source decoder (readsb first; dump1090-fa as the alternative). We
+   do not write our own decoder: that is Group 9's project.
+4. **Globe.** Group 5's Spring 2025 3D Cesium globe shows the decoded aircraft in real time.
+5. **Database.** In parallel with the globe, a writer stores every decoded message in PostgreSQL.
+   "Normalized" means each fact is stored once in its own table and referenced by key: a
+   receiver, an antenna, an aircraft, a callsign, a decoder version are each one row, and the
+   millions of messages point at them. That keeps the database small and consistent when it runs
+   all day with many antennas.
 
 ## Core Value
 
-Any published spoofing-detection method can be plugged in and objectively, repeatably scored against tracked spoof injections, so the team can pick the best one on evidence and show it working live on the globe.
+Raw radio samples from a file or a live SDR become aircraft on the 3D globe in real time, and the
+same decoded messages land in a normalized database that can run 24/7 across several antennas and
+receivers.
 
 ## Requirements
 
 ### Validated
 
-- ✓ 3D Cesium globe renders aircraft from a WebSocket feed (ws://localhost:8080/ws) — legacy Hesperus (`group_10_project-main/cesium_app`)
-- ✓ Demo feed replays recorded aircraft.json-style snapshots over WebSocket — legacy `dummy-dump1090-server.js` + `test.txt`
+- ✓ Canonical per-message recording format (obs.jsonl + manifest) with converters for Beast and
+  SBS captures (the decoder's own output formats) and aircraft.json snapshots — Phase 1
+- ✓ Beast and SBS framers with property tests (`backend/src/adsb_trust/wire/`) — Phase 1
+- ✓ Synthetic IQ reaches readsb and decodes 2669/2669 bursts; paced replay runs in real time
+  (planning spike, 2026-12-10, `/mnt/project-files/phase5-iq-draft/spike/`) — not yet product code
 
 ### Active
 
-**Stage 1: Ingest standard ADS-B data**
-- [ ] Convert recordings (legacy `test.txt` aircraft.json snapshots, Beast captures, SBS captures) into one canonical per-message format with event timestamps and a manifest
-- [ ] The same ingest code also reads a live TCP feed, so the suite and the live view see data the same way
+**IQ source (the "mock socket stream")**
+- [ ] Replay a recorded IQ file at its sample rate or a multiple of it, to stdout, a FIFO or a TCP socket
+- [ ] Read IQ live from a Pluto+ over TCP; switching file to live is a config change
+- [ ] Inspect and convert the IQ formats we may be given (int16, 8-bit, complex float, SigMF, MATLAB)
 
-**Stage 2: Inject spoofs and track them**
-- [ ] Inject ghost aircraft, altered paths, replayed tracks, duplicate ICAO, and gradual drift, with configurable strength
-- [ ] Every injected or modified message is tracked in a separate answer-key file (which message, which attack, when it started, how strong)
-- [ ] Runs are reproducible from a seed, and grouped into named suites with clean runs and tricky "should not alert" cases
+**Splitting**
+- [ ] Raw IQ goes to disk and to the decoder(s) at the same time with pipes, FIFOs and `mbuffer`
+- [ ] Optionally two decoders run on the same IQ and their outputs merge into one stream
 
-**Stage 3: Plug in an algorithm for the run**
-- [ ] Plugin interface: an algorithm receives messages and returns a per-aircraft score plus human-readable reasons
-- [ ] Algorithms cannot see the answer key or the wall clock
-- [ ] The algorithm for a run is chosen by name or config file on the command line
+**Decoder**
+- [ ] readsb (pinned version) decodes the IQ stream and serves Beast, SBS and aircraft.json
+- [ ] dump1090-fa can be swapped in by config
 
-**Stage 4: Score detections against tracked injections**
-- [ ] Report per algorithm and attack type: detection rate, false alarms, precision/F1, time-to-detect, ROC over threshold
-- [ ] Sanity baselines (`always_trust`, `random`) prove the scorer works
-- [ ] Same inputs give the same scores every time
+**Globe**
+- [ ] Group 5's globe, copied into this repo with credit, shows the decoder's aircraft in real time
+  instead of its 50 random planes
 
-**Published method library**
-- [ ] Each published detection method is its own plugin with a config file that cites the paper, says what was adapted, and lists its tunable settings
-- [ ] Methods that need hardware we do not have (several receivers, raw radio samples) are listed as excluded with the reason
-- [ ] Side-by-side comparison of all methods on the same suite, and a written, repeatable rule for picking the winner
-
-**Live view**
-- [ ] Fake TCP feed server replays recordings or injected suites on dump1090's ports; switching to the professor's feed is a config change
-- [ ] Live relay runs the selected (best-scoring) method by default, and the user can switch methods
-- [ ] Globe colors aircraft by trust, alerts panel shows reasons, replay mode with an answer-key overlay
+**Database**
+- [ ] Normalized PostgreSQL schema for receivers, antennas, decoders, sessions, aircraft and messages
+- [ ] Batch loader for recordings, and a live writer that runs alongside the globe without slowing it
+- [ ] Runs 24/7: reconnects, survives restarts, handles several receivers and antennas, partitions by time
 
 ### Out of Scope
 
-- Inventing new detection algorithms — the project measures published methods; any adaptation is documented against the paper
-- RF transmission of spoofed signals — software-only injection; transmitting on 1090 MHz is illegal and unnecessary
-- Methods that need several synchronized receivers (multilateration, crowd-sensor verification) or raw radio samples (phase/IQ fingerprinting) — one receiver, decoded data only; listed in the method catalog as excluded
-- Low-latency C++ decoder and latency benchmarks — Group 9's work
-- Camera fusion — Group 9's work
-- FPGA work — Group 9's work
-- Fixing or reviving the legacy Julia backend — replaced by the new relay; kept only as reference
-- Owning or operating receiver hardware — the professor owns the receiver and streams the data
+- Writing our own decoder or demodulator — Group 9's work; we use readsb / dump1090-fa
+- Low-latency C++ decoding, latency benchmarks, camera fusion, FPGA — Group 9's work
+- RF transmission of anything — receive only
+- Spoofing detection, spoof injection and detector comparison — parked in `SpoofingTestSuite/`,
+  to come back after the database (it can then run on stored data)
+- Fixing Group 10's Julia backend or extending Group 10's globe — the target globe is Group 5's
+- Owning or operating the SDR hardware — the professor's Pluto+ radios stream to us
 
 ## Context
 
-- Builds on "Hesperus", a Spring 2025 UIUC ADS-B tracker, copied into `group_10_project-main/` (originally `legacy/`; original untouched in ~/Downloads/group_10_project-main).
-- Legacy pipeline: Raspberry Pi RTL-SDR → dump1090-fa → Julia backend polling aircraft.json over SSH (broken) → Cesium/Vite 3D globe in `group_10_project-main/cesium_app` via ws://localhost:8080/ws. The demo only works with `dummy-dump1090-server.js` replaying `cesium_app/src/test.txt` (aircraft.json-style JSON lines with hex, rssi, alt_baro, nac_p, nic_baro, sil, etc.).
-- The professor streams receiver data over TCP/UDP using dump1090's standard outputs (port 30003 SBS/BaseStation text, port 30005 Beast binary). Exact host, port, and protocol are not known yet, so development uses replayed data. The professor is reported to hold multi-day Beast captures; one would unlock the raw-frame track.
-- Recorded data in `test.txt` is decoded aircraft.json snapshots, not raw Mode S frames. CPR consistency checks (a published standard check on how positions are encoded) need raw Beast data.
-- Inject-then-score is the standard method in the research literature (see `research/FEATURES.md`). Candidate published methods that fit one receiver and decoded data are listed in REQUIREMENTS.md under the method library.
-- Group 9 works on the same receiver feed with a different focus (low-latency decoding, benchmarks, camera fusion, FPGA). This project stays distinct: a spoof test suite, a comparison of published detectors, and a trust visualization.
+- **Professor's direction (2026-12-10).** Pluto+ SDRs (Zynq FPGA + ARM Linux) sit on the network
+  and stream raw IQ to whoever asks. First goal: replay his recorded IQ (13 minutes from a Pluto+
+  near Willis Tower) in real time, demodulate it with off-the-shelf decoders (dump1090-fa, readsb,
+  readsb-dsp), and show it on Group 5's Spring 2025 globe; file replay and live SDR should be
+  equivalent. Then split streams with pipes/FIFOs/mbuffer. Then a normalized SQL database for 24/7,
+  multi-antenna, multi-receiver use. Analysis (for example, bad old avionics vs spoofing) comes after.
+  He will send his own pipeline code later.
+- **Target globe: Group 5** (IE 421 Spring 2025, "Real-time ADS-B Tracking and Collision Warning
+  System": Kaan Yigit, Jonathan Wang, Maison Wu, Bartu Koksal). A plain CesiumJS page served by
+  Express (`npm ci`, `node server.js`, port 8001), no build step, needs a Cesium Ion token. It has no
+  live data: 50 planes are generated in the browser. Its records already use dump1090 aircraft.json
+  field names (`hex`, `lat`, `lon`, `alt_baro`, `gs`, `track`), and it picks 3D models by aircraft
+  type. Known bugs: the collision panel shows metres labelled NM; only one spoofing rule runs. The
+  folder has no license file and some `.glb` models come from the Fab marketplace with their own
+  licenses. Matthew approved copying it into the repo with credit (2026-12-10). The code is only on
+  Matthew's Mac (`~/Downloads/group-05-adsb-before-us`), so the copy is a step run from his machine.
+- **Group 10's Hesperus** (`group_10_project-main/`, MIT) stays as credited legacy: its `test.txt`
+  is our only real decoded sample and is used by Phase 1's converter tests.
+- **What Phase 1 already gives the database:** readsb's Beast output (port 30005) carries every
+  frame with a signal level and a 12 MHz timestamp; `wire/beast.py` parses it and `ingest/beast.py`
+  decodes it with pyModeS into canonical observations. That is the front half of the DB writer.
+- Research for the new phases: `.planning/research/PIPELINE.md`.
+
+## Parked work
+
+`SpoofingTestSuite/` holds everything from the spoofing focus, unchanged in behaviour and still
+tested in CI: the traffic simulator, five cited spoof attacks with an answer key, scenario suites,
+the leakage probe, the detector plugin and verdict contract, the mock verdict stream, and the old
+plan (`SpoofingTestSuite/planning/`). Its own README says how to run it.
 
 ## Constraints
 
-- **Data source**: Build against a fake TCP feed replaying recorded data until the professor's connection details arrive — avoids blocking on hardware access
-- **Legal/safety**: No RF transmission; spoofing exists only as injected data in files and feeds
-- **Scope**: Must not overlap Group 9's deliverables
-- **Frontend**: Reuse the existing Cesium/Vite globe rather than rewriting it
-- **Language**: Python for framework, scenario generator, and detectors (decision from Matthew)
-- **Methods**: Detection logic comes from published sources, each with a citation; deviations are written down
-- **Attribution**: Cite everything; credit work reused from previous class groups (Group 10 Hesperus) by name in `CREDITS.md` and where it is used (Matthew, 2026-12-10; see `.planning/CONVENTIONS.md`)
+- **Decoder**: off-the-shelf only (readsb, dump1090-fa); Group 9 builds decoders
+- **Data source**: replayed IQ files until live Pluto+ details (host, port, sample format) arrive
+- **Legal/safety**: receive only, no RF transmission
+- **Scope**: must not overlap Group 9 (decoder, latency, camera fusion, FPGA)
+- **Frontend**: Group 5's globe, extended rather than rewritten
+- **Language**: Python for our code (decision from Matthew); decoders are external C programs
+- **Attribution**: cite everything; credit previous groups (Group 5, Group 10) by name in
+  `CREDITS.md` and where their work is used (`.planning/CONVENTIONS.md`)
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Start from Hesperus code in `group_10_project-main/` (was `legacy/`), leave original untouched | Keeps working globe and demo feed as starting point | — Pending |
-| Replace Julia backend with a new TCP → WebSocket relay | Legacy backend is broken and polls over SSH | — Pending |
-| Product is a test suite: ingest → inject (tracked) → run plugged-in algorithm → score vs answer key | Matthew's reframe (2026-12-10): keep the plan's scope, sharpen the framing | — Pending |
-| Detection algorithms are published methods, one plugin + cited config each, not new inventions | Matthew (2026-12-10); makes results comparable to the literature | — Pending |
-| Best-scoring method from the comparison drives the live globe by default | Matthew (2026-12-10); choice is made on evidence, and is re-runnable | — Pending |
-| Python scenario generator over existing recordings, no RF | Legal, repeatable, produces labeled ground truth | — Pending |
-| Cite everything, especially work from previous groups | Matthew (2026-12-10); academic honesty and traceable results | ✓ Adopted (CREDITS.md, CONVENTIONS.md) |
-| Own git repo in ~/group-11-adsb-spoofing | Home folder repo was accidental and removed | ✓ Good |
+| Refocus on IQ → decoder → globe → database; park spoofing in `SpoofingTestSuite/` | Matthew, 2026-12-10, following the professor's priorities | ✓ Adopted (this revision) |
+| Target globe is Group 5's, copied into `web/` with credit | Professor's target UI; Matthew approved copying with credit (2026-12-10) | — Pending (copy needs Matthew's machine) |
+| readsb (wiedehopf fork, pinned commit) as the first decoder, dump1090-fa as the alternative | Reads IQ from stdin in the Pluto sample format, has a Pluto driver, writes aircraft.json with aircraft types; spike decoded 2669/2669 | — Pending |
+| PostgreSQL as the database | Normalized SQL with real concurrency for 24/7 multi-receiver writes; see research | — Pending (Matthew can veto) |
+| DB writer reads readsb's Beast port, separately from the globe | readsb serves several clients at once, so display and storage run in parallel with no custom fan-out | — Pending |
+| Keep Phase 1 code (canonical format, Beast/SBS converters) | It is the front half of the DB loader | ✓ Adopted |
+| Cite everything, especially work from previous groups | Matthew, 2026-12-10 | ✓ Adopted (CREDITS.md, CONVENTIONS.md) |
 
 ## Evolution
 
-This document evolves at phase transitions and milestone boundaries.
-
-**After each phase transition** (via `/gsd-transition`):
-1. Requirements invalidated? → Move to Out of Scope with reason
-2. Requirements validated? → Move to Validated with phase reference
-3. New requirements emerged? → Add to Active
-4. Decisions to log? → Add to Key Decisions
-5. "What This Is" still accurate? → Update if drifted
-
-**After each milestone** (via `/gsd-complete-milestone`):
-1. Full review of all sections
-2. Core Value check — still the right priority?
-3. Audit Out of Scope — reasons still valid?
-4. Update Context with current state
+This document evolves at phase transitions and milestone boundaries (`/gsd-transition`,
+`/gsd-complete-milestone`): move validated requirements up, add new ones, log decisions, and check
+that "What This Is" still holds.
 
 ---
-*Last updated: 2026-12-10 after test-suite reframe*
+*Last updated: 2026-12-10 after the refocus on the IQ pipeline and database*

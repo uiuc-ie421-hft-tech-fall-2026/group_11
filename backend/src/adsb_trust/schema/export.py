@@ -10,7 +10,6 @@ from pydantic import TypeAdapter
 
 from adsb_trust.schema.manifest import RecordingManifest
 from adsb_trust.schema.observation import Observation
-from adsb_trust.schema.verdict import Verdict
 
 BASE_ID = "https://github.com/mguerra5/group-11-adsb-spoofing/docs/schema/"
 
@@ -18,7 +17,6 @@ BASE_ID = "https://github.com/mguerra5/group-11-adsb-spoofing/docs/schema/"
 def schemas() -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {
         "observation.v1.json": TypeAdapter(Observation).json_schema(),
-        "verdict.v1.json": TypeAdapter(Verdict).json_schema(),
         "manifest.v1.json": RecordingManifest.model_json_schema(),
     }
     for name, schema in out.items():

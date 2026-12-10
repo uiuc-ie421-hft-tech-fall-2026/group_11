@@ -1,4 +1,4 @@
-"""Shared data types: observations, capabilities, manifests, verdicts."""
+"""Shared data types: observations, capabilities, manifests."""
 
 from adsb_trust.schema.capability import Capability
 from adsb_trust.schema.observation import (
@@ -9,7 +9,6 @@ from adsb_trust.schema.observation import (
     Src,
     validate,
 )
-from adsb_trust.schema.verdict import Reason, Status, Verdict
 
 __all__ = [
     "OBS_SCHEMA_VERSION",
@@ -17,9 +16,6 @@ __all__ = [
     "Kind",
     "Observation",
     "ObservationError",
-    "Reason",
     "Src",
-    "Status",
-    "Verdict",
     "validate",
 ]
