@@ -22,7 +22,7 @@ Phase 1 freezes the shared contracts and builds stage 1 (ingest). Phase 2 is sta
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Contracts and Ingest** - Suite stage 1: canonical recording format, manifests, and the versioned plugin and verdict contracts everything else builds on
-- [ ] **Phase 2: Spoof Injection and Answer Key** - Suite stage 2: seeded, byte-reproducible spoof injection with every change tracked, grouped into dev/test suites
+- [x] **Phase 2: Spoof Injection and Answer Key** - Suite stage 2: seeded, byte-reproducible spoof injection with every change tracked, grouped into dev/test suites
 - [ ] **Phase 3: Plug-In Runner and Scoring** - Suite stages 3 and 4: deterministic CLI runner, isolated plugin host, fair shared alert policy, and the score report verified by baselines
 - [ ] **Phase 4: Published Method Library and Comparison** - Published methods (Kalman, duplicate-ICAO, NIC/NACp, RSSI, ensemble) as cited plugin configs, a leaderboard, and a written rule that picks the live default
 - [ ] **Phase 5: Live Pipeline and Globe** - Fake dump1090 feed to relay to Cesium globe, colored by the selected method's trust, with alerts and per-aircraft reasons
@@ -76,11 +76,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Injected messages carry field statistics transplanted from real aircraft and RSSI set by an attacker RF model independent of claimed position, and a leakage probe test fails the build if injected messages can be separated from real ones by simple field statistics.
   5. Developer can build a named suite with a dev/test split, clean scenarios, and hard negatives (normal maneuvers and dropouts that must not alert).
 **Plans**: 5 plans
-- [ ] 02-01-PLAN.md — Answer-key and scenario contracts, attack spec format with required citations, geo/RNG helpers, import rules (wave 1)
-- [ ] 02-02-PLAN.md — Traffic model: field profile from Group 10's test.txt, trajectories, CPR quantizer, RF model, emitter, `adsbt synth` with hard-negative events (wave 2)
-- [ ] 02-03-PLAN.md — Injector engine and answer-key writer; ghost, altered path, gradual drift attacks (wave 3)
-- [ ] 02-04-PLAN.md — Replay and duplicate-ICAO attacks; RF independence test; attack catalog doc (wave 4)
-- [ ] 02-05-PLAN.md — Suites with dev/test split, clean and hard negatives; leakage probe gate in CI; source full-text check (wave 5)
+- [x] 02-01-PLAN.md — Answer-key and scenario contracts, attack spec format with required citations, geo/RNG helpers, import rules (wave 1)
+- [x] 02-02-PLAN.md — Traffic model: field profile from Group 10's test.txt, trajectories, CPR quantizer, RF model, emitter, `adsbt synth` with hard-negative events (wave 2)
+- [x] 02-03-PLAN.md — Injector engine and answer-key writer; ghost, altered path, gradual drift attacks (wave 3)
+- [x] 02-04-PLAN.md — Replay and duplicate-ICAO attacks; RF independence test; attack catalog doc (wave 4)
+- [x] 02-05-PLAN.md — Suites with dev/test split, clean and hard negatives; leakage probe gate in CI; source full-text check (wave 5)
 
 ### Phase 3: Plug-In Runner and Scoring
 **Goal**: Developers can plug any detector into a run over a suite, deterministically, and get a fair score report against the answer key, with baseline detectors proving the scorer measures correctly.
@@ -143,7 +143,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6. Phase 5 may ru
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Contracts and Ingest | 4/4 | Complete (in review) | 2026-12-10 |
-| 2. Spoof Injection and Answer Key | 0/5 | Planned | - |
+| 2. Spoof Injection and Answer Key | 5/5 | Implemented (PR review) | 2026-12-10 |
 | 3. Plug-In Runner and Scoring | 0/TBD | Not started | - |
 | 4. Published Method Library and Comparison | 0/TBD | Not started | - |
 | 5. Live Pipeline and Globe | 0/TBD | Not started | - |

@@ -29,18 +29,17 @@ class _Model(BaseModel):
 class RfModel(_Model):
     """How injected signal strength is made.
 
-    fixed: one constant value. attacker_site: one ground transmitter; RSSI depends on the
-    distance from the receiver to the transmitter, not to the claimed position.
-    distance_consistent: RSSI matches the claimed position (a receiver-aware attacker).
+    fixed: one constant value. attacker_site: one ground transmitter. Its received level
+    stays near one value per fake aircraft (the attacker picks a typical-looking power,
+    drawn from the real RSSI distribution) plus noise; it cannot follow the distance of
+    the position it claims. distance_consistent: RSSI matches the claimed position (a
+    receiver-aware attacker, tier T3).
     """
 
     kind: Literal["fixed", "attacker_site", "distance_consistent"]
     fixed_dbfs: float = Field(default=-20.0, le=0)
-    site_lat: float | None = Field(default=None, ge=-90, le=90)
-    site_lon: float | None = Field(default=None, ge=-180, le=180)
-    site_distance_km: float = Field(default=15.0, gt=0, description="Used if no site given")
-    power_offset_db: float = Field(default=0.0, description="Attacker power vs benign model")
-    sigma_db: float = Field(default=1.5, ge=0)
+    power_offset_db: float = Field(default=0.0, description="Added to the attacker's level")
+    sigma_db: float = Field(default=1.5, ge=0, description="Per-message noise (attacker_site)")
 
 
 class Target(_Model):

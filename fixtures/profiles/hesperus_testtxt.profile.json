@@ -125,6 +125,7 @@
     "lat": 6,
     "lon": 6,
     "rssi_dbfs": 1,
+    "t": 1,
     "track_deg": 1
   },
   "icao_prefixes": [
@@ -2135,6 +2136,10 @@
   ],
   "rssi_fit": null,
   "schema_version": "1.0",
+  "snapshot_fresh": {
+    "position": 0.578,
+    "snapshot": 0.5521
+  },
   "snapshot_times": [
     0.0,
     2.1,

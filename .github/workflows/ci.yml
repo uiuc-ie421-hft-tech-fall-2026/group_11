@@ -33,3 +33,7 @@ jobs:
         run: uv run pytest -q -m "not slow" --cov --cov-report=term-missing
       - name: Type-checker contract tests
         run: uv run pytest -q -m slow
+      - name: Leakage probe (ci-mini suite)
+        run: |
+          uv run adsbt suite build ../configs/suites/ci-mini.toml --out "$RUNNER_TEMP/ci-mini"
+          uv run adsbt leakage-probe "$RUNNER_TEMP/ci-mini" --out "$RUNNER_TEMP/leakage.json"

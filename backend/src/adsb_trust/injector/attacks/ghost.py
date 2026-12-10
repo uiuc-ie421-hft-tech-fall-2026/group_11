@@ -63,7 +63,6 @@ class GhostAttack(Attack):
         assert isinstance(spec, GhostSpec)
         rng = ctx.rng
         clat, clon, radius = _center_and_radius(ctx)
-        rssi = rssi_function(spec.resolved_rf(), ctx)
         onset, stop = ctx.onset, ctx.t_stop
         parts = []
         for _ in range(spec.count):
@@ -94,6 +93,7 @@ class GhostAttack(Attack):
                 t0=onset, lat=lat, lon=lon, alt_ft=alt, gs_kt=gs, track_deg=trk, legs=legs
             )
             ident = make_ident(spec.tier, ctx, new_callsign(ctx.profile, rng))
+            rssi = rssi_function(spec.resolved_rf(), ctx)
             out = emit(
                 traj,
                 icao=icao,

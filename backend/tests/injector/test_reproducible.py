@@ -4,7 +4,13 @@ from pathlib import Path
 from _support import TESTTXT_REC
 
 from adsb_trust.injector.engine import inject
-from adsb_trust.injector.specs import load_spec
+from adsb_trust.injector.specs import AttackSpec, Target, load_spec
+
+
+def _spec(path: Path) -> AttackSpec:
+    """Load a shipped spec; test.txt is only ~9 s long, so accept any target."""
+    spec = load_spec(path)
+    return spec.model_copy(update={"target": Target()}) if hasattr(spec, "target") else spec
 
 
 def _same(a: Path, b: Path) -> bool:
@@ -25,7 +31,7 @@ def _same(a: Path, b: Path) -> bool:
 
 def test_byte_identical_and_seed_sensitive(tmp_path: Path, repo: Path, synth_rec: Path) -> None:
     specs = [
-        load_spec(repo / "configs/attacks" / n)
+        _spec(repo / "configs/attacks" / n)
         for n in ("ghost-t2.toml", "path-shift-2km-t1.toml", "drift-paper-t2.toml")
     ]
     inject(TESTTXT_REC, specs, 5, tmp_path / "a", name="s")
@@ -52,7 +58,7 @@ def test_byte_identical_and_seed_sensitive(tmp_path: Path, repo: Path, synth_rec
 
 def test_adding_an_attack_keeps_the_others(tmp_path: Path, repo: Path) -> None:
     g = load_spec(repo / "configs/attacks/ghost-t2.toml")
-    p = load_spec(repo / "configs/attacks/path-shift-2km-t1.toml")
+    p = _spec(repo / "configs/attacks/path-shift-2km-t1.toml")
     inject(TESTTXT_REC, [g], 5, tmp_path / "a")
     inject(TESTTXT_REC, [g, p], 5, tmp_path / "b")
     from adsb_trust.labels import read_answer_key

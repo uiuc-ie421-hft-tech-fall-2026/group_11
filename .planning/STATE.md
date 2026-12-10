@@ -3,10 +3,10 @@ gsd_state_version: '1.0'
 status: planning
 progress:
   total_phases: 6
-  completed_phases: 1
-  total_plans: 4
-  completed_plans: 4
-  percent: 17
+  completed_phases: 2
+  total_plans: 9
+  completed_plans: 9
+  percent: 33
 ---
 
 # Project State
@@ -16,16 +16,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-10)
 
 **Core value:** Any published spoofing-detection method can be plugged in and objectively, repeatably scored against tracked spoof injections, so the team can pick the best one on evidence and show it working live on the globe.
-**Current focus:** Phase 1 - Contracts and Ingest
+**Current focus:** Phase 2 - Spoof Injection and Answer Key (in PR review)
 
 ## Current Position
 
-Phase: 1 of 6 (Contracts and Ingest) complete; next Phase 2 (Spoof Injection) or Phase 5 (live track, can start now)
-Plan: 4 of 4 in Phase 1
-Status: Phase 1 implemented, in PR review
-Last activity: 2026-12-10 — Phase 1 implemented (119 tests, ~99% coverage). Before that: Phase 1 planned (4 plans, waves 1-4; step 1 renames the legacy folder to group_10_project-main/). Earlier: plan reframed as a test suite (ingest → inject + track → run plugin → score); published method library and selection added (51/51 v1 requirements mapped), awaiting user review
+Phase: 2 of 6 (Spoof Injection and Answer Key) implemented; next Phase 3 (plugin host and scoring)
+Plan: 5 of 5 in Phase 2
+Status: Phase 2 implemented, in PR review
+Last activity: 2026-12-10 — Phase 2 implemented: simulator (field profile from Group 10's test.txt), five cited attacks with tiers, answer key, suites ci-mini/core-v1, leakage probe gate in CI (244 tests, 98% coverage). Before that: Phase 1 implemented (119 tests, ~99% coverage). Before that: Phase 1 planned (4 plans, waves 1-4; step 1 renames the legacy folder to group_10_project-main/). Earlier: plan reframed as a test suite (ingest → inject + track → run plugin → score); published method library and selection added (51/51 v1 requirements mapped), awaiting user review
 
-Progress: [██░░░░░░░░] 17%
+Progress: [███░░░░░░░] 33%
 
 ## Performance Metrics
 

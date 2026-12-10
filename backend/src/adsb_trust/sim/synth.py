@@ -329,15 +329,26 @@ def events_json(events: list[BenignEvent]) -> str:
     return json.dumps([e.model_dump(mode="json") for e in events], indent=2, sort_keys=True) + "\n"
 
 
-def write_synth(config_path: Path, seed: int, out: Path, *, gz: bool = False) -> RecordingManifest:
+def write_synth(
+    config_path: Path,
+    seed: int,
+    out: Path,
+    *,
+    gz: bool = False,
+    events: list[str] | None = None,
+    name: str | None = None,
+) -> RecordingManifest:
+    """Simulate and write a recording. ``events`` overrides the config's benign events."""
     data = config_path.read_bytes()
     cfg = SynthConfig.model_validate(tomllib.loads(data.decode("utf-8")))
+    if events is not None:
+        cfg = cfg.model_copy(update={"events": Events(types=events, per_type=cfg.events.per_type)})
     profile = load_profile((config_path.parent / cfg.profile).resolve())
     result = synthesize(cfg, profile, seed)
     manifest = write_recording(
         out,
         result.observations,
-        name=f"{cfg.name}-s{seed}",
+        name=name or f"{cfg.name}-s{seed}",
         source=SourceInfo(
             format="sim",
             file=config_path.name,
@@ -345,7 +356,11 @@ def write_synth(config_path: Path, seed: int, out: Path, *, gz: bool = False) ->
             size_bytes=len(data),
         ),
         converter_name="synth",
-        converter_options={"seed": seed, "profile_sha256": profile.source_sha256},
+        converter_options={
+            "seed": seed,
+            "profile_sha256": profile.source_sha256,
+            "events": ",".join(cfg.events.types),
+        },
         pymodes_version=pkg_version("pyModeS"),
         receiver=cfg.receiver,
         synthetic=True,

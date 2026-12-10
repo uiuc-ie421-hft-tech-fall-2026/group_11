@@ -18,6 +18,7 @@ from adsb_trust.injector.attacks.base import (
     AttackContext,
     AttackPart,
     Modification,
+    host_round,
     obs_state,
     pick_target,
     register,
@@ -68,7 +69,9 @@ class PathShiftAttack(Attack):
                 vals.update(lat=lat, lon=lon)
                 claimed = State(o.t, lat, lon, 0.0, 0.0, 0.0, 0.0)
             if spec.rotate_deg and spec.tier != "T0" and o.track_deg is not None:
-                vals["track_deg"] = round((o.track_deg + spec.rotate_deg) % 360.0, 1)
+                vals["track_deg"] = (
+                    host_round((o.track_deg + spec.rotate_deg) % 360.0, "track_deg", ctx, 1) % 360.0
+                )
             if rssi is not None and o.rssi_dbfs is not None:
                 vals["rssi_dbfs"] = rssi(claimed, ctx.rng)
             if vals:

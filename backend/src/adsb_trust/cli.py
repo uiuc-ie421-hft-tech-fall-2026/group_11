@@ -18,6 +18,8 @@ convert_app = typer.Typer(help="Convert ADS-B data into the canonical recording 
 schema_app = typer.Typer(help="Export or check the published JSON Schemas.")
 app.add_typer(convert_app, name="convert")
 app.add_typer(schema_app, name="schema")
+suite_app = typer.Typer(help="Build and list scenario suites.")
+app.add_typer(suite_app, name="suite")
 
 DEFAULT_RECEIVER = Path(__file__).resolve().parents[3] / "configs" / "receiver.toml"
 DEFAULT_SCHEMA_DIR = Path(__file__).resolve().parents[3] / "docs" / "schema"
@@ -313,3 +315,54 @@ def inject_cmd(
         f"wrote {out}: {m.counts['observations']} observations, {m.counts['attacks']} attacks, "
         f"{m.counts['injected']} injected and {m.counts['modified']} modified messages"
     )
+
+
+@suite_app.command("build")
+def suite_build(
+    config: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    out: Annotated[Path, typer.Option("--out", help="Suite output directory")],
+) -> None:
+    """Build every scenario of a suite config (cached by input hash) and write suite.json."""
+    from adsb_trust.scenarios.build import build_suite
+
+    try:
+        r = build_suite(config, out)
+    except ValueError as e:
+        typer.echo(f"error: {e}", err=True)
+        raise typer.Exit(1) from e
+    typer.echo(f"{out}: {r.built} built, {r.cached} cached, {r.skipped} skipped")
+    for s in r.index["skipped"]:
+        typer.echo(f"  skipped {s['name']}: {s['reason']}")
+
+
+@suite_app.command("list")
+def suite_list(
+    suite: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
+) -> None:
+    """List the scenarios of a built suite."""
+    from adsb_trust.scenarios.build import scenario_dirs
+
+    for s, _ in scenario_dirs(suite):
+        typer.echo(f"{s['split']:5} {s['kind']:13} {s['name']}  ({s['counts']['attacks']} attacks)")
+
+
+@app.command("leakage-probe")
+def leakage_probe(
+    suite: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
+    out: Annotated[Path | None, typer.Option("--out", help="Write the report JSON here")] = None,
+    seed: Annotated[int, typer.Option(help="Classifier seed")] = 0,
+) -> None:
+    """Check that injected messages cannot be told apart by artifacts (gate: AUROC <= 0.60)."""
+    from adsb_trust.scenarios.build import scenario_dirs
+    from adsb_trust.scenarios.leakage import run_probe
+
+    report = run_probe([d for _, d in scenario_dirs(suite)], seed=seed)
+    for name, cell in sorted(report.cells.items()):
+        typer.echo(f"{name:10} {cell['status']:12} auroc={cell.get('auroc', '-')}")
+    typer.echo(f"positive control auroc={report.control}")
+    if out is not None:
+        out.write_text(report.to_json(), encoding="utf-8")
+    if not report.passed:
+        typer.echo("leakage probe FAILED", err=True)
+        raise typer.Exit(1)
+    typer.echo("leakage probe passed")

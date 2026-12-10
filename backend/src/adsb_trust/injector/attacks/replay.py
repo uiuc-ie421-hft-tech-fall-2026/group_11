@@ -19,6 +19,7 @@ from adsb_trust.injector.attacks.base import (
     AttackContext,
     AttackPart,
     Injected,
+    host_round,
     obs_state,
     pick_target,
     register,
@@ -99,7 +100,7 @@ class ReplayAttack(Attack):
                 continue
             d = o.to_json_dict()
             jitter = 0.0 if spec.verbatim_timing else float(rng.uniform(-0.05, 0.05))
-            d.update(icao=icao, t=round(o.t + shift + jitter, 3), id=0)
+            d.update(icao=icao, t=host_round(o.t + shift + jitter, "t", ctx, 3), id=0)
             if spec.offset_km and o.lat is not None and o.lon is not None:
                 lat, lon = destination(o.lat, o.lon, bearing, spec.offset_km * 1000.0)
                 d["lat"], d["lon"] = requantize(lat, lon, o, ctx)

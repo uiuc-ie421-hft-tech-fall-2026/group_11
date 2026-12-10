@@ -42,6 +42,7 @@ SCHEDULE = (
 )
 INTEGRITY = ("nic", "nac_p", "nac_v", "sil", "version")
 VELOCITY = ("gs_kt", "track_deg", "vrate_fpm")
+JOINT_IDENTITY = tuple(AircraftIdentity.model_fields)
 IDENTITY = ("callsign", "category")
 
 RssiFn = Callable[[State, np.random.Generator], float]
@@ -129,8 +130,17 @@ def _fields(
 
 
 def _filter(
-    d: dict[str, object], kind: str, host: Host, rng: np.random.Generator
+    d: dict[str, object],
+    kind: str,
+    host: Host,
+    rng: np.random.Generator,
+    patterns: dict[str, frozenset[str] | None],
 ) -> dict[str, object]:
+    """Drop fields the host cannot carry, then apply this aircraft's presence pattern.
+
+    The pattern is drawn once per aircraft and message kind (``patterns`` caches it): in
+    real feeds an aircraft that does not send a field keeps not sending it, so drawing it
+    per message would make injected aircraft flicker in a way real ones do not."""
     caps = host.capabilities
     out = {}
     for k, v in d.items():
@@ -144,16 +154,22 @@ def _filter(
             continue
         out[k] = v
     if host.profile is not None and host.profile.src == host.src:
-        allowed = host.profile.sample_presence(kind, rng)
+        if kind not in patterns:
+            drawn = host.profile.sample_presence(kind, rng)
+            patterns[kind] = None if drawn is None else frozenset(drawn)
+        allowed = patterns[kind]
         if allowed is not None:
-            keep = {"lat", "lon"} if kind == "position" else set()
+            # Identity fields already come from the profile's joint identity table; letting
+            # the pattern drop them too would sample their absence twice.
+            keep = set(JOINT_IDENTITY) | ({"lat", "lon"} if kind == "position" else set())
             out = {k: v for k, v in out.items() if k in allowed or k in keep}
     return out
 
 
 def _obs(t: float, icao: str, kind: str, host: Host, d: dict[str, object]) -> Observation:
     data: dict[str, object] = dict(d)
-    data.update(v=OBS_SCHEMA_VERSION, id=0, t=round(t, 3), src=host.src, icao=icao, kind=kind)
+    nd = _decimals(host, "t", 3)
+    data.update(v=OBS_SCHEMA_VERSION, id=0, t=round(t, nd), src=host.src, icao=icao, kind=kind)
     return Observation.from_json_dict(data)
 
 
@@ -183,8 +199,10 @@ def emit(
         return any(a <= t <= b for a, b in opt.dropouts)
 
     out: list[Observation] = []
+    patterns: dict[str, frozenset[str] | None] = {}
     if host.snapshot:
         assert host.snapshot_times is not None
+        fresh = (host.profile.snapshot_fresh if host.profile else None) or {}
         for snap_t in host.snapshot_times:
             if not t_start <= snap_t <= t_end:
                 continue
@@ -196,17 +214,23 @@ def emit(
                 opt.dropped += 1
                 continue
             rssi = rssi_fn(s, rng) if has_rssi and rssi_fn else None
-            tp = snap_t - float(rng.uniform(0.0, 0.6))
-            sp = traj.state_at(tp)
-            d = _fields("snapshot_pos", sp, ident, host, int(rng.integers(2)), tp, opt)
-            if rssi is not None:
-                d["rssi_dbfs"] = rssi
-            out.append(_obs(tp, icao, "position", host, _filter(d, "position", host, rng)))
-            ts = snap_t - float(rng.uniform(0.0, 0.4))
-            d = _fields("snapshot", traj.state_at(ts), ident, host, 0, ts, opt)
-            if rssi is not None:
-                d["rssi_dbfs"] = rssi
-            out.append(_obs(ts, icao, "snapshot", host, _filter(d, "snapshot", host, rng)))
+            if rng.random() < fresh.get("position", 1.0):
+                tp = snap_t - float(rng.uniform(0.0, 0.6))
+                sp = traj.state_at(tp)
+                d = _fields("snapshot_pos", sp, ident, host, int(rng.integers(2)), tp, opt)
+                if rssi is not None:
+                    d["rssi_dbfs"] = rssi
+                out.append(
+                    _obs(tp, icao, "position", host, _filter(d, "position", host, rng, patterns))
+                )
+            if rng.random() < fresh.get("snapshot", 1.0):
+                ts = snap_t - float(rng.uniform(0.0, 0.4))
+                d = _fields("snapshot", traj.state_at(ts), ident, host, 0, ts, opt)
+                if rssi is not None:
+                    d["rssi_dbfs"] = rssi
+                out.append(
+                    _obs(ts, icao, "snapshot", host, _filter(d, "snapshot", host, rng, patterns))
+                )
         out.sort(key=lambda o: o.t)
         return out
 
@@ -223,7 +247,7 @@ def emit(
                 d = _fields(kind, s, ident, host, fmt, t, opt)
                 if has_rssi and rssi_fn is not None:
                     d["rssi_dbfs"] = rssi_fn(s, rng)
-                out.append(_obs(t, icao, kind, host, _filter(d, kind, host, rng)))
+                out.append(_obs(t, icao, kind, host, _filter(d, kind, host, rng, patterns)))
             if kind == "position":
                 fmt ^= 1
             t += float(rng.uniform(lo, hi))

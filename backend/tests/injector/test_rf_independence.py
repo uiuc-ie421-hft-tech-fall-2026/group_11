@@ -13,12 +13,6 @@ from adsb_trust.recording.jsonl import read_observations
 from adsb_trust.recording.writer import read_manifest
 
 
-def _spearman(x: list[float], y: list[float]) -> float:
-    rx = np.argsort(np.argsort(x))
-    ry = np.argsort(np.argsort(y))
-    return float(np.corrcoef(rx, ry)[0, 1])
-
-
 def _specs(tier: str) -> list:  # type: ignore[type-arg]
     c = {"cite": {"sources": ["S2"]}, "tier": tier}
     return [
@@ -30,24 +24,34 @@ def _specs(tier: str) -> list:  # type: ignore[type-arg]
     ]
 
 
-def _corr(tmp: Path, rec: Path, tier: str) -> tuple[float, float]:
+def _within(tmp: Path, rec: Path, tier: str) -> tuple[float, float]:
+    """Pooled within-aircraft correlation of RSSI with log range (injected, benign)."""
     inject(rec, _specs(tier), 8, tmp)
     r = read_manifest(rec).receiver
-    labels, _ = read_answer_key(tmp)
-    spoof = {x.id for x in labels}
-    inj_x, inj_y, ben_x, ben_y = [], [], [], []
+    spoof = {x.id for x in read_answer_key(tmp)[0]}
+    groups: dict[tuple[str, bool], list[tuple[float, float]]] = {}
     for o in read_observations(tmp / "obs.jsonl"):
-        if o.lat is None or o.rssi_dbfs is None:
+        if o.lat is None or o.rssi_dbfs is None or o.rssi_dbfs <= -49.5 or o.rssi_dbfs >= -0.5:
             continue
         d = math.log10(max(1.0, haversine_m(r.lat, r.lon, o.lat, o.lon)))  # type: ignore[arg-type]
-        (inj_x if o.id in spoof else ben_x).append(d)
-        (inj_y if o.id in spoof else ben_y).append(o.rssi_dbfs)
-    return _spearman(inj_x, inj_y), _spearman(ben_x[:20000], ben_y[:20000])
+        groups.setdefault((o.icao, o.id in spoof), []).append((d, o.rssi_dbfs))
+    out = []
+    for flag in (True, False):
+        xs, ys = [], []
+        for (_, f), pts in groups.items():
+            if f != flag or len(pts) < 10:
+                continue
+            mx = sum(p[0] for p in pts) / len(pts)
+            my = sum(p[1] for p in pts) / len(pts)
+            xs += [p[0] - mx for p in pts]
+            ys += [p[1] - my for p in pts]
+        out.append(float(np.corrcoef(xs, ys)[0, 1]))
+    return out[0], out[1]
 
 
 def test_attacker_site_is_independent(tmp_path: Path, synth_rec: Path) -> None:
-    inj, ben = _corr(tmp_path / "t2", synth_rec, "T2")
-    assert abs(inj) < 0.2 and ben < -0.8
+    inj, ben = _within(tmp_path / "t2", synth_rec, "T2")
+    assert abs(inj) < 0.2 and ben < -0.3
 
 
 def test_t3_fakes_distance_consistent_rssi(tmp_path: Path, synth_rec: Path) -> None:

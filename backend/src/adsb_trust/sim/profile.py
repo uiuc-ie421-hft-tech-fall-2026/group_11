@@ -43,7 +43,7 @@ GROUP10_CREDIT = (
 )
 REQUIRED = {"v", "id", "t", "src", "icao", "kind"}
 INTEGRITY_FIELDS = ("version", "nic", "nac_p", "nac_v", "sil", "category")
-DECIMAL_FIELDS = ("lat", "lon", "gs_kt", "track_deg", "rssi_dbfs")
+DECIMAL_FIELDS = ("t", "lat", "lon", "gs_kt", "track_deg", "rssi_dbfs")
 
 
 class _Model(BaseModel):
@@ -107,6 +107,11 @@ class FieldProfile(_Model):
     decimals: dict[str, int]
     kinematics: list[Kinematic]
     rates_hz: dict[str, float] | None
+    snapshot_fresh: dict[str, float] | None = Field(
+        default=None,
+        description="aircraft.json sources: share of snapshots in which an aircraft has a new "
+        "line of each kind (stale repeats are dropped by the converter)",
+    )
     rssi_fit: RssiFit | None
 
     # ---- sampling helpers (all take an explicit Generator) ----
@@ -248,8 +253,17 @@ def measure(rec_dir: Path, *, credit: str | None = None) -> FieldProfile:
                 rates[kind] = round(statistics.median(per), 4)
 
     snapshot_times = None
+    fresh: dict[str, float] | None = None
     if manifest.source.format == "hesperus-json":
         snapshot_times = snapshot_times_from_method(manifest.time.method, manifest.t_max)
+        if snapshot_times:
+            fresh = {}
+            n_snap = len(snapshot_times)
+            for kind in ("position", "snapshot"):
+                icaos = {i for (i, k) in kind_counts if k == kind}
+                lines = sum(v for (i, k), v in kind_counts.items() if k == kind)
+                if icaos:
+                    fresh[kind] = round(min(1.0, lines / (len(icaos) * n_snap)), 4)
 
     return FieldProfile(
         source_name=manifest.name,
@@ -273,6 +287,7 @@ def measure(rec_dir: Path, *, credit: str | None = None) -> FieldProfile:
         decimals=dict(sorted(decimals.items())),
         kinematics=kin,
         rates_hz=rates,
+        snapshot_fresh=fresh,
         rssi_fit=_rssi_fit(obs, manifest.receiver),
     )
 

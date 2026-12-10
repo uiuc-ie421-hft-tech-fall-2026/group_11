@@ -6,6 +6,10 @@ rate = 20.0
 bearing_deg = 0.0
 onset_fraction = 0.3
 
+# Attack an aircraft the receiver hears well, so the change spans many messages.
+[target]
+min_positions = 40
+
 [cite]
 sources = ["S5", "S11"]
 note = "Gradual drift (S5) kept below dump1090-fa's position speed gate (S11)."

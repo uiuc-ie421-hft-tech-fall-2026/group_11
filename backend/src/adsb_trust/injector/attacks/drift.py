@@ -22,6 +22,7 @@ from adsb_trust.injector.attacks.base import (
     AttackContext,
     AttackPart,
     Modification,
+    host_round,
     obs_state,
     pick_target,
     register,
@@ -68,7 +69,10 @@ class DriftAttack(Attack):
                     vals.update(lat=lat, lon=lon)
                 if spec.tier != "T0" and o.gs_kt is not None and o.track_deg is not None:
                     gs, trk = _add_velocity(o.gs_kt, o.track_deg, spec.rate / KT_MS, bearing)
-                    vals.update(gs_kt=gs, track_deg=trk)
+                    vals.update(
+                        gs_kt=host_round(gs, "gs_kt", ctx, 1),
+                        track_deg=host_round(trk, "track_deg", ctx, 1) % 360.0,
+                    )
             elif spec.field == "altitude" and o.alt_baro_ft is not None:
                 k += 1
                 offset = spec.rate * k
@@ -76,11 +80,13 @@ class DriftAttack(Attack):
             elif spec.field == "speed" and o.gs_kt is not None:
                 k += 1
                 offset = spec.rate * k
-                vals["gs_kt"] = round(o.gs_kt + offset, 1)
+                vals["gs_kt"] = host_round(o.gs_kt + offset, "gs_kt", ctx, 1)
             elif spec.field == "heading" and o.track_deg is not None:
                 k += 1
                 offset = spec.rate * k
-                vals["track_deg"] = round((o.track_deg + offset) % 360.0, 1) % 360.0
+                vals["track_deg"] = (
+                    host_round((o.track_deg + offset) % 360.0, "track_deg", ctx, 1) % 360.0
+                )
             if not vals:
                 continue
             if rssi is not None and o.rssi_dbfs is not None:

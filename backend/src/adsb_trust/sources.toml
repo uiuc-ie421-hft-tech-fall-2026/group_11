@@ -135,3 +135,10 @@ ref = "FAA, 28-Day NASR Subscription (airport reference points)"
 url = "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/"
 status = "standard"
 used_for = "airport coordinates used by the simulator"
+
+
+[S22]
+ref = "T. Fawcett, 'An introduction to ROC analysis', Pattern Recognition Letters 27(8), 2006"
+url = "https://doi.org/10.1016/j.patrec.2005.10.010"
+status = "checked"
+used_for = "AUROC as the leakage measure"

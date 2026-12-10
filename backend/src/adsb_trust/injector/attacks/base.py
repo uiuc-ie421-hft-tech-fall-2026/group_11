@@ -17,7 +17,7 @@ from typing import Any, ClassVar
 
 import numpy as np
 
-from adsb_trust.geo import destination, haversine_m
+from adsb_trust.geo import haversine_m
 from adsb_trust.injector.specs import AttackSpec, RfModel, Target
 from adsb_trust.labels.models import AttackType, Magnitude, Scalar
 from adsb_trust.schema.capability import Capability
@@ -164,23 +164,14 @@ def rssi_function(rf: RfModel, ctx: AttackContext) -> RssiFn | None:
         return lambda s, r: pl.sample(
             haversine_m(rec[0], rec[1], s.lat, s.lon), r, rf.power_offset_db
         )
-    # attacker_site
-    if rec is None:
-        prof = ctx.profile
+    # attacker_site: one level per fake aircraft, independent of the claimed position
+    level = ctx.profile.sample_rssi(ctx.rng) + rf.power_offset_db
+    sigma = rf.sigma_db
 
-        def marginal(s: State, r: np.random.Generator) -> float:
-            return fixed(prof.sample_rssi(r) + rf.power_offset_db)
+    def site(s: State, r: np.random.Generator) -> float:
+        return fixed(level + float(r.normal(0.0, sigma)))
 
-        return marginal
-    if rf.site_lat is not None and rf.site_lon is not None:
-        site = (rf.site_lat, rf.site_lon)
-    else:
-        site = destination(
-            rec[0], rec[1], float(ctx.rng.uniform(0, 360)), rf.site_distance_km * 1000
-        )
-    d = haversine_m(rec[0], rec[1], site[0], site[1])
-    pl = PathLoss(sigma_db=rf.sigma_db)
-    return lambda s, r: pl.sample(d, r, rf.power_offset_db)
+    return site
 
 
 def obs_state(o: Observation) -> State:
@@ -228,6 +219,12 @@ def requantize(lat: float, lon: float, o: Observation, ctx: AttackContext) -> tu
     nd_lat = ctx.profile.decimals.get("lat", 6) if ctx.profile.src == ctx.host.src else 6
     nd_lon = ctx.profile.decimals.get("lon", 6) if ctx.profile.src == ctx.host.src else 6
     return round(qlat, nd_lat), round(qlon, nd_lon)
+
+
+def host_round(value: float, name: str, ctx: AttackContext, default: int) -> float:
+    """Round a written value to the host's decimal places, so it is formatted like real data."""
+    nd = ctx.profile.decimals.get(name, default) if ctx.profile.src == ctx.host.src else default
+    return round(value, nd)
 
 
 def rssi_change(
