@@ -21,7 +21,7 @@ Phase 1 freezes the shared contracts and builds stage 1 (ingest). Phase 2 is sta
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Contracts and Ingest** - Suite stage 1: canonical recording format, manifests, and the versioned plugin and verdict contracts everything else builds on
+- [x] **Phase 1: Contracts and Ingest** - Suite stage 1: canonical recording format, manifests, and the versioned plugin and verdict contracts everything else builds on
 - [ ] **Phase 2: Spoof Injection and Answer Key** - Suite stage 2: seeded, byte-reproducible spoof injection with every change tracked, grouped into dev/test suites
 - [ ] **Phase 3: Plug-In Runner and Scoring** - Suite stages 3 and 4: deterministic CLI runner, isolated plugin host, fair shared alert policy, and the score report verified by baselines
 - [ ] **Phase 4: Published Method Library and Comparison** - Published methods (Kalman, duplicate-ICAO, NIC/NACp, RSSI, ensemble) as cited plugin configs, a leaderboard, and a written rule that picks the live default
@@ -59,10 +59,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Developer can write a minimal detector as a Python class implementing the versioned plugin Protocol (name, required capabilities, update on observation, reset) and the type checker accepts it.
   4. A detector's return value (score 0..1, status of ok/warming/not applicable/error, coded reasons with evidence) has a published schema, and a mock verdict stream validating against it exists so the live track can start without real detectors.
 **Plans**: 4 plans
-- [ ] 01-01-PLAN.md — Rename `legacy/` to `group_10_project-main/` (step 1, per Matthew), Python package skeleton, layer rules, CI
-- [ ] 01-02-PLAN.md — Canonical observation, capability enum, recording manifest, deterministic JSONL I/O, JSON Schemas
-- [ ] 01-03-PLAN.md — Converters for test.txt (inferred time), Beast and SBS captures; `adsbt convert`; fixtures
-- [ ] 01-04-PLAN.md — Detector Protocol and verdict contract, mypy-checked example, mock verdict stream, WebSocket envelope doc
+- [x] 01-01-PLAN.md — Rename `legacy/` to `group_10_project-main/` (step 1, per Matthew), Python package skeleton, layer rules, CI
+- [x] 01-02-PLAN.md — Canonical observation, capability enum, recording manifest, deterministic JSONL I/O, JSON Schemas
+- [x] 01-03-PLAN.md — Converters for test.txt (inferred time), Beast and SBS captures; `adsbt convert`; fixtures
+- [x] 01-04-PLAN.md — Detector Protocol and verdict contract, mypy-checked example, mock verdict stream, WebSocket envelope doc
 
 ### Phase 2: Spoof Injection and Answer Key
 **Goal**: Developers can inject spoofs into recordings while tracking every injected or changed message as an answer key, reproducibly, and group the results into named suites with dev/test splits, clean runs, and hard negatives.
@@ -137,7 +137,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6. Phase 5 may ru
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Contracts and Ingest | 0/4 | Planned | - |
+| 1. Contracts and Ingest | 4/4 | Complete (in review) | 2026-12-10 |
 | 2. Spoof Injection and Answer Key | 0/TBD | Not started | - |
 | 3. Plug-In Runner and Scoring | 0/TBD | Not started | - |
 | 4. Published Method Library and Comparison | 0/TBD | Not started | - |
