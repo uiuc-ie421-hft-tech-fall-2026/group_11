@@ -2,7 +2,7 @@
 
 **Gathered:** 2026-12-10
 **Status:** Ready for planning (decisions below were made by Claude at its discretion; Matthew can override any of them in PR review)
-**Builds on:** Phase 1 in PR #2 (branch `claude/project-thread-qbc9p8`, plans and code: `.planning/phases/01-contracts-and-ingest/`, `backend/src/adsb_trust/`), decisions D-00..D-24, and `.planning/CONVENTIONS.md` (cite everything). Phase 2 decisions are numbered from D-30 so the two sets never collide.
+**Builds on:** Phase 1, merged in PR #2 (plans and code: `.planning/phases/01-contracts-and-ingest/`, `backend/src/adsb_trust/`), decisions D-00..D-24, and `.planning/CONVENTIONS.md` (cite everything). Phase 2 decisions are numbered from D-30 so the two sets never collide.
 
 <domain>
 ## Phase Boundary
@@ -137,7 +137,7 @@ Research flagged four metric questions for this phase. Phase 2 writes the data e
 <code_context>
 ## Existing Code Insights
 
-- Phase 1 (being implemented in parallel) provides: `adsb_trust.schema` (`Observation`, `Capability`, `RecordingManifest`), `adsb_trust.recording` (`write_recording`, `read_observations`, deterministic JSONL/gzip), `adsb_trust.ingest` (ajson converter for `test.txt`), the Typer CLI `adsbt`, CI with pytest/mypy/ruff/lint-imports. Phase 2 imports these and adds no new I/O format for observations.
+- Phase 1 (merged to main in PR #2) provides: `adsb_trust.schema` (`Observation`, `Capability`, `RecordingManifest`), `adsb_trust.recording` (`write_recording`, `read_observations`, deterministic JSONL/gzip), `adsb_trust.ingest` (ajson converter for `test.txt`), the Typer CLI `adsbt`, CI with pytest/mypy/ruff/lint-imports. Phase 2 imports these and adds no new I/O format for observations.
 - Phase 1's deterministic writer (sorted keys, gzip `mtime=0`) is reused for labels and truth files.
 - New packages: `adsb_trust/geo.py`, `adsb_trust/sim/`, `adsb_trust/labels/`, `adsb_trust/injector/`, `adsb_trust/scenarios/`.
 

@@ -1,0 +1,375 @@
+{
+  "$defs": {
+    "Capability": {
+      "enum": [
+        "position",
+        "velocity",
+        "identity",
+        "rssi",
+        "rssi_per_message",
+        "integrity",
+        "raw_frames",
+        "per_message",
+        "timestamps"
+      ],
+      "title": "Capability",
+      "type": "string"
+    },
+    "ConverterInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "options": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Options",
+          "type": "object"
+        },
+        "pymodes_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pymodes Version"
+        },
+        "version": {
+          "description": "adsb-trust package version",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "ConverterInfo",
+      "type": "object"
+    },
+    "Counts": {
+      "additionalProperties": false,
+      "properties": {
+        "aircraft": {
+          "minimum": 0,
+          "title": "Aircraft",
+          "type": "integer"
+        },
+        "by_kind": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "By Kind",
+          "type": "object"
+        },
+        "by_src": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "By Src",
+          "type": "object"
+        },
+        "observations": {
+          "minimum": 0,
+          "title": "Observations",
+          "type": "integer"
+        },
+        "positions": {
+          "minimum": 0,
+          "title": "Positions",
+          "type": "integer"
+        },
+        "skipped": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Input items skipped by the converter, by reason",
+          "title": "Skipped",
+          "type": "object"
+        },
+        "t_backwards": {
+          "description": "Times t went backwards between lines",
+          "minimum": 0,
+          "title": "T Backwards",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "observations",
+        "aircraft",
+        "positions",
+        "by_kind",
+        "by_src",
+        "t_backwards"
+      ],
+      "title": "Counts",
+      "type": "object"
+    },
+    "OutputInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "title": "OutputInfo",
+      "type": "object"
+    },
+    "ReceiverInfo": {
+      "additionalProperties": false,
+      "description": "Where the antenna is. Unknown until the professor confirms it.",
+      "properties": {
+        "alt_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alt M"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        },
+        "provenance": {
+          "default": "unknown",
+          "enum": [
+            "configured",
+            "estimated",
+            "unknown"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "title": "ReceiverInfo",
+      "type": "object"
+    },
+    "SourceInfo": {
+      "additionalProperties": false,
+      "description": "The original file the recording was converted from.",
+      "properties": {
+        "file": {
+          "description": "Original file name (no directories)",
+          "title": "File",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "hesperus-json",
+            "sbs",
+            "beast"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "format",
+        "file",
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "SourceInfo",
+      "type": "object"
+    },
+    "TimeInfo": {
+      "additionalProperties": false,
+      "description": "How the event times in the recording were obtained.\n\nabsolute: real clock times (epoch seconds). relative: measured, but only relative to the\nfirst message. inferred: estimated from indirect clues. synthetic: made up.\nsynthetic_time is true for inferred and synthetic, and must agree with kind.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "absolute",
+            "relative",
+            "inferred",
+            "synthetic"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Epoch seconds of t=0, if known",
+          "title": "Origin"
+        },
+        "synthetic_time": {
+          "title": "Synthetic Time",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "synthetic_time",
+        "method"
+      ],
+      "title": "TimeInfo",
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/mguerra5/group-11-adsb-spoofing/docs/schema/manifest.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Written as manifest.json next to obs.jsonl. Contains no wall-clock values.",
+  "properties": {
+    "capabilities": {
+      "items": {
+        "$ref": "#/$defs/Capability"
+      },
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "converter": {
+      "$ref": "#/$defs/ConverterInfo"
+    },
+    "counts": {
+      "$ref": "#/$defs/Counts"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "output": {
+      "$ref": "#/$defs/OutputInfo"
+    },
+    "receiver": {
+      "$ref": "#/$defs/ReceiverInfo"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceInfo"
+    },
+    "synthetic": {
+      "description": "True if the traffic itself is made up",
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "t_max": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "T Max"
+    },
+    "t_min": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "T Min"
+    },
+    "time": {
+      "$ref": "#/$defs/TimeInfo"
+    }
+  },
+  "required": [
+    "name",
+    "source",
+    "output",
+    "converter",
+    "receiver",
+    "synthetic",
+    "time",
+    "capabilities",
+    "counts",
+    "t_min",
+    "t_max"
+  ],
+  "title": "RecordingManifest",
+  "type": "object"
+}

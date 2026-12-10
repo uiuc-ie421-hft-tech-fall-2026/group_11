@@ -1,0 +1,24 @@
+# Receiver and feed settings. Switching to the professor's receiver should only mean
+# editing this file.
+#
+# [receiver] is where the antenna is. Detectors that compare signal strength with distance
+# need it; until it is known they report "not applicable". Do not guess it.
+# provenance: "unknown" (no location), "configured" (surveyed / given by the professor),
+# or "estimated" (fitted from data).
+
+[receiver]
+provenance = "unknown"
+# lat = 40.0      # degrees, WGS84 (unknown until the professor confirms)
+# lon = -88.0     # degrees, WGS84
+# alt_m = 220.0   # antenna height above the WGS84 ellipsoid, metres
+
+# [feed] is the live data source (used from Phase 5). All unknown for now.
+[feed]
+protocol = "beast"     # "beast" (port 30005, preferred) or "sbs" (port 30003)
+host = ""              # professor's host, pending
+port = 30005
+transport = "tcp"      # "tcp" or "udp"
+
+# [time] SBS lines carry local time without a zone, so say which zone the receiver uses.
+[time]
+sbs_timezone = "America/Chicago"

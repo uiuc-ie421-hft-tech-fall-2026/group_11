@@ -21,7 +21,7 @@ Phase 1 freezes the shared contracts and builds stage 1 (ingest). Phase 2 is sta
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Contracts and Ingest** - Suite stage 1: canonical recording format, manifests, and the versioned plugin and verdict contracts everything else builds on
+- [x] **Phase 1: Contracts and Ingest** - Suite stage 1: canonical recording format, manifests, and the versioned plugin and verdict contracts everything else builds on
 - [ ] **Phase 2: Spoof Injection and Answer Key** - Suite stage 2: seeded, byte-reproducible spoof injection with every change tracked, grouped into dev/test suites
 - [ ] **Phase 3: Plug-In Runner and Scoring** - Suite stages 3 and 4: deterministic CLI runner, isolated plugin host, fair shared alert policy, and the score report verified by baselines
 - [ ] **Phase 4: Published Method Library and Comparison** - Published methods (Kalman, duplicate-ICAO, NIC/NACp, RSSI, ensemble) as cited plugin configs, a leaderboard, and a written rule that picks the live default
@@ -36,7 +36,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - Join: Phase 6 needs run directories from Phase 3 and the globe from Phase 5, and is most meaningful once Phase 4's detectors exist.
 - Within the test-suite track, the plugin host and runner core in Phase 3 only need Phase 1 and may start alongside Phase 2, using a small handmade labeled fixture until the real suites land.
 
-**Phase 1 skeleton work not tied to a requirement** (from research): uv project, CI import rules that keep detectors blind to recordings and labels, WebSocket verdict-envelope doc, and moving `legacy/cesium_app` to `web/` after a legacy baseline commit. The `web/` move needs user confirmation before it happens.
+**Phase 1 skeleton work not tied to a requirement** (from research): uv project, CI import rules that keep detectors blind to recordings and labels, WebSocket verdict-envelope doc, and moving `group_10_project-main/cesium_app` to `web/` (the folder was renamed from `legacy/` in Phase 1). The `web/` move needs user confirmation before it happens.
 
 **Research flags for plan-phase:**
 - Phase 2: attacker model and tiers, grace window for detection credit, duplicate-ICAO credit rules, false-positive denominator (aircraft-hours).
@@ -58,7 +58,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Every converted recording has a manifest recording source, sha256, receiver location if known, synthetic flag, and counts, and the `test.txt` conversion is flagged synthetic-time because the source has no timestamps.
   3. Developer can write a minimal detector as a Python class implementing the versioned plugin Protocol (name, required capabilities, update on observation, reset) and the type checker accepts it.
   4. A detector's return value (score 0..1, status of ok/warming/not applicable/error, coded reasons with evidence) has a published schema, and a mock verdict stream validating against it exists so the live track can start without real detectors.
-**Plans**: TBD
+**Plans**: 4 plans
+- [x] 01-01-PLAN.md — Rename `legacy/` to `group_10_project-main/` (step 1, per Matthew), Python package skeleton, layer rules, CI
+- [x] 01-02-PLAN.md — Canonical observation, capability enum, recording manifest, deterministic JSONL I/O, JSON Schemas
+- [x] 01-03-PLAN.md — Converters for test.txt (inferred time), Beast and SBS captures; `adsbt convert`; fixtures
+- [x] 01-04-PLAN.md — Detector Protocol and verdict contract, mypy-checked example, mock verdict stream, WebSocket envelope doc
 
 ### Phase 2: Spoof Injection and Answer Key
 **Goal**: Developers can inject spoofs into recordings while tracking every injected or changed message as an answer key, reproducibly, and group the results into named suites with dev/test splits, clean runs, and hard negatives.
@@ -138,7 +142,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6. Phase 5 may ru
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Contracts and Ingest | 0/TBD | Not started | - |
+| 1. Contracts and Ingest | 4/4 | Complete (in review) | 2026-12-10 |
 | 2. Spoof Injection and Answer Key | 0/5 | Planned | - |
 | 3. Plug-In Runner and Scoring | 0/TBD | Not started | - |
 | 4. Published Method Library and Comparison | 0/TBD | Not started | - |

@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Format
+        run: uv run ruff format --check .
+      - name: Type check
+        run: uv run mypy src && uv run mypy --strict examples
+      - name: Import rules
+        run: uv run lint-imports
+      - name: Schemas up to date
+        run: uv run adsbt schema check
+      - name: Unit tests with coverage
+        run: uv run pytest -q -m "not slow" --cov --cov-report=term-missing
+      - name: Type-checker contract tests
+        run: uv run pytest -q -m slow
