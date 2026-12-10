@@ -197,7 +197,7 @@ def convert_beast(
 @schema_app.command("export")
 def schema_export(out: Annotated[Path, typer.Option("--out")] = DEFAULT_SCHEMA_DIR) -> None:
     """Write docs/schema/*.json from the code."""
-    from adsb_trust.schema.export import export
+    from adsb_trust.schema_files import export
 
     for p in export(out):
         typer.echo(f"wrote {p}")
@@ -206,7 +206,7 @@ def schema_export(out: Annotated[Path, typer.Option("--out")] = DEFAULT_SCHEMA_D
 @schema_app.command("check")
 def schema_check(out: Annotated[Path, typer.Option("--out")] = DEFAULT_SCHEMA_DIR) -> None:
     """Fail if the committed schemas differ from the code."""
-    from adsb_trust.schema.export import drift
+    from adsb_trust.schema_files import drift
 
     bad = drift(out)
     if bad:

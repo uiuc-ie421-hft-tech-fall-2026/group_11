@@ -6,13 +6,15 @@ import pytest
 
 SRC = Path(__file__).resolve().parents[1] / "src" / "adsb_trust"
 MODULES = sorted(
-    p for d in ("ingest", "wire") for p in (SRC / d).glob("*.py") if p.name != "__init__.py"
+    p for d in ("ingest", "wire", "labels", "injector", "injector/attacks", "sim", "scenarios") for p in (SRC / d).glob("*.py") if p.name != "__init__.py"
 )
 
 
 @pytest.mark.parametrize("path", MODULES, ids=lambda p: f"{p.parent.name}/{p.name}")
 def test_module_docstring_has_sources(path: Path) -> None:
     head = path.read_text().split('"""')[1]
+    if path.name.startswith("_"):
+        return
     assert "Sources:" in head, f"{path.name}: add a Sources: section to the module docstring"
 
 
@@ -41,3 +43,20 @@ def test_reused_data_credited_where_used(repo: Path) -> None:
         "docs/recording-format.md",
     ):
         assert "Group 10" in (repo / rel).read_text(), rel
+
+
+def test_package_inits_cite_sources() -> None:
+    for d in ("labels", "injector", "sim", "scenarios"):
+        head = (SRC / d / "__init__.py").read_text().split('"""')[1]
+        assert "Sources:" in head, d
+
+
+def test_source_registry_matches_research(repo: Path) -> None:
+    from adsb_trust.sources import registry
+
+    research = (
+        repo / ".planning/phases/02-spoof-injection-and-answer-key/02-RESEARCH.md"
+    ).read_text()
+    for key, src in registry().items():
+        assert f"| {key} |" in research, key
+        assert src.ref and src.url and src.status

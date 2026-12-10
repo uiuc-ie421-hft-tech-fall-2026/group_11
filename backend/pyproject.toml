@@ -12,6 +12,10 @@ dependencies = [
     "typer==0.29.3",
 ]
 
+[project.optional-dependencies]
+# Leakage probe (Phase 2) and, later, ROC/PR curves (Phase 3).
+eval = ["scikit-learn==1.10.0"]
+
 [project.scripts]
 adsbt = "adsb_trust.cli:app"
 
@@ -26,6 +30,7 @@ dev = [
     "mypy==2.4.1",
     "ruff==0.17.7",
     "import-linter==2.17",
+    "scikit-learn==1.10.0",
 ]
 
 [build-system]
@@ -34,6 +39,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/adsb_trust"]
+artifacts = ["src/adsb_trust/sources.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -64,7 +70,7 @@ module = ["adsb_trust.schema.*", "adsb_trust.plugin_api.*"]
 strict = true
 
 [[tool.mypy.overrides]]
-module = ["pyModeS", "pyModeS.*"]
+module = ["pyModeS", "pyModeS.*", "sklearn", "sklearn.*"]
 ignore_missing_imports = true
 
 [tool.importlinter]
@@ -81,3 +87,27 @@ name = "schema imports nothing else from the package"
 type = "forbidden"
 source_modules = ["adsb_trust.schema"]
 forbidden_modules = ["adsb_trust.plugin_api", "adsb_trust.ingest", "adsb_trust.recording", "adsb_trust.wire", "adsb_trust.cli"]
+
+[[tool.importlinter.contracts]]
+name = "detector side never sees the answer key or the generators"
+type = "forbidden"
+source_modules = ["adsb_trust.plugin_api", "adsb_trust.schema"]
+forbidden_modules = ["adsb_trust.labels", "adsb_trust.injector", "adsb_trust.sim", "adsb_trust.scenarios", "adsb_trust.schema_files"]
+
+[[tool.importlinter.contracts]]
+name = "answer-key models depend only on schema, recording, sources and rng"
+type = "forbidden"
+source_modules = ["adsb_trust.labels"]
+forbidden_modules = ["adsb_trust.plugin_api", "adsb_trust.injector", "adsb_trust.sim", "adsb_trust.scenarios", "adsb_trust.ingest", "adsb_trust.wire", "adsb_trust.cli"]
+
+[[tool.importlinter.contracts]]
+name = "simulator does not import the injector, suites or detectors"
+type = "forbidden"
+source_modules = ["adsb_trust.sim"]
+forbidden_modules = ["adsb_trust.injector", "adsb_trust.scenarios", "adsb_trust.plugin_api", "adsb_trust.cli"]
+
+[[tool.importlinter.contracts]]
+name = "injector does not import suites, detectors or the CLI"
+type = "forbidden"
+source_modules = ["adsb_trust.injector"]
+forbidden_modules = ["adsb_trust.scenarios", "adsb_trust.plugin_api", "adsb_trust.cli"]
