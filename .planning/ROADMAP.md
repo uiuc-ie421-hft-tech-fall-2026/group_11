@@ -111,7 +111,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Two aircraft sharing one ICAO address in a duplicate-ICAO scenario appear as two separate globe entities.
   4. The alerts panel lists flagged aircraft with the detector's reasons, and clicking an aircraft shows its per-detector scores and reasons.
   5. A detector that needs a capability the feed lacks (such as RSSI on SBS) shows as not applicable instead of scoring, and pointing the relay at the professor's receiver is a config change only.
-**Plans**: TBD
+**Plans**: 6 plans
+- [ ] 05-01-PLAN.md — Fake dump1090 feed server: Beast, SBS and test-only obs protocols, original timing, loop by reconnect (wave 1)
+- [ ] 05-02-PLAN.md — Relay input: TCP/UDP source adapters, capabilities per feed, feed chosen in receiver.toml, `adsbt capture` (wave 1)
+- [ ] 05-03-PLAN.md — Relay core: duplicate-ICAO tracker, capability gate, shared alert policy, 1 Hz WebSocket snapshots, session log, mock detectors (wave 2)
+- [ ] 05-04-PLAN.md — Globe: copy Group 10 Hesperus into web/ with credit, trust bands, track_id keys, method switcher, offline mode, 1000-aircraft load test (wave 1)
+- [ ] 05-05-PLAN.md — Alerts and details panels, end-to-end Playwright test, one-command demo (wave 3)
+- [ ] 05-06-PLAN.md — Real detectors through the Phase 3 host, live.toml default, professor's receiver (wave 4; gated on Phases 3-4 and feed details)
 **UI hint**: yes
 
 ### Phase 6: Replay and Run Viewer
@@ -137,5 +143,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6. Phase 5 may ru
 | 2. Spoof Injection and Answer Key | 0/TBD | Not started | - |
 | 3. Plug-In Runner and Scoring | 0/TBD | Not started | - |
 | 4. Published Method Library and Comparison | 0/TBD | Not started | - |
-| 5. Live Pipeline and Globe | 0/TBD | Not started | - |
+| 5. Live Pipeline and Globe | 0/6 | Planned | - |
 | 6. Replay and Run Viewer | 0/TBD | Not started | - |

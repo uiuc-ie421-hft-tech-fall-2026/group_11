@@ -56,6 +56,7 @@ Recent decisions affecting current work:
 - [Reframe]: The product is a four-stage test suite; detectors are published methods saved as cited plugin configs; the comparison's winner (by a written rule) drives the live globe via `live.toml`. Live pipeline, globe, and replay phases are kept unchanged in scope.
 - [Roadmap]: Two tracks after Phase 1. Test-suite track 1 → 2 → 3 → 4 is the critical path; live track (Phase 5) can start after Phase 1 with mock verdicts; Phase 6 joins them.
 - [Roadmap]: Research's 8 phases folded to 6. Raw frame path and CPR (research phase 7) are v2 (RAW-01, RAW-02); real-feed hookup (research phase 8) is LIVE-04 inside Phase 5.
+- [Phase 5 plan]: Globe copied into `web/` with Group 10 Hesperus credited (Matthew, 2026-12-10). Phase 5 plans 05-01..05 build on Phase 1 contracts with mock detectors; 05-06 waits for Phases 3-4. Phase 3 and 5 share `tracking/` and the EVAL-08 alert policy: whichever executes first builds them.
 - [Roadmap]: Plugin contract (PLUG-01, PLUG-02) freezes in Phase 1; plugin host behavior (PLUG-03..05) lands in Phase 3; authoring guide and testkit (PLUG-06) wait for Phase 4 so they describe real detectors.
 
 ### Pending Todos
