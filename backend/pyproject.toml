@@ -44,6 +44,7 @@ artifacts = ["src/adsb_trust/sources.toml"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--strict-markers"
+pythonpath = ["tests"]
 markers = ["slow: runs external tools such as mypy in a subprocess"]
 
 [tool.coverage.run]

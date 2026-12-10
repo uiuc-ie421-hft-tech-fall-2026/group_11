@@ -253,3 +253,31 @@ def mock_verdicts(
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("".join(lines), encoding="utf-8")
     typer.echo(f"wrote {out}: {len(lines)} verdicts")
+
+
+@app.command("profile")
+def profile_cmd(
+    recording: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
+    out: Annotated[Path, typer.Option("--out", help="profile.json to write")],
+) -> None:
+    """Measure the field profile (real field statistics) of a recording."""
+    from adsb_trust.sim.profile import measure, profile_json
+
+    p = measure(recording)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(profile_json(p), encoding="utf-8")
+    typer.echo(f"wrote {out}: {p.aircraft} aircraft, {len(p.joint)} identity combinations")
+
+
+@app.command("synth")
+def synth_cmd(
+    config: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    out: OutOpt,
+    seed: Annotated[int, typer.Option(help="Random seed")] = 0,
+    gzip: GzOpt = False,
+) -> None:
+    """Simulate benign traffic (flagged synthetic) from a synth config TOML."""
+    from adsb_trust.sim.synth import write_synth
+
+    m = write_synth(config, seed, out, gz=gzip)
+    _report(out, m.counts.observations, m.counts.aircraft, {})

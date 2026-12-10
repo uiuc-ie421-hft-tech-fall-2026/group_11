@@ -58,8 +58,10 @@ def test_attack_rules() -> None:
 
 def test_truth_consistency() -> None:
     truth = Truth(scenario="s", attacks=[_attack()], benign_events=[], exposure={})
-    rows = [LabelRow(id=1, attack_id="atk-1", action="injected"),
-            LabelRow(id=3, attack_id="atk-1", action="injected")]
+    rows = [
+        LabelRow(id=1, attack_id="atk-1", action="injected"),
+        LabelRow(id=3, attack_id="atk-1", action="injected"),
+    ]
     check_consistency(truth, rows)
     with pytest.raises(ValueError):
         check_consistency(truth, rows[:1])
@@ -73,8 +75,10 @@ def test_truth_consistency() -> None:
 
 def test_io_roundtrip_and_bytes(tmp_path: Path) -> None:
     truth = Truth(scenario="s", attacks=[_attack()], benign_events=[], exposure={"abc": 3.0})
-    rows = [LabelRow(id=1, attack_id="atk-1", action="injected"),
-            LabelRow(id=3, attack_id="atk-1", action="injected", offset=2.5)]
+    rows = [
+        LabelRow(id=1, attack_id="atk-1", action="injected"),
+        LabelRow(id=3, attack_id="atk-1", action="injected", offset=2.5),
+    ]
     h1 = write_answer_key(tmp_path / "a", rows, truth)
     h2 = write_answer_key(tmp_path / "b", rows, truth)
     assert h1 == h2

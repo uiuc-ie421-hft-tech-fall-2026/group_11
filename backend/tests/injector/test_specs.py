@@ -31,10 +31,18 @@ def test_ghost_toml(tmp_path: Path) -> None:
         {"type": "ghost", "tier": "T2"},
         {"type": "ghost", "tier": "T2", "cite": {"sources": []}},
         {"type": "ghost", "tier": "T2", "cite": {"sources": ["S999"]}},
-        {"type": "ghost", "tier": "T3", "cite": {"sources": ["S1"]},
-         "rf_model": {"kind": "attacker_site"}},
-        {"type": "ghost", "tier": "T1", "cite": {"sources": ["S1"]},
-         "rf_model": {"kind": "distance_consistent"}},
+        {
+            "type": "ghost",
+            "tier": "T3",
+            "cite": {"sources": ["S1"]},
+            "rf_model": {"kind": "attacker_site"},
+        },
+        {
+            "type": "ghost",
+            "tier": "T1",
+            "cite": {"sources": ["S1"]},
+            "rf_model": {"kind": "distance_consistent"},
+        },
         {"type": "drift", "tier": "T1", "cite": {"sources": ["S5"]}, "field": "mass", "rate": 1},
         {"type": "nope", "tier": "T1", "cite": {"sources": ["S5"]}},
     ],
@@ -45,8 +53,15 @@ def test_invalid(data: dict[str, object]) -> None:
 
 
 def test_defaults_and_hash() -> None:
-    s = parse_spec({"type": "drift", "tier": "T3", "field": "altitude", "rate": 82,
-                    "cite": {"sources": ["S5"]}})
+    s = parse_spec(
+        {
+            "type": "drift",
+            "tier": "T3",
+            "field": "altitude",
+            "rate": 82,
+            "cite": {"sources": ["S5"]},
+        }
+    )
     assert s.resolved_rf().kind == "distance_consistent"
     assert s.unit == "ft/msg"
     assert canonical_json(s) == canonical_json(parse_spec(s.model_dump(mode="json")))

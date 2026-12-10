@@ -114,7 +114,9 @@ class DriftSpec(_Common):
     type: Literal["drift"]
     target: Target = Target()
     field: Literal["position", "altitude", "speed", "heading"]
-    rate: float = Field(gt=0, description="Units: position m/s, altitude ft/msg, speed kt/msg, heading deg/msg")
+    rate: float = Field(
+        gt=0, description="Units: position m/s, altitude ft/msg, speed kt/msg, heading deg/msg"
+    )
     bearing_deg: float | None = Field(default=None, ge=0, lt=360)
 
     @property
