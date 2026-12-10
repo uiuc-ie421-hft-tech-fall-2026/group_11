@@ -4,7 +4,7 @@ status: planning
 progress:
   total_phases: 6
   completed_phases: 0
-  total_plans: 0
+  total_plans: 4
   completed_plans: 0
   percent: 0
 ---
@@ -21,9 +21,9 @@ See: .planning/PROJECT.md (updated 2026-12-10)
 ## Current Position
 
 Phase: 1 of 6 (Contracts and Ingest)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-12-10 — Plan reframed as a test suite (ingest → inject + track → run plugin → score); published method library and selection added (51/51 v1 requirements mapped), awaiting user review
+Plan: 0 of 4 in current phase
+Status: Ready to execute
+Last activity: 2026-12-10 — Phase 1 planned (4 plans, waves 1-4; step 1 renames legacy/ to group_10_project-main/). Earlier: plan reframed as a test suite (ingest → inject + track → run plugin → score); published method library and selection added (51/51 v1 requirements mapped), awaiting user review
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -56,6 +56,8 @@ Recent decisions affecting current work:
 - [Reframe]: The product is a four-stage test suite; detectors are published methods saved as cited plugin configs; the comparison's winner (by a written rule) drives the live globe via `live.toml`. Live pipeline, globe, and replay phases are kept unchanged in scope.
 - [Roadmap]: Two tracks after Phase 1. Test-suite track 1 → 2 → 3 → 4 is the critical path; live track (Phase 5) can start after Phase 1 with mock verdicts; Phase 6 joins them.
 - [Roadmap]: Research's 8 phases folded to 6. Raw frame path and CPR (research phase 7) are v2 (RAW-01, RAW-02); real-feed hookup (research phase 8) is LIVE-04 inside Phase 5.
+- [Phase 1]: Verdict score is trust (1.0 trusted, 0.0 spoofed); Detector Protocol is meta + reset(ctx) + update(obs, track) -> Verdict | None, API 1.0.0. test.txt converts with inferred time (snapshot gaps from `seen` deltas: 2.1 s then 1.0 s). See phases/01-contracts-and-ingest/01-CONTEXT.md.
+- [Phase 1]: Step 1 renames `legacy/` to `group_10_project-main/` (Matthew, 2026-12-10).
 - [Roadmap]: Plugin contract (PLUG-01, PLUG-02) freezes in Phase 1; plugin host behavior (PLUG-03..05) lands in Phase 3; authoring guide and testkit (PLUG-06) wait for Phase 4 so they describe real detectors.
 
 ### Pending Todos
@@ -87,5 +89,5 @@ Items acknowledged and carried forward from previous milestone close:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Test-suite reframe written; waiting for user review of the PR
-Resume file: None
+Stopped at: Phase 1 plans written; waiting for Matthew's review of the PR
+Resume file: .planning/phases/01-contracts-and-ingest/01-01-PLAN.md
