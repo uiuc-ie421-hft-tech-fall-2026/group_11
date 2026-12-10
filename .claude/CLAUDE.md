@@ -211,7 +211,7 @@ A test suite for ADS-B spoofing-detection algorithms, built by UIUC Group 11. Ea
 - Mode-S Beast data output formats (wiki.jetvision.de/wiki/Mode-S_Beast:Data_Output_Formats): frame types and escape rule. MEDIUM (search snippet only, cross-checked with source above).
 - github.com/rlabbe/filterpy release v2.0.0 and commit history (Oct 2026). HIGH for existence and recency, MEDIUM for long-term maintenance.
 - websockets documentation (websockets.readthedocs.io) for the asyncio `serve`/`broadcast` API; signature verified locally on 17.4. HIGH.
-- Legacy repo files: `legacy/cesium_app/package.json`, `src/dummy-dump1090-server.js`, `src/app.js`, `src/test.txt`. HIGH.
+- Legacy repo files: `group_10_project-main/cesium_app/package.json`, `src/dummy-dump1090-server.js`, `src/app.js`, `src/test.txt`. HIGH.
 - Project-specific judgment (single-service layout, plugin mechanism, JSONL+manifest datasets): MEDIUM.
 
 <!-- GSD:stack-end -->
@@ -220,7 +220,12 @@ A test suite for ADS-B spoofing-detection algorithms, built by UIUC Group 11. Ea
 
 ## Conventions
 
-Conventions not yet established. Will populate as patterns emerge during development.
+Full text: `.planning/CONVENTIONS.md`.
+
+- **Cite everything (Matthew, 2026-12-10).** Every algorithm, format, library choice, data set and external fact has a source. Work reused from previous class groups is credited by name in `CREDITS.md` and next to where it is used: Group 10's Hesperus (`group_10_project-main/`, MIT, (c) 2025 Derek Warner; team Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan) supplies `test.txt`, the Cesium globe and the WebSocket protocol. Modules implementing a published format or method carry a `Sources:` docstring section; method configs (Phase 4) carry a citation block. New dependencies go in `CREDITS.md`.
+- Unit tests for every component; CI enforces >= 90% coverage.
+- Event time only, no wall clock in detectors/converters/manifests; reruns are byte-identical.
+- Unknown values are omitted, never zero-filled.
 <!-- GSD:conventions-end -->
 
 <!-- GSD:architecture-start source:ARCHITECTURE.md -->

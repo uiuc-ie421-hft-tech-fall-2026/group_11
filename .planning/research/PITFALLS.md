@@ -1,5 +1,7 @@
 # Pitfalls Research
 
+> Note (2026-12-10): the `legacy/` folder referenced below is now `group_10_project-main/`.
+
 **Domain:** ADS-B spoofing-detection TESTING FRAMEWORK (spoof injector + labeled suite + pluggable detectors under test + live trust visualization on Cesium)
 **Researched:** 2026-12-10
 **Confidence:** MEDIUM overall. dump1090 behavior, Beast/SBS framing, CPR rules and the legacy data profile were read from primary sources or measured directly (HIGH). Detector-tuning advice (Kalman, RSSI) and evaluation-methodology advice come from domain knowledge plus thin literature (MEDIUM/LOW, tagged inline). Verify the items tagged LOW before designing around them.

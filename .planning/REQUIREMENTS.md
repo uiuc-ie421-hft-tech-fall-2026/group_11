@@ -9,9 +9,9 @@
 
 ### Stage 1: Ingest Standard ADS-B Data
 
-- [ ] **DATA-01**: Developer can convert a recording (legacy `test.txt` aircraft.json snapshots, Beast capture, or SBS capture) into one canonical per-message JSONL format with event timestamps
-- [ ] **DATA-02**: Each recording carries a manifest (source, sha256, receiver location if known, synthetic flag, counts)
-- [ ] **DATA-03**: Recordings converted from sources without timestamps are flagged as synthetic-time
+- [x] **DATA-01**: Developer can convert a recording (legacy `test.txt` aircraft.json snapshots, Beast capture, or SBS capture) into one canonical per-message JSONL format with event timestamps
+- [x] **DATA-02**: Each recording carries a manifest (source, sha256, receiver location if known, synthetic flag, counts)
+- [x] **DATA-03**: Recordings converted from sources without timestamps are flagged as synthetic-time
 
 ### Stage 2: Inject Spoofs and Track Them
 
@@ -29,8 +29,8 @@ The tracked record of every injected or changed message is the "answer key" (gro
 
 ### Stage 3: Plug In an Algorithm
 
-- [ ] **PLUG-01**: Developer can write a detector as a Python class implementing a versioned plugin Protocol (name, required capabilities, update on observation, reset)
-- [ ] **PLUG-02**: A detector returns per-aircraft score (0..1), status (ok, warming, not applicable, error), and coded human-readable reasons with evidence
+- [x] **PLUG-01**: Developer can write a detector as a Python class implementing a versioned plugin Protocol (name, required capabilities, update on observation, reset)
+- [x] **PLUG-02**: A detector returns per-aircraft score (0..1), status (ok, warming, not applicable, error), and coded human-readable reasons with evidence
 - [ ] **PLUG-03**: Detectors cannot see ground-truth labels or wall-clock time (enforced by architecture and tests)
 - [ ] **PLUG-04**: Developer can load a detector by entry point or by `path/to/file.py:Class`
 - [ ] **PLUG-05**: A crashing detector is isolated and reported without stopping the run
@@ -127,11 +127,11 @@ Each method below is an existing technique from the literature, re-implemented a
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DATA-01 | Phase 1 | Pending |
-| DATA-02 | Phase 1 | Pending |
-| DATA-03 | Phase 1 | Pending |
-| PLUG-01 | Phase 1 | Pending |
-| PLUG-02 | Phase 1 | Pending |
+| DATA-01 | Phase 1 | Complete |
+| DATA-02 | Phase 1 | Complete |
+| DATA-03 | Phase 1 | Complete |
+| PLUG-01 | Phase 1 | Complete |
+| PLUG-02 | Phase 1 | Complete |
 | SCEN-01 | Phase 2 | Pending |
 | SCEN-02 | Phase 2 | Pending |
 | SCEN-03 | Phase 2 | Pending |
