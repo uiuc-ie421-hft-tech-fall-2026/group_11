@@ -1,0 +1,15 @@
+# Position slides 20 m/s to the north: slow enough to pass dump1090's speed check (S11).
+type = "drift"
+tier = "T2"
+field = "position"
+rate = 20.0
+bearing_deg = 0.0
+onset_fraction = 0.3
+
+# Attack an aircraft the receiver hears well, so the change spans many messages.
+[target]
+min_positions = 40
+
+[cite]
+sources = ["S5", "S11"]
+note = "Gradual drift (S5) kept below dump1090-fa's position speed gate (S11)."

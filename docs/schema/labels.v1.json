@@ -1,0 +1,121 @@
+{
+  "$id": "https://github.com/mguerra5/group-11-adsb-spoofing/docs/schema/labels.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One injected or modified message. Ids not listed in labels.jsonl are legit.",
+  "properties": {
+    "action": {
+      "enum": [
+        "injected",
+        "modified"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "attack_id": {
+      "title": "Attack Id",
+      "type": "string"
+    },
+    "changed": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Fields changed (modified)",
+      "title": "Changed"
+    },
+    "id": {
+      "description": "Observation id in this scenario's obs.jsonl",
+      "minimum": 0,
+      "title": "Id",
+      "type": "integer"
+    },
+    "offset": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Size of the change at this message, in the attack's unit",
+      "title": "Offset"
+    },
+    "orig": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Original values",
+      "title": "Orig"
+    },
+    "src_id": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Id in the source recording",
+      "title": "Src Id"
+    },
+    "stream": {
+      "anyOf": [
+        {
+          "const": "spoof",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Set on duplicate-ICAO clone messages",
+      "title": "Stream"
+    }
+  },
+  "required": [
+    "id",
+    "attack_id",
+    "action"
+  ],
+  "title": "LabelRow",
+  "type": "object"
+}

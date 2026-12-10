@@ -153,6 +153,7 @@ Checked = located on 2026-12-10 (via web search or source read). "Not full-text"
 | S19 | Python documentation, `object.__hash__` and `PYTHONHASHSEED`; `hashlib.blake2b`. https://docs.python.org/3/reference/datamodel.html#object.__hash__ | deterministic tiebreaks | standard docs |
 | S20 | E. Williams, *Aviation Formulary V1.47*, https://edwilliams.org/avform147.htm | great-circle distance, bearing, destination point (`geo.py`) | widely used reference; not re-read for this phase |
 | S21 | FAA, 28-Day NASR Subscription (airport reference points), https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/ | coordinates of default airports in the simulator (KORD, KMDW, KRFD, KCMI) | standard data source; values to be copied with date |
+| S22 | Fawcett, "An introduction to ROC analysis", Pattern Recognition Letters 27(8), 2006, https://doi.org/10.1016/j.patrec.2005.10.010 | AUROC as the leakage measure | standard reference (added during implementation) |
 | S19b | pyModeS 3.7.0, J. Sun et al., https://github.com/junzis/pyModeS (GPL-3.0) | CPR decode, `cprNL` | from Phase 1 research |
 
 Project research files cited above (`research/PITFALLS.md`, `FEATURES.md`, `ARCHITECTURE.md`, `STACK.md`) carry their own source lists.

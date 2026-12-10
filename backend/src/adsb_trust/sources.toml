@@ -1,0 +1,144 @@
+# Machine-readable source registry (project rule: cite everything, .planning/CONVENTIONS.md).
+# Keys are used in attack specs ([cite] sources = [...]), attack modules (CITATIONS) and
+# truth.json. Full discussion: .planning/phases/02-spoof-injection-and-answer-key/02-RESEARCH.md
+# status: "read" (full text read), "checked" (located, abstract/listing seen, not full text),
+# "standard" (well-known reference or docs), "in_repo" (file in this repository).
+
+[S1]
+ref = "M. Schafer, V. Lenders, I. Martinovic, 'Experimental Analysis of Attacks on Next Generation Air Traffic Communication', ACNS 2013, LNCS 7954, Springer. doi:10.1007/978-3-642-38980-1_16"
+url = "https://disco.cs.rptu.de/downloads/publicationfiles/SLM13.pdf"
+status = "checked"
+used_for = "ghost injection, trajectory modification"
+
+[S2]
+ref = "M. Strohmeier, V. Lenders, I. Martinovic, 'On the Security of the Automatic Dependent Surveillance-Broadcast Protocol', IEEE Communications Surveys & Tutorials 17(2), 2015. arXiv:1307.3664"
+url = "https://www.cs.ox.ac.uk/publications/publication8644-abstract.html"
+status = "checked"
+used_for = "attack taxonomy: injection, modification, replay, impersonation"
+
+[S3]
+ref = "A. Costin, A. Francillon, 'Ghost in the Air(Traffic): On insecurity of ADS-B protocol and practical attacks on ADS-B devices', Black Hat USA 2012"
+url = "https://www.eurecom.fr/publication/3788"
+status = "checked"
+used_for = "practical ghost aircraft injection"
+
+[S4]
+ref = "'ADS-B Message Injection Attacks Dataset', Mendeley Data (labels: benign, path modification, ghost injection, velocity drift)"
+url = "https://data.mendeley.com/datasets/6fhw732ccz"
+status = "checked"
+used_for = "labeling scheme and attack types"
+
+[S5]
+ref = "M. S. Ngamboe Mvogoe et al., 'New Machine Learning Approaches for Intrusion Detection in ADS-B', arXiv:2510.08333, 2025"
+url = "https://arxiv.org/abs/2510.08333"
+status = "checked"
+used_for = "gradual attack magnitudes (+82 ft, +1.9 kt, +1 deg per message)"
+
+[S6]
+ref = "RTCA DO-260B, Minimum Operational Performance Standards for 1090 MHz Extended Squitter ADS-B and TIS-B, 2009"
+url = "https://www.rtca.org/"
+status = "standard"
+used_for = "message types and nominal broadcast rates (taken via S7)"
+
+[S7]
+ref = "J. Sun, 'The 1090 Megahertz Riddle: A Guide to Decoding Mode S and ADS-B Signals', 2nd ed., TU Delft OPEN Publishing, 2021"
+url = "https://mode-s.org/decode/"
+status = "checked"
+used_for = "CPR encoding and resolution, field resolutions, message rates"
+
+[S8]
+ref = "M. Strohmeier, V. Lenders, I. Martinovic, 'Lightweight Location Verification in Air Traffic Surveillance Networks', ACM CPSS 2015"
+url = "https://www.cs.ox.ac.uk/files/7230/cpss_strohmeier.pdf"
+status = "checked"
+used_for = "RSSI vs distance as a location check"
+
+[S9]
+ref = "X. Ying, J. Mazer, G. Bernieri, M. Conti, L. Bushnell, R. Poovendran, 'Detecting ADS-B Spoofing Attacks using Deep Neural Networks', IEEE CNS 2019. doi:10.1109/CNS.2019.8802732. arXiv:1904.09969"
+url = "https://arxiv.org/abs/1904.09969"
+status = "checked"
+used_for = "single-attacker-location attacks, replay, physical-layer features"
+
+[S10]
+ref = "T. S. Rappaport, 'Wireless Communications: Principles and Practice', 2nd ed., Prentice Hall, 2002, ch. 4 (log-distance path loss)"
+url = "https://www.pearson.com/"
+status = "standard"
+used_for = "RF path-loss model"
+
+[S11]
+ref = "FlightAware dump1090-fa, track.c, speed_check()"
+url = "https://github.com/flightaware/dump1090/blob/master/track.c"
+status = "read"
+used_for = "receiver position speed filter (passes_speed_gate)"
+
+[S12]
+ref = "SKYbrary, 'Standard Rate Turn'; FAA Airplane Flying Handbook (FAA-H-8083-3C)"
+url = "https://skybrary.aero/articles/standard-rate-turn"
+status = "checked"
+used_for = "3 deg/s standard-rate turns"
+
+[S13]
+ref = "NumPy documentation, 'Parallel random number generation' and the random compatibility policy"
+url = "https://numpy.org/doc/stable/reference/random/parallel.html"
+status = "standard"
+used_for = "independent seeded random streams"
+
+[S14]
+ref = "Z. Liu, S. Lo, T. Walter, Stanford GPS Lab, ION ITM 2022 paper on GNSS interference detection with ADS-B NIC/NACp"
+url = "https://web.stanford.edu/group/scpnt/gpslab/pubs/papers/Liu_ION_ITM_2022_ADSB.pdf"
+status = "checked"
+used_for = "NIC/NACp drops are real and benign (hard negative)"
+
+[S15]
+ref = "F. Pedregosa et al., 'Scikit-learn: Machine Learning in Python', JMLR 12, 2011; scikit-learn docs (HistGradientBoostingClassifier, GroupKFold, roc_auc_score)"
+url = "https://scikit-learn.org/stable/"
+status = "standard"
+used_for = "leakage probe classifier and cross-validation"
+
+[S16]
+ref = "S. Kaufman, S. Rosset, C. Perlich, 'Leakage in Data Mining: Formulation, Detection, and Avoidance', KDD 2011; ACM TKDD 6(4), 2012. doi:10.1145/2382577.2382579"
+url = "https://doi.org/10.1145/2382577.2382579"
+status = "checked"
+used_for = "what leakage is and why to test for it"
+
+[S17]
+ref = "ICAO, Annex 10 to the Convention on International Civil Aviation, Volume III, Part I, Chapter 9 (allocation of 24-bit aircraft addresses)"
+url = "https://www.icao.int/"
+status = "standard"
+used_for = "ICAO address blocks per state"
+
+[S18]
+ref = "Hesperus, UIUC Group 10 (Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan), cesium_app/src/test.txt, MIT License (c) 2025 Derek Warner; in this repo at group_10_project-main/ (see CREDITS.md)"
+url = "group_10_project-main/README.md"
+status = "in_repo"
+used_for = "the only real recording; field profile"
+
+[S19]
+ref = "Python documentation, object.__hash__ / PYTHONHASHSEED; hashlib.blake2b"
+url = "https://docs.python.org/3/reference/datamodel.html#object.__hash__"
+status = "standard"
+used_for = "deterministic tiebreaks"
+
+[S19b]
+ref = "pyModeS 3.7.0, J. Sun et al. (GPL-3.0)"
+url = "https://github.com/junzis/pyModeS"
+status = "standard"
+used_for = "CPR decode and NL function"
+
+[S20]
+ref = "E. Williams, 'Aviation Formulary V1.47'"
+url = "https://edwilliams.org/avform147.htm"
+status = "standard"
+used_for = "great-circle distance, bearing, destination point"
+
+[S21]
+ref = "FAA, 28-Day NASR Subscription (airport reference points)"
+url = "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/"
+status = "standard"
+used_for = "airport coordinates used by the simulator"
+
+
+[S22]
+ref = "T. Fawcett, 'An introduction to ROC analysis', Pattern Recognition Letters 27(8), 2006"
+url = "https://doi.org/10.1016/j.patrec.2005.10.010"
+status = "checked"
+used_for = "AUROC as the leakage measure"

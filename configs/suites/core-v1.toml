@@ -1,0 +1,138 @@
+# Core suite v1: every attack type and tier on 20-minute synthetic traffic, magnitude
+# sweeps, clean and hard-negative scenarios, and a held-out test split with its own base
+# traffic, attack seeds and attacker RF power. Detectors are tuned on dev and reported on
+# test. Base traffic is simulated (adsbt synth) with field statistics from Group 10's
+# Hesperus test.txt (see CREDITS.md). Split rules: .planning/research/PITFALLS.md Pitfall 15.
+# Sweep values: drift rates from Ngamboe Mvogoe et al. (sources.toml S5); path offsets
+# span the dump1090 speed gate (S7) from inside to well outside.
+name = "core-v1"
+description = "All attack types, tiers T0-T3, magnitude sweeps; dev (5 seeds) and test (3 seeds)."
+
+[test_rf]
+power_offset_db = 4.0
+sigma_db = 2.5
+
+[[bases]]
+id = "dev-1"
+split = "dev"
+synth = "../synth/chicago-20min.toml"
+seed = 1
+
+[[bases]]
+id = "dev-2"
+split = "dev"
+synth = "../synth/chicago-20min.toml"
+seed = 2
+
+[[bases]]
+id = "dev-events"
+split = "dev"
+synth = "../synth/chicago-20min.toml"
+seed = 3
+events = ["turn", "steep_turn", "steep_climb", "steep_descent", "go_around", "holding", "dropout", "edge_of_coverage", "integrity_dip", "close_pair"]
+
+[[bases]]
+id = "dev-clean"
+split = "dev"
+synth = "../synth/chicago-20min.toml"
+seed = 4
+events = []
+
+[[bases]]
+id = "test-1"
+split = "test"
+synth = "../synth/chicago-20min.toml"
+seed = 101
+
+[[bases]]
+id = "test-events"
+split = "test"
+synth = "../synth/chicago-20min.toml"
+seed = 102
+events = ["turn", "steep_turn", "steep_climb", "steep_descent", "go_around", "holding", "dropout", "edge_of_coverage", "integrity_dip", "close_pair"]
+
+[[bases]]
+id = "test-clean"
+split = "test"
+synth = "../synth/chicago-20min.toml"
+seed = 103
+events = []
+
+# Every attack at every tier.
+[[groups]]
+kind = "attack"
+bases = ["dev-1", "dev-2"]
+specs = [
+  "../attacks/ghost-t2.toml",
+  "../attacks/path-shift-2km-t1.toml",
+  "../attacks/drift-position-20ms-t2.toml",
+]
+tiers = ["T0", "T1", "T2", "T3"]
+seeds = [1, 2, 3, 4, 5]
+
+[[groups]]
+kind = "attack"
+bases = ["dev-1", "dev-2"]
+specs = [
+  "../attacks/drift-paper-t2.toml",
+  "../attacks/replay-same-icao.toml",
+  "../attacks/replay-new-icao.toml",
+  "../attacks/dup-icao-30km-t2.toml",
+]
+seeds = [1, 2, 3, 4, 5]
+
+# Magnitude sweeps (detection rate against attack size).
+[[groups]]
+kind = "attack"
+bases = ["dev-1"]
+specs = ["../attacks/path-shift-2km-t1.toml"]
+sweep = { offset_km = [0.2, 0.5, 2.0, 10.0, 50.0] }
+seeds = [11, 12, 13]
+tags = ["sweep"]
+
+[[groups]]
+kind = "attack"
+bases = ["dev-1"]
+specs = ["../attacks/drift-position-20ms-t2.toml"]
+sweep = { rate = [2.0, 5.0, 20.0, 60.0] }
+seeds = [11, 12, 13]
+tags = ["sweep"]
+
+# Held-out test split.
+[[groups]]
+kind = "attack"
+bases = ["test-1"]
+specs = [
+  "../attacks/ghost-t2.toml",
+  "../attacks/path-shift-2km-t1.toml",
+  "../attacks/drift-position-20ms-t2.toml",
+]
+tiers = ["T0", "T1", "T2", "T3"]
+seeds = [101, 102, 103]
+
+[[groups]]
+kind = "attack"
+bases = ["test-1"]
+specs = [
+  "../attacks/drift-paper-t2.toml",
+  "../attacks/replay-same-icao.toml",
+  "../attacks/replay-new-icao.toml",
+  "../attacks/dup-icao-30km-t2.toml",
+]
+seeds = [101, 102, 103]
+
+[[groups]]
+kind = "clean"
+bases = ["dev-clean"]
+
+[[groups]]
+kind = "clean"
+bases = ["test-clean"]
+
+[[groups]]
+kind = "hard_negative"
+bases = ["dev-events"]
+
+[[groups]]
+kind = "hard_negative"
+bases = ["test-events"]

@@ -1,0 +1,70 @@
+# Small suite built in CI: five attack types on short synthetic traffic, plus clean and
+# hard-negative scenarios, split into dev and test. Used by the leakage-probe CI gate.
+# Base traffic is simulated (adsbt synth) with field statistics from Group 10's Hesperus
+# test.txt (see CREDITS.md). Split rules: .planning/research/PITFALLS.md Pitfall 15.
+name = "ci-mini"
+description = "Fast CI suite: 5 attack types x 5 seeds (dev), 1 seed each (test), clean and hard negatives, on 10-minute synthetic traffic."
+
+# Test scenarios use a different attacker power than dev so thresholds tuned on dev are
+# not graded on the same RF behaviour.
+[test_rf]
+power_offset_db = 3.0
+sigma_db = 2.0
+
+[[bases]]
+id = "dev-a"
+split = "dev"
+synth = "../synth/chicago-10min.toml"
+seed = 1
+
+[[bases]]
+id = "dev-events"
+split = "dev"
+synth = "../synth/chicago-10min.toml"
+seed = 2
+events = ["turn", "steep_climb", "go_around", "dropout", "integrity_dip", "close_pair"]
+
+[[bases]]
+id = "dev-clean"
+split = "dev"
+synth = "../synth/chicago-10min.toml"
+seed = 3
+events = []
+
+[[bases]]
+id = "test-a"
+split = "test"
+synth = "../synth/chicago-10min.toml"
+seed = 101
+
+[[groups]]
+kind = "attack"
+bases = ["dev-a"]
+specs = [
+  "../attacks/ghost-t2.toml",
+  "../attacks/path-shift-2km-t1.toml",
+  "../attacks/drift-position-20ms-t2.toml",
+  "../attacks/replay-new-icao.toml",
+  "../attacks/dup-icao-30km-t2.toml",
+]
+seeds = [1, 2, 3, 4, 5]
+
+[[groups]]
+kind = "attack"
+bases = ["test-a"]
+specs = [
+  "../attacks/ghost-t2.toml",
+  "../attacks/path-shift-2km-t1.toml",
+  "../attacks/drift-position-20ms-t2.toml",
+  "../attacks/replay-new-icao.toml",
+  "../attacks/dup-icao-30km-t2.toml",
+]
+seeds = [101]
+
+[[groups]]
+kind = "clean"
+bases = ["dev-clean"]
+
+[[groups]]
+kind = "hard_negative"
+bases = ["dev-events"]

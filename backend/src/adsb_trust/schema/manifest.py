@@ -18,7 +18,7 @@ class _Model(BaseModel):
 class SourceInfo(_Model):
     """The original file the recording was converted from."""
 
-    format: Literal["hesperus-json", "sbs", "beast"]
+    format: Literal["hesperus-json", "sbs", "beast", "sim"]
     file: str = Field(description="Original file name (no directories)")
     sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     size_bytes: int = Field(ge=0)

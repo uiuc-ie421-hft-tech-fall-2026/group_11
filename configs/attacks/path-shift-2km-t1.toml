@@ -1,0 +1,14 @@
+# A real aircraft's reported positions move 2 km east from the onset (tier T1).
+type = "path_shift"
+tier = "T1"
+offset_km = 2.0
+bearing_deg = 90.0
+onset_fraction = 0.3
+
+# Attack an aircraft the receiver hears well, so the change spans many messages.
+[target]
+min_positions = 40
+
+[cite]
+sources = ["S1", "S2", "S4"]
+note = "Trajectory modification of a real aircraft (S1, S2); 'path modification' label in S4."

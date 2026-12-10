@@ -1,0 +1,9 @@
+# A clone uses a real aircraft's address 30 km away while the real one keeps flying.
+type = "dup_icao"
+tier = "T2"
+separation_km = 30.0
+onset_fraction = 0.3
+duration_s = 240.0
+
+[cite]
+sources = ["S2", "S9"]

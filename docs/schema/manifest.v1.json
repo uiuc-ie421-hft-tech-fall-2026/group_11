@@ -219,7 +219,8 @@
           "enum": [
             "hesperus-json",
             "sbs",
-            "beast"
+            "beast",
+            "sim"
           ],
           "title": "Format",
           "type": "string"
