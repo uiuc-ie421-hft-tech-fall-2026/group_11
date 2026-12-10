@@ -101,7 +101,7 @@ uv run adsbt schema check                # committed JSON Schemas match the code
 ```
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs all of the above on every
-push, plus a second job for the parked spoofing suite in `SpoofingTestSuite/`.
+push. The parked spoofing suite in `SpoofingTestSuite/` is not in CI; run its tests by hand.
 
 ### 3. Legacy globe demo (Group 10's Hesperus)
 

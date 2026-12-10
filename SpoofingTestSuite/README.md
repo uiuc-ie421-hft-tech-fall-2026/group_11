@@ -3,7 +3,7 @@
 This folder holds the ADS-B spoofing work that was the project's first focus. On 2026-12-10 Matthew
 refocused the project on the live pipeline (IQ source → decoder → globe → database), following the
 professor's priorities, and moved everything spoofing-specific here. Nothing was deleted, the code
-still works, and CI still tests it, so it can be picked up again once real traffic is stored in the
+still works and its tests pass (run them by hand; it has no CI job since 2026-12-10), so it can be picked up again once real traffic is stored in the
 database (requirement ANA-02 in `/.planning/REQUIREMENTS.md`).
 
 ## What is here

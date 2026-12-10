@@ -121,7 +121,7 @@ receivers.
 ## Parked work
 
 `SpoofingTestSuite/` holds everything from the spoofing focus, unchanged in behaviour and still
-tested in CI: the traffic simulator, five cited spoof attacks with an answer key, scenario suites,
+with its tests passing (run by hand; removed from CI on 2026-12-10 at Matthew's request): the traffic simulator, five cited spoof attacks with an answer key, scenario suites,
 the leakage probe, the detector plugin and verdict contract, the mock verdict stream, and the old
 plan (`SpoofingTestSuite/planning/`). Its own README says how to run it.
 

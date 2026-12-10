@@ -2,7 +2,7 @@
 
 **group-11-adsb-pipeline** (repository name: group-11-adsb-spoofing)
 
-A live ADS-B pipeline built by UIUC Group 11 (IE 421): an IQ source (a recorded file replayed at real speed now, a Pluto+ SDR over TCP later) feeds an off-the-shelf decoder (readsb first, dump1090-fa as the alternative), the decoded aircraft show on Group 5's Spring 2025 Cesium globe in real time, and the same decoded messages are written in parallel to a normalized PostgreSQL database built for 24/7, multi-antenna, multi-receiver use. The database layer is the focus. Spoofing detection was the original focus and is parked in `SpoofingTestSuite/` (own package `spoof_suite`, CLI `spoofsuite`, own CI job).
+A live ADS-B pipeline built by UIUC Group 11 (IE 421): an IQ source (a recorded file replayed at real speed now, a Pluto+ SDR over TCP later) feeds an off-the-shelf decoder (readsb first, dump1090-fa as the alternative), the decoded aircraft show on Group 5's Spring 2025 Cesium globe in real time, and the same decoded messages are written in parallel to a normalized PostgreSQL database built for 24/7, multi-antenna, multi-receiver use. The database layer is the focus. Spoofing detection was the original focus and is parked in `SpoofingTestSuite/` (own package `spoof_suite`, CLI `spoofsuite`, not in CI; run its tests by hand).
 
 **Core Value:** Raw radio samples from a file or a live SDR become aircraft on the 3D globe in real time, and the same decoded messages land in a normalized database that can run 24/7 across several antennas and receivers.
 
