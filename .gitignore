@@ -10,3 +10,4 @@ htmlcov/
 /data/*
 !/data/README.md
 node_modules/
+.env
