@@ -2,6 +2,10 @@
 
 dump1090 writes local date and time with no zone, so the caller must say which zone the
 receiver used. SBS has no signal strength, integrity fields or raw frames.
+
+Sources:
+    SBS field layout and local-time behaviour: dump1090-fa net_io.c (modesSendSBSOutput),
+    https://github.com/flightaware/dump1090 (checked 2026-12-10).
 """
 
 from __future__ import annotations

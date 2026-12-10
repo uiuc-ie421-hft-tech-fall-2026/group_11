@@ -22,7 +22,7 @@ Unknown values are **left out of the line, never written as 0**. A missing `gs_k
 | `v` | `1` | Format version, so old files are recognised. |
 | `id` | 0, 1, 2, ... | Position in the file. Spoof labels (Phase 2) point at these ids. |
 | `t` | seconds | **Event time**: when the data was true. Detectors use only this, never the wall clock. See "Time" below. |
-| `src` | `ajson` / `sbs` / `beast` | Which input format it came from. |
+| `src` | `ajson` / `sbs` / `beast` / `sim` | Which input format it came from. `sim` means made by our own traffic simulator (Phase 2). Injected spoof messages keep the recording's `src`, so it never gives a label away. |
 | `icao` | 6 lowercase hex chars | The aircraft's 24-bit address. A leading `~` marks a non-ICAO (TIS-B) address. |
 | `kind` | `position`, `velocity`, `ident`, `status`, `snapshot`, `other` | Which message type produced it. `snapshot` is an aircraft.json record minus its position; `other` keeps every remaining message (needed to see duplicate addresses). |
 | `t_recv` | seconds | When our computer received it (live feeds only). |
@@ -40,6 +40,11 @@ Lines are written with sorted keys and no spaces, so converting the same input t
 byte-identical files. The manifest contains no wall-clock values for the same reason.
 
 ## Time
+
+The Hesperus `test.txt` sample was recorded by **Group 10's Hesperus project** (UIUC, Spring
+2025; see `CREDITS.md`). Format facts below come from FlightAware dump1090-fa (`net_io.c`,
+`README-json.md`, https://github.com/flightaware/dump1090, checked 2026-12-10).
+
 
 | Source | How `t` is obtained | `time.kind` | `synthetic_time` |
 |--------|---------------------|-------------|------------------|

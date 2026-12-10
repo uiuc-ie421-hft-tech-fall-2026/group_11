@@ -14,7 +14,9 @@ from typing import Any, Literal
 
 OBS_SCHEMA_VERSION = 1
 
-Src = Literal["ajson", "sbs", "beast"]
+# "sim": made by our own traffic simulator (Phase 2). Injected spoof messages keep the
+# src of the recording they are injected into, so src never reveals a label.
+Src = Literal["ajson", "sbs", "beast", "sim"]
 Kind = Literal["position", "velocity", "ident", "status", "snapshot", "other"]
 
 _ICAO_RE = re.compile(r"^~?[0-9a-f]{6}$")

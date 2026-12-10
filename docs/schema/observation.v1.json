@@ -267,7 +267,8 @@
       "enum": [
         "ajson",
         "sbs",
-        "beast"
+        "beast",
+        "sim"
       ],
       "title": "Src",
       "type": "string"

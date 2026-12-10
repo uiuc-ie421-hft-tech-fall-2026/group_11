@@ -5,6 +5,11 @@ It extends what the existing globe already understands, so `app.js` keeps workin
 
 ## What exists today (Hesperus)
 
+The globe and this protocol were built by **Group 10's Hesperus project** (UIUC, Spring 2025;
+Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan; MIT license), kept in
+`group_10_project-main/cesium_app/`. See `CREDITS.md`.
+
+
 * Server path `ws://localhost:8080/ws`.
 * Client sends `{"type":"ping"}`; server answers `{"type":"pong"}`.
 * Server sends `{"topic":"aircraft","data":{"aircraft":[ ...records... ]}}`.

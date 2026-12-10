@@ -1,4 +1,7 @@
-"""Helpers shared by converters."""
+"""Helpers shared by converters.
+
+Sources: none needed (internal helpers).
+"""
 
 from __future__ import annotations
 

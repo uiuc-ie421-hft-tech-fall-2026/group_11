@@ -2,6 +2,12 @@
 
 Detectors need to see impossible positions, so nothing here rejects a position for being
 far away or too fast. Pairs older than the window are not used.
+
+Sources:
+    CPR global decoding: J. Sun, "The 1090 Megahertz Riddle", 2nd ed., 2021, chapter on
+    airborne position, https://mode-s.org/decode/ ; implementation
+    pyModeS.position.airborne_position_pair (pyModeS 3.7.0, GPL-3.0). The 10 s pair window
+    follows the same book's guidance on pairing recent even/odd frames.
 """
 
 from __future__ import annotations

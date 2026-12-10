@@ -87,6 +87,7 @@ Any published spoofing-detection method can be plugged in and objectively, repea
 - **Frontend**: Reuse the existing Cesium/Vite globe rather than rewriting it
 - **Language**: Python for framework, scenario generator, and detectors (decision from Matthew)
 - **Methods**: Detection logic comes from published sources, each with a citation; deviations are written down
+- **Attribution**: Cite everything; credit work reused from previous class groups (Group 10 Hesperus) by name in `CREDITS.md` and where it is used (Matthew, 2026-12-10; see `.planning/CONVENTIONS.md`)
 
 ## Key Decisions
 
@@ -98,6 +99,7 @@ Any published spoofing-detection method can be plugged in and objectively, repea
 | Detection algorithms are published methods, one plugin + cited config each, not new inventions | Matthew (2026-12-10); makes results comparable to the literature | — Pending |
 | Best-scoring method from the comparison drives the live globe by default | Matthew (2026-12-10); choice is made on evidence, and is re-runnable | — Pending |
 | Python scenario generator over existing recordings, no RF | Legal, repeatable, produces labeled ground truth | — Pending |
+| Cite everything, especially work from previous groups | Matthew (2026-12-10); academic honesty and traceable results | ✓ Adopted (CREDITS.md, CONVENTIONS.md) |
 | Own git repo in ~/group-11-adsb-spoofing | Home folder repo was accidental and removed | ✓ Good |
 
 ## Evolution

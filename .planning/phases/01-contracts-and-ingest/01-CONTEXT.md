@@ -62,6 +62,10 @@ Out of this phase: spoof injection and labels (Phase 2), the plugin host, loader
 - **D-23:** JSON Schemas are generated from the dataclasses with pydantic `TypeAdapter` (verified to work on stdlib dataclasses) and committed under `docs/schema/` (`observation.v1.json`, `verdict.v1.json`, `manifest.v1.json`). A test fails if the committed schema differs from the generated one.
 - **D-24:** A deterministic `MockDetector` and `adsbt mock-verdicts` command produce a verdict stream for any recording (cycling all statuses, several reason codes, scores across the range). Its output for the `test.txt` fixture is committed as `fixtures/verdicts/hesperus_testtxt.mock.verdicts.jsonl` and validates against `verdict.v1.json`. `docs/protocol/ws-v1.md` documents the WebSocket envelope that will carry verdicts (keeps legacy `{"topic":"aircraft","data":{"aircraft":[...]}}`, adds a `verdicts` map per aircraft keyed by detector, adds `track_id`).
 
+### Added during implementation (2026-12-10)
+- **D-25:** Cite everything (Matthew). `CREDITS.md` credits Group 10's Hesperus (code, test.txt, globe, WS protocol) by name and license, plus specs, libraries and papers; modules in `ingest/` and `wire/` carry a `Sources:` docstring section (checked by `tests/test_citations.py`). Convention text: `.planning/CONVENTIONS.md`.
+- **D-26:** `src` gains `sim` (made by our own traffic simulator), requested by the Phase 2 planning thread. Injected spoof messages keep the host recording's `src`, so `src` never leaks a label. Additive; API stays 1.0.0 because Phase 1 is not released yet.
+
 ### Claude's Discretion
 - Internal module names below `adsb_trust/` beyond `schema`, `plugin_api`, `ingest`, `recording`.
 - Exact CLI flag spelling, console output formatting, error message wording.

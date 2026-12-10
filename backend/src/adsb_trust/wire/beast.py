@@ -4,6 +4,12 @@ Frame: 0x1A, type byte, 6-byte MLAT counter, 1 signal byte, payload. Any literal
 after the type byte is sent twice. Types: '1' Mode A/C (2-byte payload), '2' Mode S short
 (7), '3' Mode S long (14), '4' receiver status (14). dump1090's idle heartbeat is a
 type '1' frame whose body is all zeros.
+
+Sources:
+    FlightAware dump1090-fa, net_io.c (Beast writer/reader, escaping, heartbeat),
+    https://github.com/flightaware/dump1090 (checked 2026-12-10).
+    Jetvision, "Mode-S Beast: Data Output Formats",
+    https://wiki.jetvision.de/wiki/Mode-S_Beast:Data_Output_Formats
 """
 
 from __future__ import annotations

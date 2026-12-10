@@ -8,6 +8,17 @@ by exactly the snapshot gap. Snapshot 0 is at t=0.0. A position's time is
 a later snapshot with the same computed time is a stale copy and is emitted once; the same
 holds for the other fields (same ``snapshot_t - seen`` means no new message arrived).
 Times before the first snapshot are negative (an aircraft last heard 290 s before it).
+
+Credit:
+    test.txt and its format come from Group 10's "Hesperus" project (UIUC, Spring 2025;
+    Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan; MIT license), kept in
+    group_10_project-main/. See CREDITS.md.
+
+Sources:
+    aircraft.json field meanings (seen, seen_pos, rssi, nic, nac_p, ...): dump1090-fa
+    README-json.md, https://github.com/flightaware/dump1090 (checked 2026-12-10).
+    The snapshot-gap inference is our own method, measured on test.txt
+    (.planning/phases/01-contracts-and-ingest/01-RESEARCH.md, section 1).
 """
 
 from __future__ import annotations

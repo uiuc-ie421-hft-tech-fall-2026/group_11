@@ -3,6 +3,13 @@
 Every frame is decoded on its own with pyModeS ``decode()``. Positions come from our own
 even/odd pairing (see cpr_pairing). Time is the 48-bit MLAT counter divided by the clock
 rate, relative to the first frame (12 MHz for dump1090/readsb; 1 GHz for Radarcape).
+
+Sources:
+    Signal byte: dump1090-fa net_io.c writes round(sqrt(power) * 255),
+    https://github.com/flightaware/dump1090. Message decoding: pyModeS 3.7.0 (J. Sun et al.,
+    GPL-3.0), https://github.com/junzis/pyModeS. Message structure and type codes:
+    J. Sun, "The 1090 Megahertz Riddle", 2nd ed., TU Delft OPEN Publishing, 2021,
+    https://mode-s.org/decode/
 """
 
 from __future__ import annotations

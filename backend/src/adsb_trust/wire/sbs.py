@@ -1,4 +1,9 @@
-"""SBS / BaseStation text format (dump1090 port 30003)."""
+"""SBS / BaseStation text format (dump1090 port 30003).
+
+Sources:
+    FlightAware dump1090-fa, net_io.c, modesSendSBSOutput (22-field MSG layout, CRLF,
+    local time), https://github.com/flightaware/dump1090 (checked 2026-12-10).
+"""
 
 from __future__ import annotations
 
