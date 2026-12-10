@@ -3,10 +3,10 @@ gsd_state_version: '1.0'
 status: planning
 progress:
   total_phases: 6
-  completed_phases: 2
-  total_plans: 9
-  completed_plans: 9
-  percent: 33
+  completed_phases: 1
+  total_plans: 4
+  completed_plans: 4
+  percent: 17
 ---
 
 # Project State
@@ -15,79 +15,45 @@ progress:
 
 See: .planning/PROJECT.md (updated 2026-12-10)
 
-**Core value:** Any published spoofing-detection method can be plugged in and objectively, repeatably scored against tracked spoof injections, so the team can pick the best one on evidence and show it working live on the globe.
-**Current focus:** Phase 2 - Spoof Injection and Answer Key (in PR review)
+**Core value:** Raw radio samples from a file or a live SDR become aircraft on the 3D globe in real time, and the same decoded messages land in a normalized database that can run 24/7 across several antennas and receivers.
+**Current focus:** Phase 2 - IQ Replay Source (not yet planned)
 
 ## Current Position
 
-Phase: 2 of 6 (Spoof Injection and Answer Key) implemented; next Phase 3 (plugin host and scoring)
-Plan: 5 of 5 in Phase 2
-Status: Phase 2 implemented, in PR review
-Last activity: 2026-12-10 — Phase 2 implemented: simulator (field profile from Group 10's test.txt), five cited attacks with tiers, answer key, suites ci-mini/core-v1, leakage probe gate in CI (244 tests, 98% coverage). Before that: Phase 1 implemented (119 tests, ~99% coverage). Before that: Phase 1 planned (4 plans, waves 1-4; step 1 renames the legacy folder to group_10_project-main/). Earlier: plan reframed as a test suite (ingest → inject + track → run plugin → score); published method library and selection added (51/51 v1 requirements mapped), awaiting user review
+Phase: 1 of 6 complete; next Phase 2 (IQ replay source)
+Plan: none yet for Phase 2
+Status: Roadmap rewritten for the IQ pipeline and database refocus; awaiting Matthew's review
+Last activity: 2026-12-10 — Plans rewritten around IQ source → decoder → Group 5 globe → database (Matthew's directive, following the professor's priorities). All spoofing code, configs, docs, fixtures and plans moved to `SpoofingTestSuite/` with its own package (`spoof_suite`, CLI `spoofsuite`) and CI job. Old roadmap (6 phases, spoofing test suite; Phases 1-2 done) is archived at `SpoofingTestSuite/planning/`.
 
-Progress: [███░░░░░░░] 33%
-
-## Performance Metrics
-
-**Velocity:**
-- Total plans completed: 4
-- Average duration: - min
-- Total execution time: 0.0 hours
-
-**By Phase:**
-
-| Phase | Plans | Total | Avg/Plan |
-|-------|-------|-------|----------|
-| - | - | - | - |
-
-**Recent Trend:**
-- Last 5 plans: -
-- Trend: -
-
-*Updated after each plan completion*
+Progress: [██░░░░░░░░] 17%
 
 ## Accumulated Context
 
 ### Decisions
 
-Decisions are logged in PROJECT.md Key Decisions table.
-Recent decisions affecting current work:
+Decisions are logged in PROJECT.md Key Decisions table. Recent ones:
 
-- [Reframe]: The product is a four-stage test suite; detectors are published methods saved as cited plugin configs; the comparison's winner (by a written rule) drives the live globe via `live.toml`. Live pipeline, globe, and replay phases are kept unchanged in scope.
-- [Roadmap]: Two tracks after Phase 1. Test-suite track 1 → 2 → 3 → 4 is the critical path; live track (Phase 5) can start after Phase 1 with mock verdicts; Phase 6 joins them.
-- [Roadmap]: Research's 8 phases folded to 6. Raw frame path and CPR (research phase 7) are v2 (RAW-01, RAW-02); real-feed hookup (research phase 8) is LIVE-04 inside Phase 5.
-- [Phase 1]: Verdict score is trust (1.0 trusted, 0.0 spoofed); Detector Protocol is meta + reset(ctx) + update(obs, track) -> Verdict | None, API 1.0.0. test.txt converts with inferred time (snapshot gaps from `seen` deltas: 2.1 s then 1.0 s). See phases/01-contracts-and-ingest/01-CONTEXT.md.
-- [Phase 1]: The Hesperus folder was renamed from legacy to `group_10_project-main/` (Matthew, 2026-12-10).
-- [Roadmap]: Plugin contract (PLUG-01, PLUG-02) freezes in Phase 1; plugin host behavior (PLUG-03..05) lands in Phase 3; authoring guide and testkit (PLUG-06) wait for Phase 4 so they describe real detectors.
+- [Refocus, 2026-12-10]: Pipeline is IQ mock stream (file replay now, TCP later) → off-the-shelf decoder → globe, then the decoder output also writes to a database in parallel. The database layer is the focus; spoofing is parked in `SpoofingTestSuite/`.
+- [Refocus]: Target globe is Group 5's Spring 2025 app, not Group 10's. Matthew approved copying it into the repo with credit (2026-12-10).
+- [Refocus]: Phase 1 code (canonical format, Beast/SBS/aircraft.json converters) stays in the core package because the database loader builds on it. Its detector contract and mock verdicts moved to `SpoofingTestSuite/`.
+- [Roadmap]: Stream splitting sits in Phase 3 with the decoder (small, and needs the decoder to test). Database gets two phases (schema + batch load; live writer + 24/7).
 
 ### Pending Todos
 
-- Ask the professor for: protocol (Beast 30005 or SBS 30003), host, port, TCP vs UDP, verbatim vs cooked mode, receiver lat/lon and gain, and a 10-30 min raw Beast capture.
-- Ask the professor specifically whether one of his multi-day Beast captures can be shared; it unlocks RAW-01/RAW-02 (CPR method) as an inserted phase.
-- Draft the winner-selection rule (SEL-02) with the team before the Phase 4 comparison run.
-- Confirm with the user before moving `group_10_project-main/cesium_app` to `web/`.
+- Ask the professor: IQ file format, rate, centre frequency and how to transfer it (~7.5 GB); Pluto+ host, port and sample type; antennas per receiver; link for "readsb-dsp"; his pipeline code.
+- Copy Group 5's code from Matthew's Mac (`~/Downloads/group-05-adsb-before-us`) into `web/` at the start of Phase 4, and check each `.glb` model's license first.
+- Matthew to sign off on PostgreSQL and on the frame/reception design before Phase 5 freezes the schema.
+- PR #3 (old Phase 5 plan built on Group 10's globe) is superseded by this roadmap; close it once Matthew agrees.
+- Consider renaming the core package `adsb_trust` (a spoofing-era name) to something like `adsb_pipeline`; not done yet to keep this change reviewable.
 
 ### Blockers/Concerns
 
-- `test.txt` is weak data: about 10 s of decoded snapshots, no timestamps, 93 aircraft with positions, no duplicates. It supports plumbing tests only, and Phase 1 must flag it synthetic-time.
-- No raw Beast recording exists, so CPR, timing realism, and Kalman tuning are blocked on a capture. Synthetic baselines must be flagged as such.
-- RSSI efficacy is unknown. Check that RSSI correlates with range on real data before investing in the Phase 4 RSSI detector.
-- Plugin audience is unknown, which sets how much to invest in the authoring guide (PLUG-06).
-- Method citations in REQUIREMENTS.md come from search-level research; each paper must be read in full before its plugin is frozen.
-- Metric definitions (grace window, duplicate-ICAO credit, false-positive denominator) need sign-off before Phase 3 freezes the evaluator.
-- Latent `coneEntity` bug in legacy `app.js` should not be copied into the globe work.
-
-## Deferred Items
-
-Items acknowledged and carried forward from previous milestone close:
-
-| Category | Item | Status | Deferred At |
-|----------|------|--------|-------------|
-| v2 scope | RAW-01, RAW-02 (raw Mode S frames, CPR detector) | Deferred; pull in if raw Beast capture arrives early | Roadmap 2026-12-10 |
-| v2 scope | EVX-01..03, VZX-01 (sweeps, ablation, ML baseline, trust timeline) | Deferred | Roadmap 2026-12-10 |
+- No real IQ in hand yet; development uses synthetic IQ (known answers) until the professor's file arrives.
+- Live Pluto+ details unknown; the live path can only be tested against a fake server for now.
+- Some of Group 5's 3D models may not be redistributable.
 
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Phase 1 implemented; waiting for Matthew's review of PR #2
-Resume file: None (next: plan Phase 2)
+Stopped at: Roadmap rewritten; PR open for Matthew's review
+Resume file: None (next: discuss and plan Phase 2)

@@ -1,150 +1,154 @@
-# Roadmap: group-11-spoofing-visualization
+# Roadmap: group-11-adsb-pipeline
 
 ## Overview
 
-This roadmap builds an ADS-B spoofing test suite and then puts its winner on the live globe. The suite does four things per run: **ingest** standard ADS-B data, **inject** spoofs while tracking every message it adds or changes (the answer key), **run** whichever detection algorithm is plugged in, and **score** that algorithm's detections against the answer key. The algorithms are published methods from the literature, each saved as its own plugin and cited config. They are compared on the same suite, and the best one by a written rule drives the live view.
+This roadmap builds a live ADS-B pipeline from raw radio samples to a 3D globe and a database:
 
 ```
- recording / feed ──► 1. INGEST ──► 2. INJECT + TRACK ──► 3. RUN PLUGIN ──► 4. SCORE vs ANSWER KEY
-                                         │ answer key ───────────────────────────────▲
-                                                                                      │
-                         method library (published papers) ──► compare ──► winner ──► live globe
+                                         ┌──► 4. GLOBE (Group 5's app, real time)
+ 2. IQ SOURCE ──► 3. SPLIT ──► 3. DECODER┤
+ file replay        │          (readsb)  └──► 5. DATABASE (normalized PostgreSQL)
+ or live Pluto+     └──► raw IQ to disk           6. ...running 24/7, many receivers
 ```
 
-Phase 1 freezes the shared contracts and builds stage 1 (ingest). Phase 2 is stage 2 (inject and track). Phase 3 is stages 3 and 4 (plugin host and scoring), checked by dumb baselines. Phase 4 fills the method library with published detectors and runs the comparison that picks the live default. Phase 5 is the live track: a fake dump1090 feed, a relay, and the existing Cesium globe colored by the selected method, with alerts and reasons. It needs only the Phase 1 contracts to start, so it can run alongside Phases 2-4 using mock verdicts. Phase 6 joins the two tracks so a stored run replays on the globe with an answer-key overlay that matches the batch report. Raw-frame injection and the CPR method are v2, pulled in as soon as a raw Beast capture is available.
+Phase 1 (done) gave us one common message format and readers for the decoder's output formats.
+Phase 2 builds the IQ source: a recorded file played back at real speed, behaving like a live
+radio. Phase 3 puts an off-the-shelf decoder (readsb) behind it and splits the IQ stream so raw
+samples are also saved. Phase 4 puts the decoded aircraft on Group 5's globe; at the end of Phase 4
+the professor's first goal is met (recorded IQ replayed live on the globe). Phase 5 designs the
+normalized database and loads recorded data into it. Phase 6 writes to the database live, in
+parallel with the globe, and makes the whole thing run all day with several receivers.
+
+The professor's priority order (2026-12-10) is (1) IQ → decoder → globe, (2) stream splitting,
+(3) database. Splitting is small enough to sit in Phase 3 next to the decoder, so the order of
+phases matches his. The database is the main contribution and gets two phases.
+
+Spoofing work is parked in `SpoofingTestSuite/` (its old roadmap is
+`SpoofingTestSuite/planning/ROADMAP.md`). It comes back as v2 analysis (ANA-02) once real traffic
+is in the database.
 
 ## Phases
 
-**Phase Numbering:**
-- Integer phases (1, 2, 3): Planned milestone work
-- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
-
-Decimal phases appear between their surrounding integers in numeric order.
-
-- [x] **Phase 1: Contracts and Ingest** - Suite stage 1: canonical recording format, manifests, and the versioned plugin and verdict contracts everything else builds on
-- [x] **Phase 2: Spoof Injection and Answer Key** - Suite stage 2: seeded, byte-reproducible spoof injection with every change tracked, grouped into dev/test suites
-- [ ] **Phase 3: Plug-In Runner and Scoring** - Suite stages 3 and 4: deterministic CLI runner, isolated plugin host, fair shared alert policy, and the score report verified by baselines
-- [ ] **Phase 4: Published Method Library and Comparison** - Published methods (Kalman, duplicate-ICAO, NIC/NACp, RSSI, ensemble) as cited plugin configs, a leaderboard, and a written rule that picks the live default
-- [ ] **Phase 5: Live Pipeline and Globe** - Fake dump1090 feed to relay to Cesium globe, colored by the selected method's trust, with alerts and per-aircraft reasons
-- [ ] **Phase 6: Replay and Run Viewer** - Replay stored runs on the globe with play/pause/seek and a ground-truth overlay that matches the batch report
+- [x] **Phase 1: Contracts and Ingest** - Common message format, manifests, and readers for Beast, SBS and aircraft.json (the decoder's output formats)
+- [ ] **Phase 2: IQ Replay Source** - Play a recorded IQ file at real speed to a pipe or socket so it looks like a live SDR; read a live Pluto+ by config
+- [ ] **Phase 3: Decoder and Stream Splitting** - readsb decodes the IQ stream; raw IQ is saved to disk at the same time; optional second decoder merged
+- [ ] **Phase 4: Live Globe (Group 5)** - Group 5's globe copied in with credit and fed by the decoder in real time
+- [ ] **Phase 5: Normalized Database** - PostgreSQL schema, migrations, batch loader and example queries
+- [ ] **Phase 6: Live Database Writer and 24/7 Operation** - Decoder output written to the database in parallel with the globe; reconnects, many receivers, partitions, health
 
 ## Execution Notes
 
-**Two tracks, one join.**
-- Test-suite track: 1 → 2 → 3 → 4 (critical path).
-- Live track: 1 → 5. After Phase 1 freezes the contracts, Phase 5 can start in parallel with Phases 2-4 using mock verdicts that validate against the verdict schema. Its last plan (wiring real detectors through the plugin host) waits for Phase 3.
-- Join: Phase 6 needs run directories from Phase 3 and the globe from Phase 5, and is most meaningful once Phase 4's detectors exist.
-- Within the test-suite track, the plugin host and runner core in Phase 3 only need Phase 1 and may start alongside Phase 2, using a small handmade labeled fixture until the real suites land.
-
-**Phase 1 skeleton work not tied to a requirement** (from research): uv project, CI import rules that keep detectors blind to recordings and labels, WebSocket verdict-envelope doc, and moving `group_10_project-main/cesium_app` to `web/` (the folder was renamed from `legacy/` in Phase 1). The `web/` move needs user confirmation before it happens.
-
-**Research flags for plan-phase:**
-- Phase 2: attacker model and tiers, grace window for detection credit, duplicate-ICAO credit rules, false-positive denominator (aircraft-hours).
-- Phase 3: sign-off on the metric definitions above before the evaluator is frozen.
-- Phase 4: verify each paper (read the full text, not search snippets) before freezing its plugin; decide the selection rule; duplicate-ICAO track splitting, RSSI baseline fit (first check that RSSI correlates with range on real data), Kalman maneuver handling.
-- Phase 5: run a 1000-aircraft Cesium load test early. Do not copy the latent `coneEntity` bug in legacy `app.js`.
-
-**Deferred to v2** (not in any phase): RAW-01, RAW-02 (raw Mode S frames and the CPR reasonableness-test method; pull into v1 as an inserted phase once a raw Beast capture arrives, and the professor reportedly has some), EVX-01..03 (EVX-03 is a published LSTM method), VZX-01.
+- **Order.** 1 → 2 → 3 → 4 is the path to the professor's first goal. Phase 5 needs only Phase 1
+  (it loads recordings and Beast captures), so it can start in parallel with Phases 2-4 if the team
+  wants to split up. Phase 6 needs Phases 3 and 5.
+- **Group 5's code.** Matthew approved copying it into the repo with credit (2026-12-10). It is
+  only on Matthew's Mac (`~/Downloads/group-05-adsb-before-us`), so the first task of Phase 4 copies
+  it from his machine into `web/`. Before committing, list every `.glb` model's origin and license;
+  any model whose license does not allow redistribution is left out of the repo and fetched by a
+  setup script instead (or replaced by a free model).
+- **Inputs we still need from the professor:** his recorded IQ file (13 minutes, Pluto+ near
+  Willis Tower: exact format, sample rate, centre frequency), the Pluto+ host/port and sample type
+  string for live use, whether the receivers have one or two antennas each, the link he meant by
+  "readsb-dsp" (we could not find a project by that name on 2026-12-10), and his own pipeline code.
+- **Reused planning work.** The IQ revision of the old Phase 5 plan (PR #3 and the draft in the
+  project files, `phase5-iq-draft/`) already researched the IQ formats, readsb, the Pluto+ and a
+  working spike. Its findings are summarised in `.planning/research/PIPELINE.md`; its plan files
+  were written against Group 10's globe and are superseded by Phases 2-4 here.
 
 ## Phase Details
 
 ### Phase 1: Contracts and Ingest
-**Goal**: The suite can ingest standard ADS-B data into one canonical format, and the plugin and verdict contracts are frozen, so the test-suite track and the live track can be built independently against them.
-**In plain words**: Turn every kind of ADS-B data we might get into one common format, and agree on exactly what a detection algorithm receives and what it must answer.
-**Depends on**: Nothing (first phase)
-**Requirements**: DATA-01, DATA-02, DATA-03, PLUG-01, PLUG-02
-**Success Criteria** (what must be TRUE):
-  1. Developer can run a convert command on legacy `test.txt` and on Beast and SBS captures (fixture captures until a real one exists) and get canonical per-message JSONL with event timestamps.
-  2. Every converted recording has a manifest recording source, sha256, receiver location if known, synthetic flag, and counts, and the `test.txt` conversion is flagged synthetic-time because the source has no timestamps.
-  3. Developer can write a minimal detector as a Python class implementing the versioned plugin Protocol (name, required capabilities, update on observation, reset) and the type checker accepts it.
-  4. A detector's return value (score 0..1, status of ok/warming/not applicable/error, coded reasons with evidence) has a published schema, and a mock verdict stream validating against it exists so the live track can start without real detectors.
+**Goal**: Every kind of decoded ADS-B data we might get turns into one common format with a manifest.
+**In plain words**: Read the decoder's output (Beast, SBS, aircraft.json) into one tidy format. This is what the database loader builds on.
+**Depends on**: Nothing
+**Requirements**: DATA-01, DATA-02, DATA-03
+**Status**: Complete (PR #2, merged 2026-12-10). Its detector plugin and verdict contract (PLUG-01, PLUG-02) moved to `SpoofingTestSuite/` on 2026-12-10; the plan files in `phases/01-contracts-and-ingest/` are kept as written.
 **Plans**: 4 plans
-- [x] 01-01-PLAN.md — Rename `legacy/` to `group_10_project-main/` (step 1, per Matthew), Python package skeleton, layer rules, CI
-- [x] 01-02-PLAN.md — Canonical observation, capability enum, recording manifest, deterministic JSONL I/O, JSON Schemas
-- [x] 01-03-PLAN.md — Converters for test.txt (inferred time), Beast and SBS captures; `adsbt convert`; fixtures
-- [x] 01-04-PLAN.md — Detector Protocol and verdict contract, mypy-checked example, mock verdict stream, WebSocket envelope doc
+- [x] 01-01-PLAN.md — Package skeleton, layer rules, CI
+- [x] 01-02-PLAN.md — Canonical observation, recording manifest, deterministic JSONL I/O, JSON Schemas
+- [x] 01-03-PLAN.md — Converters for test.txt, Beast and SBS captures; `adsbt convert`; fixtures
+- [x] 01-04-PLAN.md — Detector contract and mock verdicts (now in `SpoofingTestSuite/`)
 
-### Phase 2: Spoof Injection and Answer Key
-**Goal**: Developers can inject spoofs into recordings while tracking every injected or changed message as an answer key, reproducibly, and group the results into named suites with dev/test splits, clean runs, and hard negatives.
-**In plain words**: Add fake aircraft and fake changes to real data, and write down exactly what we faked so we can grade detectors later.
-**Depends on**: Phase 1
-**Requirements**: SCEN-01, SCEN-02, SCEN-03, SCEN-04, SCEN-05, SCEN-06, SCEN-07, SCEN-08, SCEN-09
+### Phase 2: IQ Replay Source
+**Goal**: A recorded IQ file can be played into the pipeline exactly as a live SDR would deliver it, and a live Pluto+ can take its place by changing config.
+**In plain words**: Build the "mock radio": play the professor's recording back at real speed so everything after it behaves as if the radio were live.
+**Depends on**: Phase 1 (manifest conventions)
+**Requirements**: IQ-01, IQ-02, IQ-03, IQ-04, IQ-05
 **Success Criteria** (what must be TRUE):
-  1. Generating a scenario twice from the same recording, attack spec, and seed produces byte-identical output, and a different seed produces different output.
-  2. Developer can generate each attack type (ghost aircraft, altered path, replayed track, duplicate ICAO, gradual drift) from an attack spec, with magnitude configurable.
-  3. Every scenario writes sidecar ground truth with per-message labels and per-attack intervals (onset, type, magnitude, attacker tier).
-  4. Injected messages carry field statistics transplanted from real aircraft and RSSI set by an attacker RF model independent of claimed position, and a leakage probe test fails the build if injected messages can be separated from real ones by simple field statistics.
-  5. Developer can build a named suite with a dev/test split, clean scenarios, and hard negatives (normal maneuvers and dropouts that must not alert).
-**Plans**: 5 plans
-- [x] 02-01-PLAN.md — Answer-key and scenario contracts, attack spec format with required citations, geo/RNG helpers, import rules (wave 1)
-- [x] 02-02-PLAN.md — Traffic model: field profile from Group 10's test.txt, trajectories, CPR quantizer, RF model, emitter, `adsbt synth` with hard-negative events (wave 2)
-- [x] 02-03-PLAN.md — Injector engine and answer-key writer; ghost, altered path, gradual drift attacks (wave 3)
-- [x] 02-04-PLAN.md — Replay and duplicate-ICAO attacks; RF independence test; attack catalog doc (wave 4)
-- [x] 02-05-PLAN.md — Suites with dev/test split, clean and hard negatives; leakage probe gate in CI; source full-text check (wave 5)
-
-### Phase 3: Plug-In Runner and Scoring
-**Goal**: Developers can plug any detector into a run over a suite, deterministically, and get a fair score report against the answer key, with baseline detectors proving the scorer measures correctly.
-**In plain words**: Run an algorithm over the faked data and grade it: how many fakes it caught, how many real planes it wrongly flagged, and how quickly it noticed.
-**Depends on**: Phase 2 (suites to evaluate; the host and runner core need only Phase 1)
-**Requirements**: PLUG-03, PLUG-04, PLUG-05, EVAL-01, EVAL-02, EVAL-03, EVAL-04, EVAL-05, EVAL-06, EVAL-07, EVAL-08, EVAL-09
-**Success Criteria** (what must be TRUE):
-  1. From the CLI, developer runs one or more detectors, loaded by entry point or by `path/to/file.py:Class`, over a suite and gets a run directory containing all outputs, including a per-observation verdict log that replay can later reuse.
-  2. A detector that crashes is isolated and reported while the run continues for the other detectors and aircraft, and tests prove detectors cannot see ground-truth labels or wall-clock time.
-  3. The report shows, per detector and per attack type, detection rate, false alarms per aircraft-hour, precision/F1 with confidence intervals, time-to-detect from attack onset, ROC/PR curves, and a detector by attack-type coverage matrix that marks "not evaluable" cells.
-  4. Developer can compare multiple detectors side by side on the same suite, and every detector is judged through the same shared alert policy (threshold plus hysteresis).
-  5. The built-in `always_trust` baseline scores 0% detection, the `random` baseline lands near chance, and rerunning the same suite with the same detectors reproduces identical metrics (golden regression test).
+  1. `adsbt iq replay FILE --speed 1` streams the file to stdout, a FIFO or a TCP port at its sample rate, and over a 60 s test the samples sent stay within 1% of the target rate; `--speed 4` runs four times faster.
+  2. A client connecting to `adsbt iq serve` receives the same bytes as the file, from the moment it connects, like a networked radio.
+  3. `adsbt iq inspect FILE` reports format, rate, centre frequency, duration and level, and `adsbt iq convert` turns the common formats into the decoder's input format with a manifest (source, sha256, format, rate, frequency).
+  4. A synthetic IQ file of known messages (`adsbt iq synth`) exists and is used by the tests.
+  5. A config file chooses the source (`file`, `tcp`, or `pluto`), and the live Pluto+ path is written and unit-tested against a fake server; the real-hardware check waits for the professor's connection details.
 **Plans**: TBD
+**Research**: `.planning/research/PIPELINE.md` sections 1-3
 
-### Phase 4: Published Method Library and Comparison
-**Goal**: Published detection methods run through the suite as cited plugin configs, they are compared side by side, and a written rule picks the method that drives the live globe. A new method author can follow a guide and testkit to add another.
-**In plain words**: Re-implement detection methods from papers, grade them all on the same test, and pick the best one for the live map.
-**Depends on**: Phase 3
-**Requirements**: METH-01, METH-02, METH-03, DET-01, DET-02, DET-03, DET-04, DET-05, PLUG-06, SEL-01, SEL-02, SEL-03, SEL-04
+### Phase 3: Decoder and Stream Splitting
+**Goal**: An off-the-shelf decoder turns the IQ stream into aircraft messages, and the raw IQ is saved to disk at the same time without slowing the decoder.
+**In plain words**: Plug in readsb to turn radio samples into messages, and keep a copy of the raw samples while it runs.
+**Depends on**: Phase 2
+**Requirements**: DEC-01, DEC-02, DEC-03, DEC-04, SPLIT-01, SPLIT-02, SPLIT-03
 **Success Criteria** (what must be TRUE):
-  1. Every implemented method has a config file with its citation, a plain-language summary, the paper's reported results, and a list of adaptations, and the method catalog also lists considered-but-excluded methods with the reason.
-  2. The Kalman plausibility method flags injected path and drift attacks while staying quiet on normal maneuvers and stale positions in the clean and hard-negative scenarios; the duplicate-ICAO method flags masquerade scenarios using multi-evidence rules; the NIC/NACp method flags inconsistent integrity fields.
-  3. The RSSI-vs-distance method fits its baseline on clean dev data only, is scored on the held-out test suite, and reports not applicable where RSSI is absent.
-  4. One command runs every method config on the same suite and produces a leaderboard, with the ensemble shown next to each single method and the coverage matrix honestly showing attack types no method catches.
-  5. The selection rule, written before the final run, picks a winner automatically, records it in `live.toml` with the justifying run id, and re-running reproduces the same ranking.
-  6. A developer can follow the authoring guide and testkit to add a new published method and validate it without touching framework internals.
+  1. A script builds readsb from a pinned commit (the same script runs in CI), and `adsbt pipeline up` starts replay → readsb with Beast on 30005, SBS on 30003 and aircraft.json in a known folder.
+  2. In CI, synthetic IQ goes through readsb and every expected message comes out on the Beast port (read by Phase 1's `BeastReader`).
+  3. With splitting on, raw IQ is written to disk through `mbuffer` while readsb decodes; throttling the disk on purpose does not drop decoder input, and the saved file replays to the same messages.
+  4. Switching the decoder to dump1090-fa is a config change, and the docs say how to install it.
+  5. (Optional) Two decoders on the same IQ feed a readsb in network-only mode, which merges them into one Beast stream.
 **Plans**: TBD
+**Research**: `.planning/research/PIPELINE.md` sections 3-5
 
-### Phase 5: Live Pipeline and Globe
-**Goal**: The user can watch a dump1090-style feed (fake now, the professor's receiver later) flow through the winning method (or any other they pick) onto the Cesium globe, with aircraft colored by trust and alerts that explain themselves.
-**In plain words**: Show the chosen detector working live on the 3D map.
-**Depends on**: Phase 1 to start (build against mock verdicts); Phase 3 for wiring real detectors through the plugin host; Phase 4 for the selected default (`live.toml`)
-**Requirements**: LIVE-01, LIVE-02, LIVE-03, LIVE-04, VIZ-01, VIZ-02, VIZ-03, VIZ-04, VIZ-05
+### Phase 4: Live Globe (Group 5)
+**Goal**: The user watches aircraft decoded from IQ appear and move on Group 5's 3D globe in real time, from a replayed file now and from a live Pluto+ later.
+**In plain words**: Replace Group 5's random planes with the real decoded aircraft. When this phase ends, the professor's first goal is met.
+**Depends on**: Phase 3; Matthew's machine for the one-time copy of Group 5's code
+**Requirements**: VIZ-01, VIZ-02, VIZ-03, VIZ-04, VIZ-05
 **Success Criteria** (what must be TRUE):
-  1. A fake TCP feed server replays a recording or scenario on dump1090's Beast (30005) and SBS (30003) ports with the original timing, and the relay ingests either one, runs the selected detectors, and streams results over WebSocket to the globe.
-  2. The globe starts on the method chosen in `live.toml`, the user can switch to any other method's output, and aircraft show as discrete trust bands with grey for unknown or insufficient data.
-  3. Two aircraft sharing one ICAO address in a duplicate-ICAO scenario appear as two separate globe entities.
-  4. The alerts panel lists flagged aircraft with the detector's reasons, and clicking an aircraft shows its per-detector scores and reasons.
-  5. A detector that needs a capability the feed lacks (such as RSSI on SBS) shows as not applicable instead of scoring, and pointing the relay at the professor's receiver is a config change only.
+  1. `web/` contains Group 5's app with a CREDITS.md entry naming Kaan Yigit, Jonathan Wang, Maison Wu and Bartu Koksal, a header on every copied or derived file, and a model license table; models we may not redistribute are not committed.
+  2. With the pipeline running on the professor's recording, the globe shows its aircraft within about 2 s of the decoder seeing them, updating once a second, with 3D models chosen from the aircraft type.
+  3. The collision panel shows correct units, and the fixes are listed in `web/README.md`.
+  4. The page works without a Cesium Ion token (offline imagery), and a headless browser test in CI loads it, receives aircraft from a fixture aircraft.json, and checks they appear.
 **Plans**: TBD
 **UI hint**: yes
+**Research**: `.planning/research/PIPELINE.md` section 6
 
-### Phase 6: Replay and Run Viewer
-**Goal**: The user can scrub any stored run or scenario on the globe, see where detectors were right or wrong against the answer key, and trust that the globe agrees with the batch report.
-**In plain words**: Play back a graded test on the map and see each catch, miss, and false alarm.
-**Depends on**: Phase 3 (run directories and verdict log), Phase 5 (globe); most useful after Phase 4
-**Requirements**: REPL-01, REPL-02, REPL-03
+### Phase 5: Normalized Database
+**Goal**: Decoded ADS-B data from any receiver, antenna and decoder is stored in a normalized PostgreSQL schema that can be queried and grows cleanly.
+**In plain words**: Design the database and fill it from recordings. Each thing (a receiver, an antenna, an aircraft, a callsign) is stored once, and the millions of messages point at it.
+**Depends on**: Phase 1 (can run in parallel with Phases 2-4)
+**Requirements**: DB-01, DB-02, DB-03, DB-04, DB-06, DB-07
 **Success Criteria** (what must be TRUE):
-  1. The user can load a stored run or scenario on the globe and control it with play, pause, and seek.
-  2. In replay, the user can toggle a ground-truth overlay that marks true positives, false positives, and misses, and the overlay is not available in live mode.
-  3. A parity test confirms that what the globe shows in replay (alerts and trust states) matches what the batch report measured for the same run.
+  1. Migrations create the schema in an empty PostgreSQL database, and `docs/database.md` shows a diagram and explains every table in plain words.
+  2. `adsbt db load RECORDING` (canonical recording) and `adsbt db load --beast CAPTURE` fill the database; loading the same input twice adds nothing.
+  3. A test loads the same frames as heard by two antennas and finds one message row with two reception rows.
+  4. The example queries in `docs/database.md` run in tests on a small fixture and return the expected answers.
+  5. CI runs the database tests against a real PostgreSQL server.
 **Plans**: TBD
-**UI hint**: yes
+**Research**: `.planning/research/PIPELINE.md` section 7; schema design is the main open decision (sign-off by Matthew before the migration is frozen)
+
+### Phase 6: Live Database Writer and 24/7 Operation
+**Goal**: While the globe shows live traffic, every decoded message is also written to the database, continuously, from several receivers, with nothing lost across restarts.
+**In plain words**: Turn on recording-to-database during live display and make it safe to leave running all day.
+**Depends on**: Phase 3 (live decoder output) and Phase 5 (schema and loader)
+**Requirements**: DB-05, OPS-01, OPS-02, OPS-03, OPS-04
+**Success Criteria** (what must be TRUE):
+  1. With the pipeline running, the globe and `adsbt db write --beast HOST:30005` run at the same time; stopping the database for a minute does not affect the globe, and the writer catches up afterwards from its buffer (or records the gap).
+  2. Killing and restarting the writer or readsb leaves no duplicates and a recorded gap at most as long as the outage.
+  3. Two receivers (two replayed files under different receiver ids) write into one database at once and their data stays separate and comparable.
+  4. Message tables are partitioned by day and a retention setting removes old partitions in a test.
+  5. A status command or page shows messages per second per receiver, decoder up/down, database lag and dropped samples.
+  6. A soak test runs the replayed recording in a loop for at least an hour without memory growth or errors.
+**Plans**: TBD
 
 ## Progress
 
-**Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6. Phase 5 may run in parallel with Phases 2-4 once Phase 1 is complete (see Execution Notes).
-
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Contracts and Ingest | 4/4 | Complete (in review) | 2026-12-10 |
-| 2. Spoof Injection and Answer Key | 5/5 | Implemented (PR review) | 2026-12-10 |
-| 3. Plug-In Runner and Scoring | 0/TBD | Not started | - |
-| 4. Published Method Library and Comparison | 0/TBD | Not started | - |
-| 5. Live Pipeline and Globe | 0/TBD | Not started | - |
-| 6. Replay and Run Viewer | 0/TBD | Not started | - |
+| 1. Contracts and Ingest | 4/4 | Complete | 2026-12-10 |
+| 2. IQ Replay Source | 0/TBD | Not started | - |
+| 3. Decoder and Stream Splitting | 0/TBD | Not started | - |
+| 4. Live Globe (Group 5) | 0/TBD | Not started | - |
+| 5. Normalized Database | 0/TBD | Not started | - |
+| 6. Live Database Writer and 24/7 Operation | 0/TBD | Not started | - |
+
+Parked (not in this roadmap): the spoofing test suite, whose Phase 2 (spoof injection and answer
+key) was completed on 2026-12-10 and lives in `SpoofingTestSuite/`.

@@ -1,0 +1,111 @@
+[project]
+name = "spoof-suite"
+version = "0.1.0"
+description = "Parked ADS-B spoofing test suite: simulator, spoof injector, answer key, detector contract (UIUC Group 11)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "GPL-3.0-or-later"  # via adsb-trust -> pyModeS (GPL-3.0)
+dependencies = [
+    "adsb-trust",
+    "pydantic==2.14.4",
+    "numpy==2.5.5",
+    "typer==0.29.3",
+]
+
+[project.optional-dependencies]
+# Leakage probe (Phase 2) and, later, ROC/PR curves.
+eval = ["scikit-learn==1.10.0"]
+
+[project.scripts]
+spoofsuite = "spoof_suite.cli:app"
+
+[tool.uv.sources]
+adsb-trust = { path = "../../backend", editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "hypothesis==6.170.40",
+    "mypy==2.4.1",
+    "ruff==0.17.7",
+    "import-linter==2.17",
+    "scikit-learn==1.10.0",
+]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spoof_suite"]
+artifacts = ["src/spoof_suite/sources.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+pythonpath = ["tests"]
+markers = ["slow: runs external tools such as mypy in a subprocess"]
+
+[tool.coverage.run]
+source = ["spoof_suite"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["spoof_suite", "adsb_trust"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["spoof_suite.verdict", "spoof_suite.plugin_api.*"]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["pyModeS", "pyModeS.*", "sklearn", "sklearn.*"]
+ignore_missing_imports = true
+
+[tool.importlinter]
+root_package = "spoof_suite"
+
+[[tool.importlinter.contracts]]
+name = "plugin_api depends only on the verdict contract"
+type = "forbidden"
+source_modules = ["spoof_suite.plugin_api"]
+forbidden_modules = ["spoof_suite.cli", "spoof_suite.labels", "spoof_suite.injector", "spoof_suite.sim", "spoof_suite.scenarios", "spoof_suite.schema_files"]
+
+[[tool.importlinter.contracts]]
+name = "verdict contract never sees the answer key or the generators"
+type = "forbidden"
+source_modules = ["spoof_suite.verdict"]
+forbidden_modules = ["spoof_suite.plugin_api", "spoof_suite.labels", "spoof_suite.injector", "spoof_suite.sim", "spoof_suite.scenarios", "spoof_suite.schema_files", "spoof_suite.cli"]
+
+[[tool.importlinter.contracts]]
+name = "answer-key models depend only on core, sources and rng"
+type = "forbidden"
+source_modules = ["spoof_suite.labels"]
+forbidden_modules = ["spoof_suite.plugin_api", "spoof_suite.injector", "spoof_suite.sim", "spoof_suite.scenarios", "spoof_suite.cli"]
+
+[[tool.importlinter.contracts]]
+name = "simulator does not import the injector, suites or detectors"
+type = "forbidden"
+source_modules = ["spoof_suite.sim"]
+forbidden_modules = ["spoof_suite.injector", "spoof_suite.scenarios", "spoof_suite.plugin_api", "spoof_suite.cli"]
+
+[[tool.importlinter.contracts]]
+name = "injector does not import suites, detectors or the CLI"
+type = "forbidden"
+source_modules = ["spoof_suite.injector"]
+forbidden_modules = ["spoof_suite.scenarios", "spoof_suite.plugin_api", "spoof_suite.cli"]

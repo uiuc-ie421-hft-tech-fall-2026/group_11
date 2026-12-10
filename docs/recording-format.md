@@ -7,9 +7,10 @@ A **recording** is a folder with two files:
 | `obs.jsonl` (or `obs.jsonl.gz`) | One line per observation: one ADS-B message, or one aircraft.json record. |
 | `manifest.json` | A label for the whole recording: where it came from, how its times were obtained, and what it can and cannot support. |
 
-Every kind of input (the Hesperus `test.txt`, dump1090 SBS text, dump1090 Beast binary) is
-converted into this one shape with `adsbt convert`, so the spoof injector, the detectors and
-the live view only ever deal with one format. The JSON Schemas are in `docs/schema/`
+Every kind of input (the Hesperus `test.txt`, and the SBS text and Beast binary that decoders
+such as readsb and dump1090 serve) is converted into this one shape with `adsbt convert`, so
+the database loader (and the parked spoofing suite in `SpoofingTestSuite/`) only ever deal with
+one format. The JSON Schemas are in `docs/schema/`
 (generated from the code with `adsbt schema export`; CI fails if they drift).
 
 ## Observation fields

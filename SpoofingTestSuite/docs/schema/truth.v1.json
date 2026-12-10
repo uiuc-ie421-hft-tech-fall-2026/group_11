@@ -1,0 +1,243 @@
+{
+  "$defs": {
+    "AttackTruth": {
+      "additionalProperties": false,
+      "description": "One attack: when, what, how strong, and where it comes from.",
+      "properties": {
+        "attack_id": {
+          "title": "Attack Id",
+          "type": "string"
+        },
+        "cite": {
+          "$ref": "#/$defs/Cite"
+        },
+        "icao": {
+          "description": "ICAO the spoofed messages carry",
+          "title": "Icao",
+          "type": "string"
+        },
+        "magnitude": {
+          "$ref": "#/$defs/Magnitude"
+        },
+        "n_messages": {
+          "minimum": 0,
+          "title": "N Messages",
+          "type": "integer"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "passes_speed_gate": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Would dump1090's position speed check let it through?",
+          "title": "Passes Speed Gate"
+        },
+        "rf_model": {
+          "title": "Rf Model",
+          "type": "string"
+        },
+        "t_end": {
+          "title": "T End",
+          "type": "number"
+        },
+        "t_onset": {
+          "title": "T Onset",
+          "type": "number"
+        },
+        "target_icao": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Real aircraft attacked, if any",
+          "title": "Target Icao"
+        },
+        "tier": {
+          "enum": [
+            "T0",
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "title": "Tier",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "ghost",
+            "path_shift",
+            "replay",
+            "dup_icao",
+            "drift"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attack_id",
+        "type",
+        "tier",
+        "icao",
+        "t_onset",
+        "t_end",
+        "magnitude",
+        "rf_model",
+        "params",
+        "cite",
+        "n_messages"
+      ],
+      "title": "AttackTruth",
+      "type": "object"
+    },
+    "BenignEvent": {
+      "additionalProperties": false,
+      "description": "A normal thing that may fool detectors (hard negative). Never labeled as spoof.",
+      "properties": {
+        "icao": {
+          "title": "Icao",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "removed": {
+          "default": 0,
+          "description": "Messages removed (dropouts)",
+          "minimum": 0,
+          "title": "Removed",
+          "type": "integer"
+        },
+        "t_end": {
+          "title": "T End",
+          "type": "number"
+        },
+        "t_start": {
+          "title": "T Start",
+          "type": "number"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "icao",
+        "t_start",
+        "t_end"
+      ],
+      "title": "BenignEvent",
+      "type": "object"
+    },
+    "Cite": {
+      "additionalProperties": false,
+      "description": "Where an attack comes from: source keys from sources.toml plus an optional note.",
+      "properties": {
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sources"
+      ],
+      "title": "Cite",
+      "type": "object"
+    },
+    "Magnitude": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "unit"
+      ],
+      "title": "Magnitude",
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/mguerra5/group-11-adsb-spoofing/SpoofingTestSuite/docs/schema/truth.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attacks": {
+      "items": {
+        "$ref": "#/$defs/AttackTruth"
+      },
+      "title": "Attacks",
+      "type": "array"
+    },
+    "benign_events": {
+      "items": {
+        "$ref": "#/$defs/BenignEvent"
+      },
+      "title": "Benign Events",
+      "type": "array"
+    },
+    "exposure": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Legit aircraft-seconds per ICAO (gaps over 60 s not counted)",
+      "title": "Exposure",
+      "type": "object"
+    },
+    "scenario": {
+      "title": "Scenario",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scenario",
+    "attacks",
+    "benign_events",
+    "exposure"
+  ],
+  "title": "Truth",
+  "type": "object"
+}
