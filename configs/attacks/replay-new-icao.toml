@@ -1,0 +1,10 @@
+# Replay a 2-minute segment 5 minutes later under a new address, moved 20 km.
+type = "replay"
+tier = "T2"
+mode = "new_icao"
+delay_s = 300.0
+segment_s = 120.0
+offset_km = 20.0
+
+[cite]
+sources = ["S2", "S9"]

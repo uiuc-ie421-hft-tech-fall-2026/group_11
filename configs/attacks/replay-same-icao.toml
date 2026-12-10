@@ -1,0 +1,9 @@
+# Replay an aircraft's own 2-minute segment after it has gone (verbatim path).
+type = "replay"
+tier = "T1"
+mode = "same_icao"
+delay_s = 300.0
+segment_s = 120.0
+
+[cite]
+sources = ["S2", "S9"]

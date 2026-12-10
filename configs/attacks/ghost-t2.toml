@@ -1,0 +1,9 @@
+# Three ghost aircraft with field values drawn from real traffic (tier T2).
+type = "ghost"
+tier = "T2"
+count = 3
+onset_fraction = 0.3
+
+[cite]
+sources = ["S1", "S2", "S3", "S4"]
+note = "Ghost aircraft injection as demonstrated by Costin and Francillon (S3) and Schafer et al. (S1)."

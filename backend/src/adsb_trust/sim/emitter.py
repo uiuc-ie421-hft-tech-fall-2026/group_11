@@ -207,6 +207,7 @@ def emit(
             if rssi is not None:
                 d["rssi_dbfs"] = rssi
             out.append(_obs(ts, icao, "snapshot", host, _filter(d, "snapshot", host, rng)))
+        out.sort(key=lambda o: o.t)
         return out
 
     for kind, lo, hi in SCHEDULE:

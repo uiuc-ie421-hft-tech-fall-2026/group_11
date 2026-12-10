@@ -281,3 +281,35 @@ def synth_cmd(
 
     m = write_synth(config, seed, out, gz=gzip)
     _report(out, m.counts.observations, m.counts.aircraft, {})
+
+
+@app.command("inject")
+def inject_cmd(
+    recording: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
+    out: OutOpt,
+    spec: Annotated[list[Path], typer.Option("--spec", help="Attack spec TOML (repeatable)")] = [],  # noqa: B006
+    seed: Annotated[int, typer.Option(help="Random seed")] = 0,
+    name: NameOpt = None,
+    profile: Annotated[
+        Path | None, typer.Option(help="Field profile JSON (default: measure)")
+    ] = None,
+    split: Annotated[str, typer.Option(help="dev, test or none")] = "none",
+    tag: Annotated[list[str], typer.Option("--tag", help="Scenario tag (repeatable)")] = [],  # noqa: B006
+    gzip: GzOpt = False,
+) -> None:
+    """Inject spoofs into a recording and write the scenario plus its answer key."""
+    from adsb_trust.injector.engine import InjectionError, inject
+    from adsb_trust.injector.specs import load_spec
+
+    try:
+        specs = [load_spec(p) for p in spec]
+        m = inject(
+            recording, specs, seed, out, name=name, profile=profile, split=split, tags=tag, gz=gzip
+        )
+    except (InjectionError, ValueError) as e:
+        typer.echo(f"error: {e}", err=True)
+        raise typer.Exit(1) from e
+    typer.echo(
+        f"wrote {out}: {m.counts['observations']} observations, {m.counts['attacks']} attacks, "
+        f"{m.counts['injected']} injected and {m.counts['modified']} modified messages"
+    )

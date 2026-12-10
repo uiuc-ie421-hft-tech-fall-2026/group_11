@@ -1,0 +1,10 @@
+# Altitude walks up 82 ft with every message, the value used by Ngamboe Mvogoe et al. (S5).
+type = "drift"
+tier = "T2"
+field = "altitude"
+rate = 82.0
+onset_fraction = 0.3
+
+[cite]
+sources = ["S5", "S4"]
+note = "Gradual attack magnitudes +82 ft, +1.9 kt, +1 deg per message from S5."
