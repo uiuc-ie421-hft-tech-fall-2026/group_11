@@ -14,7 +14,7 @@ def repo() -> Path:
 
 @pytest.fixture
 def test_txt() -> Path:
-    return REPO / "group_10_project-main" / "cesium_app" / "src" / "test.txt"
+    return REPO / "fixtures" / "hesperus" / "test.txt"
 
 
 @pytest.fixture

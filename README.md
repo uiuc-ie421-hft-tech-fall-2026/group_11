@@ -70,7 +70,7 @@ also write aircraft.json snapshots. All three convert into one format, which the
 
 ```bash
 # Group 10's real aircraft.json sample (no timestamps in the file, so time is inferred)
-uv run --project backend adsbt convert hesperus-json group_10_project-main/cesium_app/src/test.txt \
+uv run --project backend adsbt convert hesperus-json fixtures/hesperus/test.txt \
   --out data/recordings/hesperus_testtxt
 # wrote data/recordings/hesperus_testtxt: 1331 observations, 204 aircraft (skipped: stale_positions=311, stale_snapshots=726)
 
@@ -146,27 +146,6 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs all of the abov
 push, with readsb, dump1090-fa and mbuffer installed, so the end-to-end decoder tests run there
 too (locally they are skipped when the programs are missing). The parked spoofing suite in `SpoofingTestSuite/` is not in CI; run its tests by hand.
 
-### 5. Legacy globe demo (Group 10's Hesperus)
-
-Group 10's globe is no longer the target (Group 5's is, from Phase 4), but their demo still
-runs. It replays `test.txt` over a WebSocket. It needs internet access (Cesium loads from cesium.com) and a
-free [Cesium Ion](https://ion.cesium.com/) access token for terrain and the plane model.
-
-```bash
-cd group_10_project-main && npm ci                        # installs ws for the dummy server
-node cesium_app/src/dummy-dump1090-server.js              # terminal 1: ws://localhost:8080/ws
-
-cd group_10_project-main/cesium_app && npm ci             # terminal 2
-echo "VITE_API_KEY=<your Cesium Ion token>" > .env
-npm run dev                                               # open http://localhost:5173
-```
-
-What we checked: the dummy server starts and streams `{"topic":"aircraft",...}` messages
-from `test.txt`, and `npm run dev` serves the page. We could not check the rendered globe
-because our test machine cannot reach cesium.com, so try it on a laptop with internet.
-`npm run build` fails on this legacy code (top-level await with Vite's default build
-target), so use `npm run dev`. The folder is kept read-only as credited legacy.
-
 ## Repository layout
 
 | Path | What it is |
@@ -174,10 +153,9 @@ target), so use `npm run dev`. The folder is kept read-only as credited legacy.
 | `backend/` | Python package `adsb_trust` and the `adsbt` command line (common format, converters, IQ source; database loader to come) |
 | `configs/` | Receiver location, IQ source (`iq-source.toml`) |
 | `docs/` | IQ source, recording format, JSON Schemas |
-| `fixtures/` | Small committed inputs: converted `test.txt`, hand-made Beast/SBS captures |
+| `fixtures/` | Small committed inputs: Group 10's `test.txt` (MIT, in `fixtures/hesperus/`) and its converted form, hand-made Beast/SBS captures |
 | `data/` | Your local recordings, IQ files and runs (gitignored) |
 | `SpoofingTestSuite/` | Parked spoofing work: simulator, spoof injector, answer key, detector contract, old plan |
-| `group_10_project-main/` | Group 10's Hesperus project, unchanged (MIT) |
 | `.planning/` | Project plan, requirements, roadmap, research and per-phase plans |
 
 Coming: `web/` (Group 5's globe, Phase 4).
@@ -189,7 +167,7 @@ Coming: `web/` (Group 5's globe, Phase 4).
   will be copied into `web/` with credit in Phase 4.
 - **Group 10's Hesperus** (UIUC, Spring 2025; Derek Warner, Vani Ramesh, Sirihaasa Nallamothu,
   Swetha Yegappan; MIT license, (c) 2025 Derek Warner): the `test.txt` sample recording used by our
-  converter tests; their project is kept as is in [`group_10_project-main/`](group_10_project-main/).
+  converter tests, copied with its MIT license to [`fixtures/hesperus/`](fixtures/hesperus/). The rest of their project was removed on 2026-12-11.
 - Decoders: readsb (wiedehopf fork, GPL-3.0) and FlightAware dump1090-fa (GPL-2.0), run as
   separate programs. Formats: J. Sun, *The 1090 Megahertz Riddle*, 2nd ed., TU Delft OPEN
   Publishing, 2021 (https://mode-s.org/decode/); dump1090-fa `net_io.c` for Beast and SBS framing.
@@ -200,5 +178,5 @@ Everything else, with licenses and dates checked: [`CREDITS.md`](CREDITS.md). Ho
 
 ## License
 
-The backend is GPL-3.0-or-later because it depends on pyModeS (GPL-3.0). Group 10's code in
-`group_10_project-main/` stays under its own MIT license.
+The backend is GPL-3.0-or-later because it depends on pyModeS (GPL-3.0). Group 10's `test.txt` in
+`fixtures/hesperus/` stays under its own MIT license.

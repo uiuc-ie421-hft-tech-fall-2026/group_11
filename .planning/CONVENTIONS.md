@@ -11,7 +11,7 @@ reused from previous class groups is credited by name.
    globe (IE 421 Spring 2025; Kaan Yigit, Jonathan Wang, Maison Wu, Bartu Koksal), whose copied
    or derived files each carry a header naming Group 5 and the original file, and whose 3D
    models each have an origin and license entry; and Group 10's Hesperus
-   (`group_10_project-main/`, MIT, (c) 2025 Derek Warner; team Derek Warner, Vani Ramesh,
+   (`test.txt` in `fixtures/hesperus/`, MIT, (c) 2025 Derek Warner; team Derek Warner, Vani Ramesh,
    Sirihaasa Nallamothu, Swetha Yegappan).
 2. **Code.** A module that implements a published format, algorithm or method has a
    `Sources:` section in its docstring with author/title/URL (or repository and file). Tests

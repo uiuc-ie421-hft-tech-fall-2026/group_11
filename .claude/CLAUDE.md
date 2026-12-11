@@ -31,7 +31,7 @@ Key facts that are easy to get wrong:
 
 Full text: `.planning/CONVENTIONS.md`.
 
-- **Cite everything (Matthew, 2026-12-10).** Every algorithm, format, library choice, data set and external fact has a source. Work reused from previous class groups is credited by name in `CREDITS.md` and next to where it is used: Group 5 (Kaan Yigit, Jonathan Wang, Maison Wu, Bartu Koksal) supplies the target globe; Group 10's Hesperus (`group_10_project-main/`, MIT, (c) 2025 Derek Warner; team Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan) supplies `test.txt`. Modules implementing a published format or method carry a `Sources:` docstring section. New dependencies go in `CREDITS.md`.
+- **Cite everything (Matthew, 2026-12-10).** Every algorithm, format, library choice, data set and external fact has a source. Work reused from previous class groups is credited by name in `CREDITS.md` and next to where it is used: Group 5 (Kaan Yigit, Jonathan Wang, Maison Wu, Bartu Koksal) supplies the target globe; Group 10's Hesperus (only `test.txt` kept, in `fixtures/hesperus/`, MIT, (c) 2025 Derek Warner; team Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan) supplies `test.txt`. Modules implementing a published format or method carry a `Sources:` docstring section. New dependencies go in `CREDITS.md`.
 - Unit tests for every component; CI enforces >= 90% coverage.
 - Event time only, no wall clock in detectors/converters/manifests; reruns are byte-identical.
 - Unknown values are omitted, never zero-filled.

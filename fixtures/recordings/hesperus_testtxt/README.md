@@ -1,6 +1,6 @@
 # hesperus_testtxt
 
-Canonical recording converted from `group_10_project-main/cesium_app/src/test.txt`.
+Canonical recording converted from `fixtures/hesperus/test.txt`.
 
 **Credit:** the data was recorded by **Group 10's "Hesperus" project** (UIUC, Spring 2025;
 Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan; MIT license,
@@ -13,6 +13,6 @@ timestamps, so times are inferred (`manifest.json`: `time.kind = inferred`,
 Regenerate from `backend/`:
 
 ```bash
-uv run adsbt convert hesperus-json ../group_10_project-main/cesium_app/src/test.txt \
+uv run adsbt convert hesperus-json ../fixtures/hesperus/test.txt \
   --out ../fixtures/recordings/hesperus_testtxt
 ```

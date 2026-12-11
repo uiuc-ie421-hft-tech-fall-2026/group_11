@@ -111,8 +111,8 @@ receivers.
   folder has no license file and some `.glb` models come from the Fab marketplace with their own
   licenses. Matthew approved copying it into the repo with credit (2026-12-10). The code is only on
   Matthew's Mac (`~/Downloads/group-05-adsb-before-us`), so the copy is a step run from his machine.
-- **Group 10's Hesperus** (`group_10_project-main/`, MIT) stays as credited legacy: its `test.txt`
-  is our only real decoded sample and is used by Phase 1's converter tests.
+- **Group 10's Hesperus** (MIT): only its `test.txt` is kept, in `fixtures/hesperus/` with its
+  license; the rest of the project was removed on 2026-12-11 (Matthew). `test.txt` is our only real decoded sample and is used by Phase 1's converter tests.
 - **What Phase 1 already gives the database:** readsb's Beast output (port 30005) carries every
   frame with a signal level and a 12 MHz timestamp; `wire/beast.py` parses it and `ingest/beast.py`
   decodes it with pyModeS into canonical observations. That is the front half of the DB writer.

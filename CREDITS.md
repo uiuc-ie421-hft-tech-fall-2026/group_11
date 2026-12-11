@@ -22,10 +22,12 @@ copy lands, the code lives only on Matthew's machine and is not in this reposito
 
 ### Group 10, "Hesperus" (UIUC, Spring 2025)
 
-Folder: [`group_10_project-main/`](group_10_project-main/) (kept as a read-only copy; credited
-legacy since the 2026-12-10 refocus, when Group 5's globe became the target).
-License: MIT, Copyright (c) 2025 Derek Warner (`group_10_project-main/LICENSE`).
-Team, as listed in `group_10_project-main/README.md` and `final_report.md`:
+Only their sample data is kept: [`fixtures/hesperus/test.txt`](fixtures/hesperus/), with their
+license. The rest of their project (folder `group_10_project-main/`) was removed on 2026-12-11 at
+Matthew's request, since Group 5's globe is the target; it is in the git history at commit
+`190e4bc`.
+License: MIT, Copyright (c) 2025 Derek Warner ([`fixtures/hesperus/LICENSE`](fixtures/hesperus/LICENSE)).
+Team, as listed in their `README.md` and `final_report.md`:
 
 - **Derek Warner** (project lead): Julia backend (data fetching, validation, normalization,
   streaming), uncertainty and trajectory propagation.
@@ -40,8 +42,8 @@ What this project reuses from Hesperus:
 
 | What | Where it is used here |
 |------|-----------------------|
-| Sample data `cesium_app/src/test.txt` (aircraft.json records from their receiver) | Converted by `backend/src/adsb_trust/ingest/hesperus_json.py` into `fixtures/recordings/hesperus_testtxt/`; used by the converter tests and the parked spoofing suite. |
-| The Cesium/Vite globe (`cesium_app/`) | No longer the planned base (Group 5's globe replaced it on 2026-12-10). Kept for reference. |
+| Sample data `cesium_app/src/test.txt` (aircraft.json records from their receiver), now `fixtures/hesperus/test.txt` | Converted by `backend/src/adsb_trust/ingest/hesperus_json.py` into `fixtures/recordings/hesperus_testtxt/`; used by the converter tests and the parked spoofing suite. |
+| The Cesium/Vite globe (`cesium_app/`) | No longer used (Group 5's globe replaced it on 2026-12-10); removed from the repo 2026-12-11. |
 | `test.txt` field statistics (which fields and identity combinations real aircraft send, number formatting, RSSI distribution, speeds and altitudes) | Parked spoofing suite: measured by `SpoofingTestSuite/backend/src/spoof_suite/sim/profile.py` into `SpoofingTestSuite/fixtures/profiles/hesperus_testtxt.profile.json`; drives its traffic simulator and makes injected spoofs look like real data. sources.toml S18. |
 | `test.txt` as a scenario base | Parked spoofing suite: attack scenarios can be built on `fixtures/recordings/hesperus_testtxt/` (`spoofsuite inject`). |
 | The WebSocket protocol of `cesium_app/src/dummy-dump1090-server.js` and `services/ws.js` (`/ws`, `topic: "aircraft"`, ping/pong) | `SpoofingTestSuite/docs/protocol/ws-v1.md` extends it (parked). |

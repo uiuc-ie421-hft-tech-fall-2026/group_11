@@ -119,7 +119,7 @@
     "rssi",
     "velocity"
   ],
-  "credit": "Sample ADS-B data (test.txt) and the Cesium globe come from Hesperus, UIUC Group 10 (Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan), MIT License, copyright 2025 Derek Warner; see group_10_project-main/README.md and LICENSE.",
+  "credit": "Sample ADS-B data (test.txt) and the Cesium globe come from Hesperus, UIUC Group 10 (Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan), MIT License, copyright 2025 Derek Warner; see fixtures/hesperus/README.md and LICENSE.",
   "decimals": {
     "gs_kt": 1,
     "lat": 6,
