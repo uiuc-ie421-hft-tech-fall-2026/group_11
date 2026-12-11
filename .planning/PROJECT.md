@@ -58,25 +58,19 @@ receivers.
 - ✓ Beast and SBS framers with property tests (`backend/src/adsb_trust/wire/`) — Phase 1
 - ✓ IQ source: replay at the sample rate (or N×) to stdout/FIFO/TCP, TCP IQ server and client,
   inspect/convert with manifests, synthetic known-answer IQ that readsb fully decodes — Phase 2
+- ✓ Decoder and splitting: `adsbt pipeline` runs IQ source → readsb (or dump1090-fa, or both
+  merged) with raw IQ saved through a split and a record mbuffer; pinned decoder builds in CI;
+  aircraft database gives types — Phase 3
+- ✓ Live globe: Group 5's app in `web/` reads readsb's aircraft.json every second, runs without a
+  Cesium token, known bugs fixed; `adsbt iq synth --traffic` gives moving test aircraft — Phase 4
 
 ### Active
 
-**IQ source (the "mock socket stream")**
-- [ ] Replay a recorded IQ file at its sample rate or a multiple of it, to stdout, a FIFO or a TCP socket
-- [ ] Read IQ live from a Pluto+ over TCP; switching file to live is a config change
-- [ ] Inspect and convert the IQ formats we may be given (int16, 8-bit, complex float, SigMF, MATLAB)
-
-**Splitting**
-- [ ] Raw IQ goes to disk and to the decoder(s) at the same time with pipes, FIFOs and `mbuffer`
-- [ ] Optionally two decoders run on the same IQ and their outputs merge into one stream
-
-**Decoder**
-- [ ] readsb (pinned version) decodes the IQ stream and serves Beast, SBS and aircraft.json
-- [ ] dump1090-fa can be swapped in by config
-
-**Globe**
-- [ ] Group 5's globe, copied into this repo with credit, shows the decoder's aircraft in real time
-  instead of its 50 random planes
+**Waiting on the professor (built, not yet checked on real input)**
+- [ ] Read IQ live from a Pluto+ over the network (written and unit-tested; needs his host, port
+  and sample type)
+- [ ] Convert MATLAB IQ files, if that is the format of his recording
+- [ ] Run his 13-minute recording through the pipeline onto the globe
 
 **Database**
 - [ ] Normalized PostgreSQL schema for receivers, antennas, decoders, sessions, aircraft and messages
@@ -107,10 +101,10 @@ receivers.
   Express (`npm ci`, `node server.js`, port 8001), no build step, needs a Cesium Ion token. It has no
   live data: 50 planes are generated in the browser. Its records already use dump1090 aircraft.json
   field names (`hex`, `lat`, `lon`, `alt_baro`, `gs`, `track`), and it picks 3D models by aircraft
-  type. Known bugs: the collision panel shows metres labelled NM; only one spoofing rule runs. The
-  folder has no license file and some `.glb` models come from the Fab marketplace with their own
-  licenses. Matthew approved copying it into the repo with credit (2026-12-10). The code is only on
-  Matthew's Mac (`~/Downloads/group-05-adsb-before-us`), so the copy is a step run from his machine.
+  type. The folder has no license file and some `.glb` models come from the Fab marketplace with
+  their own licenses. It is now in `web/` (PR #9, copied from Matthew's Mac with credit), with all
+  models kept at Matthew's request (2026-12-11) and their origins in `web/MODELS.md`. Phase 4 fed
+  it from readsb and fixed its display bugs; the changes are listed in `web/README.md`.
 - **Group 10's Hesperus** (MIT): only its `test.txt` is kept, in `fixtures/hesperus/` with its
   license; the rest of the project was removed on 2026-12-11 (Matthew). `test.txt` is our only real decoded sample and is used by Phase 1's converter tests.
 - **What Phase 1 already gives the database:** readsb's Beast output (port 30005) carries every
@@ -141,10 +135,15 @@ plan (`SpoofingTestSuite/planning/`). Its own README says how to run it.
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | Refocus on IQ → decoder → globe → database; park spoofing in `SpoofingTestSuite/` | Matthew, 2026-12-10, following the professor's priorities | ✓ Adopted (this revision) |
-| Target globe is Group 5's, copied into `web/` with credit | Professor's target UI; Matthew approved copying with credit (2026-12-10) | — Pending (copy needs Matthew's machine) |
-| readsb (wiedehopf fork, pinned commit) as the first decoder, dump1090-fa as the alternative | Reads IQ from stdin in the Pluto sample format, has a Pluto driver, writes aircraft.json with aircraft types; spike decoded 2669/2669 | — Pending |
+| Target globe is Group 5's, copied into `web/` with credit | Professor's target UI; Matthew approved copying with credit (2026-12-10) | ✓ Done (PR #9, fed live in Phase 4) |
+| Keep all of Group 5's 3D models, including Fab-marketplace and unknown-origin ones | Matthew, 2026-12-11; the repository is private. Origins in `web/MODELS.md`; a missing model falls back to a point | ✓ Adopted (check before going public) |
+| Remove Group 10's Hesperus project, keeping only `test.txt` with its MIT license | Matthew, 2026-12-11; Group 5's globe replaced it | ✓ Done (PR #10) |
+| Remove the spoofing suite from CI (tests run by hand) | Matthew, 2026-12-10 | ✓ Done (PR #7) |
+| readsb (wiedehopf fork, pinned commit) as the first decoder, dump1090-fa as the alternative | Reads IQ from stdin in the Pluto sample format, has a Pluto driver, writes aircraft.json with aircraft types; decoded every synthetic burst (dump1090-fa about 90%) | ✓ Done (Phase 3, commits 5a43f40 and 465e063) |
+| Two mbuffers (split + record) instead of one | One mbuffer with two outputs writes them in step, so a slow disk stalled the decoder (measured) | ✓ Done (Phase 3) |
+| Globe polls readsb's aircraft.json once a second (no WebSocket relay) | Simplest feed; readsb already merges and ages aircraft | ✓ Done (Phase 4) |
 | PostgreSQL as the database, each frame stored once with one reception row per antenna/receiver | Normalized SQL with real concurrency for 24/7 multi-receiver writes; lets us compare signal strength between receivers on the same message | ✓ Approved by Matthew (2026-12-10) |
-| DB writer reads readsb's Beast port, separately from the globe | readsb serves several clients at once, so display and storage run in parallel with no custom fan-out | — Pending |
+| DB writer reads readsb's Beast port, separately from the globe | readsb serves several clients at once, so display and storage run in parallel with no custom fan-out | — Pending (Phase 6) |
 | Keep Phase 1 code (canonical format, Beast/SBS converters) | It is the front half of the DB loader | ✓ Adopted |
 | Cite everything, especially work from previous groups | Matthew, 2026-12-10 | ✓ Adopted (CREDITS.md, CONVENTIONS.md) |
 
@@ -155,4 +154,4 @@ This document evolves at phase transitions and milestone boundaries (`/gsd-trans
 that "What This Is" still holds.
 
 ---
-*Last updated: 2026-12-10 after the refocus on the IQ pipeline and database*
+*Last updated: 2026-12-11 after Phases 2-4 were completed and merged*
