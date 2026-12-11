@@ -13,10 +13,3 @@ node_modules/
 .env
 .tools/
 
-# Group 5 aircraft models we may not redistribute (web/MODELS.md)
-web/public/models/cargo.glb
-web/public/models/helicopter.glb
-web/public/models/helo2.glb
-web/public/models/military.glb
-web/public/models/small_plane.glb
-web/models/
