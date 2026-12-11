@@ -102,7 +102,7 @@ to ask the professor for.
 
 ```bash
 cd backend
-uv run adsbt convert hesperus-json ../group_10_project-main/cesium_app/src/test.txt --out ../data/recordings/hesperus
+uv run adsbt convert hesperus-json ../fixtures/hesperus/test.txt --out ../data/recordings/hesperus
 uv run adsbt convert sbs capture.sbs --out ../data/recordings/x [--tz America/Chicago]
 uv run adsbt convert beast capture.beast --out ../data/recordings/y [--beast-clock 12e6] [--t0 EPOCH]
 ```

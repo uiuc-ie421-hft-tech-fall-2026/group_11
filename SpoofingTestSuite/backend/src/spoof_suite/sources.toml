@@ -107,8 +107,8 @@ status = "standard"
 used_for = "ICAO address blocks per state"
 
 [S18]
-ref = "Hesperus, UIUC Group 10 (Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan), cesium_app/src/test.txt, MIT License (c) 2025 Derek Warner; in this repo at group_10_project-main/ (see CREDITS.md)"
-url = "group_10_project-main/README.md"
+ref = "Hesperus, UIUC Group 10 (Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan), cesium_app/src/test.txt, MIT License (c) 2025 Derek Warner; copied in this repo to fixtures/hesperus/ (see CREDITS.md)"
+url = "fixtures/hesperus/README.md"
 status = "in_repo"
 used_for = "the only real recording; field profile"
 

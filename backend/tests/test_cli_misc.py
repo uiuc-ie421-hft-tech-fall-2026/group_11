@@ -27,7 +27,7 @@ def test_beast_t0_makes_time_absolute(repo: Path, tmp_path: Path) -> None:
 
 
 def test_fixed_snapshot_interval(repo: Path, tmp_path: Path) -> None:
-    src = repo / "group_10_project-main/cesium_app/src/test.txt"
+    src = repo / "fixtures/hesperus/test.txt"
     args = ["convert", "hesperus-json", str(src), "--out", str(tmp_path)]
     r = runner.invoke(app, [*args, "--snapshot-interval", "1.0", "--gzip"])
     assert r.exit_code == 0, r.output

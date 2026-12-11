@@ -11,8 +11,8 @@ Times before the first snapshot are negative (an aircraft last heard 290 s befor
 
 Credit:
     test.txt and its format come from Group 10's "Hesperus" project (UIUC, Spring 2025;
-    Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan; MIT license), kept in
-    group_10_project-main/. See CREDITS.md.
+    Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan; MIT license), copied to
+    fixtures/hesperus/. See CREDITS.md.
 
 Sources:
     aircraft.json field meanings (seen, seen_pos, rssi, nic, nac_p, ...): dump1090-fa

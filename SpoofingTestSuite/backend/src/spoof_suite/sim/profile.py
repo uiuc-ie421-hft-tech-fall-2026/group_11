@@ -39,7 +39,7 @@ from adsb_trust.schema.observation import Observation
 GROUP10_CREDIT = (
     "Sample ADS-B data (test.txt) and the Cesium globe come from Hesperus, UIUC Group 10 "
     "(Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan), MIT License, "
-    "copyright 2025 Derek Warner; see group_10_project-main/README.md and LICENSE."
+    "copyright 2025 Derek Warner; see fixtures/hesperus/README.md and LICENSE."
 )
 REQUIRED = {"v", "id", "t", "src", "icao", "kind"}
 INTEGRITY_FIELDS = ("version", "nic", "nac_p", "nac_v", "sil", "category")

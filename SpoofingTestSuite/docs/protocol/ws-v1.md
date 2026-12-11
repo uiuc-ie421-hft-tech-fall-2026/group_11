@@ -6,8 +6,8 @@ It extends what the existing globe already understands, so `app.js` keeps workin
 ## What exists today (Hesperus)
 
 The globe and this protocol were built by **Group 10's Hesperus project** (UIUC, Spring 2025;
-Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan; MIT license), kept in
-`group_10_project-main/cesium_app/`. See `CREDITS.md`.
+Derek Warner, Vani Ramesh, Sirihaasa Nallamothu, Swetha Yegappan; MIT license), in their
+`cesium_app/` (removed from this repo on 2026-12-11; still in git history). See `CREDITS.md`.
 
 
 * Server path `ws://localhost:8080/ws`.

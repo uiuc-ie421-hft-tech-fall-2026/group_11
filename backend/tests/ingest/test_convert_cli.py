@@ -16,7 +16,7 @@ def run(args: list[str]) -> None:
 
 def cases(repo: Path) -> list[tuple[str, Path, list[str]]]:
     return [
-        ("hesperus-json", repo / "group_10_project-main/cesium_app/src/test.txt", []),
+        ("hesperus-json", repo / "fixtures/hesperus/test.txt", []),
         ("sbs", repo / "fixtures/captures/sample.sbs", ["--synthetic"]),
         ("beast", repo / "fixtures/captures/sample.beast", ["--synthetic"]),
     ]
