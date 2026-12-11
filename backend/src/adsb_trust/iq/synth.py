@@ -3,8 +3,10 @@
 Real IQ recordings are large and we cannot know exactly which messages are in them. A
 synthetic file has a known answer: ``truth.jsonl`` lists the start time and hex of every
 burst, so a test can run the file through the decoder and check that every message came out.
-The traffic is not realistic (a few repeated frames, no aircraft motion); it exercises the
-signal path only. Files are flagged ``synthetic`` in their manifest.
+By default the traffic is not realistic (a few repeated frames, no aircraft motion); it
+exercises the signal path only. With a fleet (``traffic``, see :mod:`adsb_trust.iq.traffic`),
+made-up aircraft fly straight lines and truth.jsonl also gives each position message's true
+position. Files are flagged ``synthetic`` in their manifest.
 
 The signal model follows the 1090 MHz Extended Squitter waveform: an 8 µs preamble with
 0.5 µs pulses starting at 0, 1.0, 3.5 and 4.5 µs, then 112 data bits of 1 µs each, with
@@ -35,6 +37,7 @@ from numpy.typing import NDArray
 
 from adsb_trust.iq.files import samples_file, write_manifest
 from adsb_trust.iq.formats import IqFormat, from_complex
+from adsb_trust.iq.traffic import Flight, messages
 from adsb_trust.schema.iq import IqManifest, IqOrigin, SynthInfo
 
 #: Worked examples from Sun, "The 1090 Megahertz Riddle": identification, two airborne
@@ -65,12 +68,14 @@ class SynthConfig:
     fmt: IqFormat = "sc16q11"
     seed: int = 0
     lead_in_s: float = 1e-3  # quiet time before the first burst
+    traffic: Sequence[Flight] = ()  # moving aircraft instead of the repeated ``frames``
 
 
 @dataclass(frozen=True)
 class Burst:
     t: float  # start of the preamble, seconds from the first sample
     hex: str
+    truth: dict[str, object] | None = None  # what the message says (traffic mode only)
 
 
 def check_frames(frames: Sequence[str]) -> list[str]:
@@ -87,7 +92,28 @@ def check_frames(frames: Sequence[str]) -> list[str]:
     return out
 
 
+def _traffic_schedule(cfg: SynthConfig, rng: np.random.Generator) -> list[Burst]:
+    """Fleet messages; a message that would overlap the previous one is sent a little later
+    (as a transponder's random jitter would), so every burst can be decoded."""
+    gap = (BURST_US + cfg.min_gap_us) * 1e-6
+    end = cfg.seconds - (BURST_US + 10.0) * 1e-6
+    bursts: list[Burst] = []
+    last = -1.0
+    for m in messages(cfg.traffic, end, cfg.lead_in_s, rng):
+        t = max(m.t, last + gap)
+        if t >= end:
+            break
+        truth: dict[str, object] = {"icao": m.icao, "kind": m.kind}
+        if m.lat is not None and m.lon is not None:
+            truth |= {"lat": round(m.lat, 6), "lon": round(m.lon, 6), "alt_ft": m.alt_ft}
+        bursts.append(Burst(round(t, 9), m.hex, truth))
+        last = t
+    return bursts
+
+
 def schedule(cfg: SynthConfig, rng: np.random.Generator) -> list[Burst]:
+    if cfg.traffic:
+        return _traffic_schedule(cfg, rng)
     frames = check_frames(cfg.frames)
     bursts: list[Burst] = []
     t = cfg.lead_in_s
@@ -157,7 +183,8 @@ def generate(cfg: SynthConfig, chunk_samples: int = 1 << 20) -> tuple[list[Burst
 
 def truth_lines(bursts: Sequence[Burst]) -> str:
     return "".join(
-        json.dumps({"t": b.t, "hex": b.hex}, separators=(",", ":")) + "\n" for b in bursts
+        json.dumps({"t": b.t, "hex": b.hex} | (b.truth or {}), separators=(",", ":")) + "\n"
+        for b in bursts
     )
 
 
@@ -176,11 +203,15 @@ def write_synth(cfg: SynthConfig, out_dir: Path, name: str | None = None) -> IqM
         sample_rate_hz=cfg.sample_rate_hz,
         center_freq_hz=1090e6,
         synthetic=True,
-        origin=IqOrigin(kind="synthetic", note="adsbt iq synth; truth.jsonl lists every burst"),
+        origin=IqOrigin(
+            kind="synthetic",
+            note="adsbt iq synth; truth.jsonl lists every burst"
+            + (f"; moving fleet of {len(cfg.traffic)} made-up aircraft" if cfg.traffic else ""),
+        ),
         synth=SynthInfo(
             seed=cfg.seed,
             bursts=len(bursts),
-            frames=sorted(set(check_frames(cfg.frames))),
+            frames=[] if cfg.traffic else sorted(set(check_frames(cfg.frames))),
             amplitude=cfg.amplitude,
             noise_rms=cfg.noise_rms,
             carrier_offset_hz=cfg.carrier_offset_hz,

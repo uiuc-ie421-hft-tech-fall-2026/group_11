@@ -32,7 +32,7 @@ is in the database.
 - [x] **Phase 1: Contracts and Ingest** - Common message format, manifests, and readers for Beast, SBS and aircraft.json (the decoder's output formats)
 - [x] **Phase 2: IQ Replay Source** - Play a recorded IQ file at real speed to a pipe or socket so it looks like a live SDR; read a live Pluto+ by config
 - [x] **Phase 3: Decoder and Stream Splitting** - readsb decodes the IQ stream; raw IQ is saved to disk at the same time; optional second decoder merged
-- [ ] **Phase 4: Live Globe (Group 5)** - Group 5's globe copied in with credit and fed by the decoder in real time
+- [x] **Phase 4: Live Globe (Group 5)** - Group 5's globe copied in with credit and fed by the decoder in real time
 - [ ] **Phase 5: Normalized Database** - PostgreSQL schema, migrations, batch loader and example queries
 - [ ] **Phase 6: Live Database Writer and 24/7 Operation** - Decoder output written to the database in parallel with the globe; reconnects, many receivers, partitions, health
 
@@ -109,7 +109,7 @@ is in the database.
   2. With the pipeline running on the professor's recording, the globe shows its aircraft within about 2 s of the decoder seeing them, updating once a second, with 3D models chosen from the aircraft type.
   3. The collision panel shows correct units, and the fixes are listed in `web/README.md`.
   4. The page works without a Cesium Ion token (offline imagery), and a headless browser test in CI loads it, receives aircraft from a fixture aircraft.json, and checks they appear.
-**Plans**: TBD
+**Plans**: 04-01 (complete, 2026-12-11; `.planning/phases/04-live-globe/`)
 **UI hint**: yes
 **Research**: `.planning/research/PIPELINE.md` section 6
 
@@ -147,8 +147,8 @@ is in the database.
 |-------|----------------|--------|-----------|
 | 1. Contracts and Ingest | 4/4 | Complete | 2026-12-10 |
 | 2. IQ Replay Source | 1/1 | Complete | 2026-12-10 |
-| 3. Decoder and Stream Splitting | 1/1 | Implemented (PR review) | 2026-12-11 |
-| 4. Live Globe (Group 5) | 0/TBD | Not started | - |
+| 3. Decoder and Stream Splitting | 1/1 | Complete | 2026-12-11 |
+| 4. Live Globe (Group 5) | 1/1 | Implemented (PR review) | 2026-12-11 |
 | 5. Normalized Database | 0/TBD | Not started | - |
 | 6. Live Database Writer and 24/7 Operation | 0/TBD | Not started | - |
 

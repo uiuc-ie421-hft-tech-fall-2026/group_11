@@ -36,11 +36,11 @@
 
 ### Globe (Group 5's Spring 2025 app)
 
-- [ ] **VIZ-01**: Group 5's globe is copied into `web/` with credit (CREDITS.md entry naming the team, a header on every file we copy or derive, and a license note for each `.glb` model that says where it came from and under what terms)
-- [ ] **VIZ-02**: The globe shows the decoder's live aircraft instead of its 50 random planes, updating about once a second from readsb's aircraft.json, with time taken from the data rather than the browser clock
-- [ ] **VIZ-03**: Replaying an IQ file shows the same aircraft, at the same pace, as a live run would
-- [ ] **VIZ-04**: Group 5's known display bugs are fixed in our copy (collision distances shown in metres but labelled NM; the unused separation setting) and the fixes are listed in `web/README.md`
-- [ ] **VIZ-05**: The globe still runs without a Cesium Ion token (offline imagery fallback), so demos do not depend on an account
+- [x] **VIZ-01**: Group 5's globe is copied into `web/` with credit (CREDITS.md entry naming the team, a header on every file we copy or derive, and a license note for each `.glb` model that says where it came from and under what terms)
+- [x] **VIZ-02**: The globe shows the decoder's live aircraft instead of its 50 random planes, updating about once a second from readsb's aircraft.json, with time taken from the data rather than the browser clock
+- [x] **VIZ-03**: Replaying an IQ file shows the same aircraft, at the same pace, as a live run would
+- [x] **VIZ-04**: Group 5's known display bugs are fixed in our copy (collision distances shown in metres but labelled NM; the unused separation setting) and the fixes are listed in `web/README.md`
+- [x] **VIZ-05**: The globe still runs without a Cesium Ion token (offline imagery fallback), so demos do not depend on an account
 
 ### Database
 
@@ -104,11 +104,11 @@
 | SPLIT-01 | Phase 3 | Complete |
 | SPLIT-02 | Phase 3 | Complete |
 | SPLIT-03 | Phase 3 | Complete |
-| VIZ-01 | Phase 4 | Pending |
-| VIZ-02 | Phase 4 | Pending |
-| VIZ-03 | Phase 4 | Pending |
-| VIZ-04 | Phase 4 | Pending |
-| VIZ-05 | Phase 4 | Pending |
+| VIZ-01 | Phase 4 | Complete |
+| VIZ-02 | Phase 4 | Complete |
+| VIZ-03 | Phase 4 | Complete |
+| VIZ-04 | Phase 4 | Complete |
+| VIZ-05 | Phase 4 | Complete |
 | DB-01 | Phase 5 | Pending |
 | DB-02 | Phase 5 | Pending |
 | DB-03 | Phase 5 | Pending |

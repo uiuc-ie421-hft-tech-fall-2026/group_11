@@ -17,3 +17,7 @@ redistributing the models.
 | `models/small_plane.gltf` (top level) | not referenced | Aspose.3D export; origin unknown | unknown |
 
 If Group 5 can name the authors of the Fab and unknown-origin models, add them here.
+
+Since Phase 4 (Group 11, 2026-12-11) the page checks which model files exist and draws an
+aircraft as an orange point when its model file is missing, so the globe keeps working if a
+model has to be taken out (for example before the repository is made public).

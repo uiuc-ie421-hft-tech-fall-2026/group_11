@@ -31,8 +31,8 @@ The project started as a spoofing-detection test suite. That work is parked, int
 |-------|------------------|--------|
 | 1. Contracts and ingest | Common message format and readers for the decoder's outputs (Beast, SBS, aircraft.json) | **Done** |
 | 2. IQ replay source | Play a recorded IQ file at real speed to a pipe or socket; live Pluto+ by config | **Done** |
-| 3. Decoder and stream splitting | readsb decodes the IQ stream; raw IQ saved to disk at the same time (pipes, FIFOs, mbuffer) | **Done** (in review) |
-| 4. Live globe (Group 5) | Group 5's globe copied in with credit, showing decoded aircraft in real time | Planned |
+| 3. Decoder and stream splitting | readsb decodes the IQ stream; raw IQ saved to disk at the same time (pipes, FIFOs, mbuffer) | **Done** |
+| 4. Live globe (Group 5) | Group 5's globe copied in with credit, showing decoded aircraft in real time | **Done** (in review) |
 | 5. Normalized database | PostgreSQL schema, migrations, batch loader, example queries | Planned |
 | 6. Live database writer, 24/7 | Database writes in parallel with the globe; reconnects, many receivers, partitions, health | Planned |
 
@@ -131,11 +131,23 @@ with their type from the database (`4840d6` is an `F70`, `40621d` a `B77W`). The
 `data/iq/captures/demo/samples.sc16q11` is byte-identical to the input. Two decoders merged,
 why there are two mbuffers, and what was measured: [`docs/pipeline.md`](docs/pipeline.md).
 
-### 4. Run the tests
+### 4. Watch it on Group 5's globe
+
+```bash
+cd web && npm ci && node server.js        # http://localhost:8001 (no Cesium token needed)
+# other terminal, repository root: six made-up aircraft flying around Chicago
+uv run --project backend adsbt iq synth data/iq/synth --traffic --seconds 300 --lead-in 2
+uv run --project backend adsbt pipeline up configs/pipeline.toml
+```
+
+The page reads readsb's aircraft.json every second. What we changed in Group 5's app and why:
+[`web/README.md`](web/README.md).
+
+### 5. Run the tests
 
 ```bash
 cd backend
-uv run pytest -q --cov                   # 167 tests, 98% line coverage (CI gate: 90%)
+uv run pytest -q --cov                   # 180 tests, 99% line coverage (CI gate: 90%)
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src
 uv run lint-imports                      # layer rules
@@ -146,7 +158,7 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs all of the abov
 push, with readsb, dump1090-fa and mbuffer installed, so the end-to-end decoder tests run there
 too (locally they are skipped when the programs are missing). The parked spoofing suite in `SpoofingTestSuite/` is not in CI; run its tests by hand.
 
-### 5. Legacy globe demo (Group 10's Hesperus)
+### 6. Legacy globe demo (Group 10's Hesperus)
 
 Group 10's globe is no longer the target (Group 5's is, from Phase 4), but their demo still
 runs. It replays `test.txt` over a WebSocket. It needs internet access (Cesium loads from cesium.com) and a
