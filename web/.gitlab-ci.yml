@@ -1,0 +1,25 @@
+stages:
+  - NPM_Health
+
+check_npm_start:
+  stage: NPM_Health
+  image: python:3.10
+  before_script:
+    - apt-get update && apt-get install -y curl gnupg
+    - curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+    - apt-get install -y nodejs
+    - pip install -r requirements.txt
+  script:
+    - npm install
+    - npm run build || echo "No build step"
+    - npm start > output.log 2>&1 &
+    - sleep 10
+    - echo "=== Process list ===" && ps aux
+    - echo "=== Output log ===" && cat output.log
+    - echo "Checking if frontend (Node) and backend (Python) are running..."
+    - if pgrep -f "node server.js" && pgrep -f "python3 public/backend.py"; then
+        echo "Both services are running ✅";
+      else
+        echo "One or more services failed ❌";
+        exit 1;
+      fi
