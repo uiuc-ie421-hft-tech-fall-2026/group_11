@@ -1,4 +1,7 @@
 // server.js
+// Written by Group 5 (IE 421 Spring 2025: Kaan Yigit, Jonathan Wang, Maison Wu, Bartu Koksal).
+// Changed by Group 11 (2026-12-11): serves the decoder's aircraft.json at /data/aircraft.json
+// (folder from AIRCRAFT_JSON_DIR, default ../data/live/json, written by `adsbt pipeline up`).
 require('dotenv').config();
 
 const express = require('express');
@@ -15,6 +18,20 @@ app.use('/models', express.static(path.join(__dirname, 'public/models')));
 app.use('/Cesium', express.static(path.join(__dirname,
   'node_modules/cesium/Build/Cesium')));
 
+// Group 11: the live aircraft list written by readsb (--write-json), read fresh on every request.
+// Sources: readsb --write-json (https://github.com/wiedehopf/readsb), aircraft.json fields as in
+// dump1090-fa README-json.md (https://github.com/flightaware/dump1090/blob/master/README-json.md).
+const AIRCRAFT_JSON_DIR = path.resolve(__dirname,
+  process.env.AIRCRAFT_JSON_DIR || '../data/live/json');
+app.get('/data/aircraft.json', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.sendFile(path.join(AIRCRAFT_JSON_DIR, 'aircraft.json'), err => {
+    if (err && !res.headersSent) {
+      res.status(404).json({ error: 'no aircraft.json yet: is `adsbt pipeline up` running?' });
+    }
+  });
+});
+
 // 3) Return only the Cesium Ion token in JSON
 app.get('/config', (req, res) => {
   res.json({ CESIUM_ION_TOKEN: process.env.CESIUM_ION_TOKEN });
@@ -22,4 +39,5 @@ app.get('/config', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`Aircraft from ${path.join(AIRCRAFT_JSON_DIR, 'aircraft.json')}`);
 });

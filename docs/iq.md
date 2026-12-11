@@ -49,6 +49,11 @@ All are `uv run --project backend adsbt iq ...` from the repository root.
 adsbt iq synth data/iq/synth --seconds 2 --seed 0
 # wrote data/iq/synth: 4800000 samples (2 s), 576 bursts
 
+# Six made-up aircraft (SYN001-SYN006, addresses DE0001-DE0006) flying straight lines around
+# Chicago: position, velocity and identification messages, with true positions in truth.jsonl
+# (adsb_trust/iq/traffic.py). This is what the globe demo uses.
+adsbt iq synth data/iq/synth --traffic --seconds 300 --lead-in 2
+
 # What is in a file: format, rate, length, level in dBFS, clipping, DC offset
 adsbt iq inspect data/iq/synth
 

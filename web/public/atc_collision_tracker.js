@@ -1,12 +1,33 @@
-Cesium.Ion.defaultAccessToken = window.CESIUM_ION_TOKEN;
+// Written by Group 5 (IE 421 Spring 2025: Kaan Yigit, Jonathan Wang, Maison Wu, Bartu Koksal).
+// Changed by Group 11 (2026-12-11), each change marked "Group 11":
+//   - aircraft come from the decoder (live_feed.js) instead of 50 random planes
+//     (the random demo is still there: open the page with ?demo=random);
+//   - runs without a Cesium Ion token, using the Natural Earth II imagery bundled with Cesium;
+//   - an aircraft whose 3D model file is missing is drawn as a point (web/MODELS.md);
+//   - aircraft of unknown type are included ("Other / unknown" in the type filter);
+//   - the collision panel shows nautical miles (it showed metres labelled NM), and the
+//     "Max Horizontal Sep (NM)" setting is now applied;
+//   - aircraft in neighbouring grid cells are now compared (only same-cell pairs were).
 
-const viewer = new Cesium.Viewer("cesiumContainer", {
+// Group 11: offline imagery when there is no token. Sources: Cesium 1.129 API,
+// TileMapServiceImageryProvider.fromUrl and buildModuleUrl("Assets/Textures/NaturalEarthII")
+// (https://cesium.com/learn/cesiumjs/ref-doc/TileMapServiceImageryProvider.html).
+const HAS_ION_TOKEN = Boolean(window.CESIUM_ION_TOKEN);
+if (HAS_ION_TOKEN) Cesium.Ion.defaultAccessToken = window.CESIUM_ION_TOKEN;
+const viewerOptions = {
   requestRenderMode : true,
   shouldAnimate: true,
   timeline: false,
   animation: false,
   baseLayerPicker: false // optional: hides layer switcher
-});
+};
+if (!HAS_ION_TOKEN) {
+  viewerOptions.baseLayer = Cesium.ImageryLayer.fromProviderAsync(
+    Cesium.TileMapServiceImageryProvider.fromUrl(
+      Cesium.buildModuleUrl("Assets/Textures/NaturalEarthII")));
+  viewerOptions.geocoder = false; // the search box needs Ion
+}
+const viewer = new Cesium.Viewer("cesiumContainer", viewerOptions);
 
 viewer.camera.flyTo({
   destination: Cesium.Cartesian3.fromDegrees(-87.6298, 41.8781, 15000),
@@ -17,7 +38,9 @@ const aircraftStates = [];
 const aircraftEntities = new Map();
 const coneEntities = new Map();
 
-let selectedTypes = new Set(["Large Jet", "Small Jet", "Light Aircraft", "Rotary Wing", "Military"]);
+// Group 11: "Unknown" added; real traffic has many types outside Group 5's lists, and those
+// aircraft were hidden from the collision check.
+let selectedTypes = new Set(["Large Jet", "Small Jet", "Light Aircraft", "Rotary Wing", "Military", "Unknown"]);
 const icao_lookup = {
   "Large Jet": [
       // Heavy & Commercial
@@ -160,8 +183,22 @@ function generateTestAircraft(n) {
 }
 
 // ============ Helper Functions ============
-// Choose model URL for each category
+// Group 11: a model file that is missing (404) is not used; those aircraft are drawn as points
+// with a label. All of Group 5's models are kept for now; see web/MODELS.md for their licenses.
+const availableModels = new Set();
+const modelChecks = Promise.all(
+  ["heavy.glb", "small_plane.glb", "light.glb", "helicopter.glb", "military.glb", "cargo.glb"]
+    .map(f => fetch("models/" + f, { method: "HEAD" })
+      .then(r => { if (r.ok) availableModels.add("models/" + f); })
+      .catch(() => {})));
+
+// Choose model URL for each category (null: no model available, draw a point)
 function getModelUriForAircraft(icaoType) {
+  const uri = groupFiveModelUri(icaoType);
+  return availableModels.has(uri) ? uri : null;
+}
+
+function groupFiveModelUri(icaoType) {
   const icao = icaoType?.toUpperCase() || '';
 
   for (const [category, codes] of Object.entries(icao_lookup)) {
@@ -312,7 +349,7 @@ function updateCollisionBox(alerts) {
     const items = alerts.map(({ A, B, d, t, score, level }) => {
       const riskClass = score > 0.8 ? 'risk-high' : score > 0.5 ? 'risk-medium' : 'risk-low';
       const timeToCPA = t.toFixed(1);
-      const distanceAtCPA = d.toFixed(1);
+      const distanceAtCPA = (d / 1852).toFixed(2); // Group 11: cpa() returns metres
       const riskPercent = (score * 100).toFixed(1);
       
       return `
@@ -340,7 +377,16 @@ function updateCollisionBox(alerts) {
 }
 
 // ============ Main Logic ============
-aircraftStates.push(...generateTestAircraft(50)); // more realistic congestion
+// Group 11: live aircraft from the decoder; Group 5's random planes only with ?demo=random
+const RANDOM_DEMO = new URLSearchParams(window.location.search).get("demo") === "random";
+if (RANDOM_DEMO) {
+  aircraftStates.push(...generateTestAircraft(50)); // more realistic congestion
+} else {
+  modelChecks.then(() => startLiveFeed(list => {
+    applySnapshot(list, aircraftStates, aircraftEntities, coneEntities, viewer);
+    refreshScene();
+  }));
+}
 
 //sendTrainingSnapshot();
 
@@ -385,17 +431,25 @@ function updateEntities() {
     const orientation = Cesium.Transforms.headingPitchRollQuaternion(pos, hpr);
 
     if (!aircraftEntities.has(ac.hex)) {
+      const modelUri = getModelUriForAircraft(ac.icaoType);
       const modelEnt = viewer.entities.add({
         id: ac.hex,
         name: ac.flight,
         position: pos,
         orientation: orientation,
-        model: {
-          uri: getModelUriForAircraft(ac.icaoType),
+        // Group 11: a point when no redistributable model exists for this type
+        model: modelUri ? {
+          uri: modelUri,
           scale: getModelSizeForAircraft(ac.icaoType),
           minimumPixelSize: 64,
           maximumScale: 2000,
           colorBlendMode: Cesium.ColorBlendMode.MIX
+        } : undefined,
+        point: modelUri ? undefined : {
+          pixelSize: 12,
+          color: Cesium.Color.ORANGE,
+          outlineColor: Cesium.Color.BLACK,
+          outlineWidth: 2
         },
         polyline: {
           positions: [pos, future],
@@ -518,7 +572,7 @@ function classifyRisk(score) {
 const CELL_NM  = 20;                // cell ≈ 20 NM wide (tunable)
 const CELL_LAT = CELL_NM / 60;      // deg ≈ NM/60
 function cellKey(lat, lon) {
-  return ((lat / CELL_LAT) | 0) + ',' + ((lon / CELL_LAT) | 0);
+  return Math.floor(lat / CELL_LAT) + ',' + Math.floor(lon / CELL_LAT);
 }
 
 function buildGrid(list) {
@@ -530,12 +584,22 @@ function buildGrid(list) {
   return grid;
 }
 
+// Group 11: Group 5's version paired aircraft only within the same cell, so two aircraft a
+// few NM apart on either side of a cell edge were never checked. Each cell is now also paired
+// with four of its eight neighbours (the other four pair with it from their side), the usual
+// uniform-grid neighbour search.
 function candidatePairs(grid) {
   const pairs = [];
-  for (const list of grid.values()) {
+  for (const [key, list] of grid) {
     const n = list.length;
     for (let i = 0; i < n; i++) {
       for (let j = i + 1; j < n; j++) pairs.push([list[i],list[j]]);
+    }
+    const [ci, cj] = key.split(',').map(Number);
+    for (const [di, dj] of [[0, 1], [1, -1], [1, 0], [1, 1]]) {
+      const other = grid.get((ci + di) + ',' + (cj + dj));
+      if (!other) continue;
+      for (const a of list) for (const b of other) pairs.push([a, b]);
     }
   }
   return pairs;
@@ -552,6 +616,10 @@ function detectCollisions() {
     const typeB = getAircraftCategory(B.icaoType);
     if (!selectedTypes.has(typeA) || !selectedTypes.has(typeB)) continue;
 
+    // Group 11: aircraft without a known speed and track cannot be predicted
+    if (A.motionKnown === false || B.motionKnown === false) continue;
+    // Group 11: the horizontal separation setting was read but never applied
+    if (getHorizDistanceNM(A, B) > params.maxHorizSepNM) continue;
     if (getVertSepFt(A, B) > params.maxVertSepFt) continue;
     const { t, d, diverging } = cpa(A, B);
     if (diverging) continue;
@@ -611,8 +679,9 @@ function detectCollisions() {
 }
 
 // ============ Main Loop ============
-setInterval(() => {
-  updateAircraftPositions();
+// Group 11: one refresh per decoder snapshot in live mode; Group 5's 2 s timer (which moves
+// the random planes on the browser clock) only in the random demo.
+function refreshScene() {
   //write_to_csv();
   if (showAircrafts) {
     //heuristicDetectSpoof();
@@ -627,7 +696,13 @@ setInterval(() => {
   detectCollisions();
   //heuristicDetectSpoof();
   viewer.scene.requestRender();
-}, 2000);
+}
+if (RANDOM_DEMO) {
+  setInterval(() => {
+    updateAircraftPositions();
+    refreshScene();
+  }, 2000);
+}
 
 // ============ Heuristic Detection & Isolation Forest ============
 function heuristicDetectSpoof() {
@@ -644,10 +719,11 @@ function heuristicDetectSpoof() {
     if (issues.length > 0) {
       const ent = aircraftEntities.get(ac.hex);
       if (ent) {
-        ent.model.color = Cesium.Color.RED.withAlpha(0.7);
+        if (ent.model) ent.model.color = Cesium.Color.RED.withAlpha(0.7);
+        else ent.point.color = Cesium.Color.RED;
         ent.label.text = ac.flight + " ⚠️";
       }
-      console.warn('⚠️ Spoof candidate BOGEY BOGEY: ${ac.flight} - ${issues.join(", ")}');
+      console.warn(`⚠️ Spoof candidate BOGEY BOGEY: ${ac.flight} - ${issues.join(", ")}`); // Group 11: was a plain string
     }
   }
 }

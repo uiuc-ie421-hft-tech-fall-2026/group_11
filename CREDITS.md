@@ -13,7 +13,7 @@ warning panel) is the target visualization for this project (professor's choice,
 
 | What | Where it is used here |
 |------|-----------------------|
-| The 3D Cesium globe and its server | Planned: copied into `web/` in Phase 4 (Matthew approved copying with credit, 2026-12-10). Every copied or derived file will carry a header naming Group 5 and the original file. |
+| The 3D Cesium globe and its server | Copied into `web/` (2026-12-10, Matthew approved copying with credit) and fed by the decoder in Phase 4. Files we changed carry a header naming Group 5 and marking each Group 11 change; `web/README.md` lists the changes. |
 | Their 3D aircraft models (`.glb`) | Planned, case by case: some come from the Fab marketplace under their own licenses. Each model's origin and license will be listed in `web/MODELS.md`; models we may not redistribute stay out of the repo. |
 | Their aircraft record shape (dump1090 aircraft.json field names plus `icaoType`) | The reason the decoder feed is readsb's aircraft.json (`.planning/research/PIPELINE.md` section 6). |
 
@@ -56,9 +56,10 @@ Not reused. Listed because the project is scoped to avoid overlapping their work
 | Source | Used for |
 |--------|----------|
 | FlightAware dump1090-fa, `net_io.c` (https://github.com/flightaware/dump1090) | Beast framing, `0x1A` escaping, heartbeat frame, signal byte encoding (`round(sqrt(power) * 255)`, hence `20*log10(byte/255)`), SBS (port 30003) field layout and local-time behaviour. |
+| Ed Williams, "Aviation Formulary V1.47" (https://edwilliams.org/avform147.htm) | Point at a distance and course on a sphere, for the made-up flight paths in `adsb_trust/iq/traffic.py`. |
 | Jetvision, "Mode-S Beast: Data Output Formats" (https://wiki.jetvision.de/wiki/Mode-S_Beast:Data_Output_Formats) | Beast frame types and escape rule (cross-check). |
 | dump1090-fa `README-json.md` (same repository) | Meaning of aircraft.json fields (`seen`, `seen_pos`, `rssi`, `nic`, `nac_p`, ...). |
-| Junzi Sun, *The 1090 Megahertz Riddle: A Guide to Decoding Mode S and ADS-B Signals*, 2nd ed., TU Delft OPEN Publishing, 2021 (https://mode-s.org/decode/) | Mode S / ADS-B message structure, CPR position encoding, and the 1090ES waveform (preamble timing, pulse-position bits) used by the synthetic IQ generator (`adsb_trust/iq/synth.py`). The example frames in `fixtures/captures/sample.beast` and in synthetic IQ are the worked examples from this book and the pyModeS documentation. |
+| Junzi Sun, *The 1090 Megahertz Riddle: A Guide to Decoding Mode S and ADS-B Signals*, 2nd ed., TU Delft OPEN Publishing, 2021 (https://mode-s.org/decode/) | Mode S / ADS-B message structure, CPR position encoding, and the 1090ES waveform (preamble timing, pulse-position bits) used by the synthetic IQ generator (`adsb_trust/iq/synth.py`), and the DF17 identification, airborne position (CPR) and velocity encodings and CRC used to make moving test aircraft (`adsb_trust/iq/traffic.py`). The example frames in `fixtures/captures/sample.beast` and in synthetic IQ are the worked examples from this book and the pyModeS documentation. |
 
 ## Pipeline tools and sources (refocus, 2026-12-10)
 
@@ -87,6 +88,9 @@ Full list with dates and how far each was checked: `.planning/research/PIPELINE.
 | scikit-learn 1.10.0 (https://scikit-learn.org) | BSD-3-Clause | Parked spoofing suite: leakage probe (gradient boosting, GroupKFold, AUROC). Pedregosa et al., JMLR 12, 2011 (S15). |
 | Typer 0.29.3 (https://typer.tiangolo.com) | MIT | `adsbt` command line. |
 | pytest, Hypothesis, mypy, ruff, import-linter, pytest-cov, uv, hatchling | various OSS | Testing, type checking, linting, packaging. |
+| Playwright for Python 1.66.0 (https://playwright.dev/python/) | Apache-2.0 | Headless browser test of the globe (`backend/tests/web/`). |
+| CesiumJS 1.129 (https://cesium.com/platform/cesiumjs/), Express 5, dotenv | Apache-2.0, MIT, BSD-2-Clause | Group 5's choices for the globe (`web/package.json`); not changed by us. |
+| Natural Earth II imagery bundled with CesiumJS (https://www.naturalearthdata.com/) | public domain | Offline base map when there is no Cesium Ion token. |
 
 Versions were checked on PyPI on 2026-12-10 (`.planning/research/STACK.md`).
 

@@ -1,12 +1,19 @@
 // config-fetch.js
+// Written by Group 5 (IE 421 Spring 2025: Kaan Yigit, Jonathan Wang, Maison Wu, Bartu Koksal).
+// Changed by Group 11 (2026-12-11): loads live_feed.js before the tracker.
 fetch('/config')
   .then(r => r.json())
   .then(cfg => {
     window.CESIUM_ION_TOKEN = cfg.CESIUM_ION_TOKEN;  // expose token to next script
     // Dynamically load the main logic
-    const s = document.createElement('script');
-    s.src = 'atc_collision_tracker.js';
-    document.body.appendChild(s);
+    const feed = document.createElement('script');
+    feed.src = 'live_feed.js';
+    feed.onload = () => {
+      const s = document.createElement('script');
+      s.src = 'atc_collision_tracker.js';
+      document.body.appendChild(s);
+    };
+    document.body.appendChild(feed);
   })
   .catch(err => {
     console.error('Failed to load config:', err);

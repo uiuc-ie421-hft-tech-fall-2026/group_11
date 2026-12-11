@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<!-- Written by Group 5 (IE 421 Spring 2025: Kaan Yigit, Jonathan Wang, Maison Wu, Bartu Koksal).
+     Changed by Group 11 (2026-12-11): decoder feed status line; horizontal separation default
+     10 NM (Group 5's earlier value, now that the setting is applied). -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -137,6 +140,11 @@
         <h3>✅ No Conflicts</h3>
     </div>
 
+    <!-- Group 11: decoder feed status (aircraft count and the time in the data) -->
+    <div id="feedStatus" style="position:absolute; bottom:40px; left:10px; z-index:100;
+         background:rgba(0,0,0,0.7); padding:6px 10px; border-radius:6px;
+         font-family:sans-serif; font-size:13px; color:#ccc;">Decoder: connecting…</div>
+
     <!-- Threshold controls -->
     <div id="controlPanel">
         <h3>Collision Settings</h3>
@@ -159,7 +167,7 @@
             <input id="sigmaT" type="number" value="30" />
         </label> -->
         <label>Max Horizontal Sep (NM):
-            <input id="maxHorizSepNM" type="number" value="2000" />
+            <input id="maxHorizSepNM" type="number" value="10" />
         </label>
         <label>Max Vertical Sep (ft):
             <input id="maxVertSepFt" type="number" value="1000" />
@@ -182,13 +190,14 @@
         </label> -->
         <hr />
         <h3>Aircraft Type Filter</h3>
-        <select id="typeFilterSelect" multiple size="6">
+        <select id="typeFilterSelect" multiple size="7">
             <option value="Show All" selected>Show All</option>
             <option value="Large Jet">Large Jet</option>
             <option value="Small Jet">Small Jet</option>
             <option value="Light Aircraft">Light Aircraft</option>
             <option value="Rotary Wing">Rotary Wing</option>
             <option value="Military">Military</option>
+            <option value="Unknown">Other / unknown (Group 11)</option>
         </select>
     </div>
 

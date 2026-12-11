@@ -3,10 +3,10 @@ gsd_state_version: '1.0'
 status: planning
 progress:
   total_phases: 6
-  completed_phases: 3
-  total_plans: 6
-  completed_plans: 6
-  percent: 50
+  completed_phases: 4
+  total_plans: 7
+  completed_plans: 7
+  percent: 67
 ---
 
 # Project State
@@ -16,16 +16,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-10)
 
 **Core value:** Raw radio samples from a file or a live SDR become aircraft on the 3D globe in real time, and the same decoded messages land in a normalized database that can run 24/7 across several antennas and receivers.
-**Current focus:** Phase 4 - Live Globe (Group 5) (Phase 3 in PR review)
+**Current focus:** Phase 5 - Normalized Database (Phase 4 in PR review)
 
 ## Current Position
 
-Phase: 3 of 6 implemented (PR review); next Phase 4 (Group 5 globe), which needs Matthew's Mac for the one-time copy
-Plan: 03-01 complete
-Status: Phase 3 implemented: `adsbt pipeline plan|up` runs IQ source -> split mbuffer -> readsb (or dump1090-fa, or both merged by a network-only readsb), with raw IQ saved through a second "record" mbuffer and a captured-IQ manifest. readsb and dump1090-fa are built at pinned commits by scripts/build-decoders.sh, locally and in CI; end-to-end tests run in CI.
-Last activity: 2026-12-11 — Phase 3 implemented (PR). Phase 2 (PR #7) merged by Matthew. Found that one mbuffer with two outputs lets a stalled disk stall the decoder; fixed with two mbuffers (tested).
+Phase: 4 of 6 implemented (PR review); next Phase 5 (normalized PostgreSQL database)
+Plan: 04-01 complete
+Status: Group 5's globe (web/) reads readsb's aircraft.json every second; `adsbt iq synth --traffic` makes six moving made-up aircraft for demos and tests; browser tests run in CI.
+Last activity: 2026-12-11 — Phase 4 implemented (PR, on top of PR 9's copy of Group 5's code). Matthew asked to keep all of Group 5's 3D models. Phase 3 (PR #8) merged.
 
-Progress: [█████░░░░░] 50%
+Progress: [███████░░░] 67%
 
 ## Accumulated Context
 
@@ -56,5 +56,5 @@ Decisions are logged in PROJECT.md Key Decisions table. Recent ones:
 ## Session Continuity
 
 Last session: 2026-12-11
-Stopped at: Phase 3 implemented; PR open for Matthew's review
-Resume file: None (next: Phase 4, copy Group 5's globe from Matthew's Mac into web/)
+Stopped at: Phase 4 implemented; PR open for Matthew's review
+Resume file: None (next: Phase 5, database schema; needs Matthew's sign-off before the migration is frozen)

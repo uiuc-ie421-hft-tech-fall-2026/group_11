@@ -1,0 +1,117 @@
+"""Group 5's globe (web/) fed by the decoder's aircraft.json, in a headless browser (VIZ-02..05).
+
+The page runs without a Cesium Ion token (offline Natural Earth II imagery), so no account or
+internet is needed. WebGL is software-rendered, which is slow but enough to check behaviour.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+from conftest import GlobeServer
+
+pytestmark = pytest.mark.slow
+
+FIXTURE = Path(__file__).parent / "fixtures" / "aircraft.json"
+
+
+def _open(browser: Any, url: str) -> tuple[Any, list[str]]:
+    page = browser.new_page(viewport={"width": 1000, "height": 700})
+    errors: list[str] = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(url)
+    return page, errors
+
+
+def _wait_status(page: Any, text: str) -> None:
+    page.wait_for_function(
+        "t => document.getElementById('feedStatus').textContent.includes(t)",
+        arg=text,
+        timeout=30_000,
+    )
+
+
+def test_live_aircraft_replace_random_planes(browser: Any, globe: GlobeServer) -> None:
+    (globe.data_dir / "aircraft.json").write_text(FIXTURE.read_text())
+    page, errors = _open(browser, globe.url)
+    _wait_status(page, "Live: 4 aircraft")
+    status = page.text_content("#feedStatus")
+    assert "data time 00:34:05 UTC" in status  # the time in the file, not the browser clock
+    states = page.evaluate("aircraftStates.map(a => [a.hex, a.flight, a.icaoType ?? null])")
+    assert sorted(states) == [
+        ["4840d6", "KLM1023", "F70"],
+        ["de0001", "SYN001", None],
+        ["de0002", "SYN002", None],
+        ["ffff01", "FFFF01", None],
+    ]
+    # Unknown types get Group 5's fallback model (cargo.glb); a missing model file would give
+    # a point instead.
+    page.wait_for_function("viewer.entities.getById('de0001') !== undefined")
+    assert page.evaluate("viewer.entities.getById('de0001').model !== undefined")
+
+    # The decoder drops an aircraft: it disappears from the globe at the next poll.
+    doc = json.loads(FIXTURE.read_text())
+    doc["aircraft"] = [a for a in doc["aircraft"] if a["hex"] != "de0002"]
+    (globe.data_dir / "aircraft.json").write_text(json.dumps(doc))
+    _wait_status(page, "Live: 3 aircraft")
+    page.wait_for_function("viewer.entities.getById('de0002') === undefined")
+    page.wait_for_function("viewer.entities.getById('de0002_cone') === undefined")
+    assert errors == []
+
+
+def test_record_mapping(browser: Any, globe: GlobeServer) -> None:
+    page, _ = _open(browser, globe.url)
+    _wait_status(page, "no aircraft.json yet")
+    got = page.evaluate(
+        """() => [
+        aircraftFromReadsb({hex: 'abc123', lat: 1, lon: 2, alt_baro: 'ground'}, 100),
+        aircraftFromReadsb({hex: 'abc124', lat: 1, lon: 2}, 100),
+        aircraftFromReadsb({hex: 'abc125', alt_baro: 5000}, 100),
+        aircraftFromReadsb({hex: 'abc126', lat: 1, lon: 2, alt_baro: 5000, seen_pos: 61}, 100),
+        aircraftFromReadsb({hex: 'abc127', lat: 1, lon: 2, alt_geom: 900, gs: 100, track: 90,
+                            geom_rate: -64, seen_pos: 2.5, flight: 'ABC  '}, 100),
+        ]"""
+    )
+    assert got[0]["alt_baro"] == 0 and got[0]["motionKnown"] is False
+    assert got[1] is None and got[2] is None and got[3] is None  # no altitude / position / stale
+    assert got[4]["flight"] == "ABC" and got[4]["alt_baro"] == 900
+    assert got[4]["baro_rate"] == -64 and got[4]["motionKnown"] and got[4]["positionTime"] == 97.5
+
+
+def test_collision_panel_in_nautical_miles(browser: Any, globe: GlobeServer) -> None:
+    # Two aircraft at the same level on crossing tracks, both 2.23 NM from the crossing point
+    # (east-bound and north-bound at 250 kt), so they meet there in about 32 s (VIZ-04).
+    # Crossing, not head-on: Group 5's cpa() skips pairs more than 135 degrees apart.
+    doc = {
+        "now": 1796948000.0,
+        "aircraft": [
+            {"hex": "c00001", "flight": "AAA1", "lat": 41.9, "lon": -87.70, "alt_baro": 9000,
+             "gs": 250, "track": 90, "baro_rate": 0, "seen_pos": 0.1},
+            {"hex": "c00002", "flight": "BBB2", "lat": 41.86278, "lon": -87.65,
+             "alt_baro": 9000, "gs": 250, "track": 0, "baro_rate": 0, "seen_pos": 0.1},
+        ],
+    }  # fmt: skip
+    (globe.data_dir / "aircraft.json").write_text(json.dumps(doc))
+    page, errors = _open(browser, globe.url)
+    _wait_status(page, "Live: 2 aircraft")
+    page.wait_for_function(
+        "document.getElementById('collisionBox').textContent.includes('Potential Conflict')",
+        timeout=30_000,
+    )
+    text = page.text_content("#collisionBox")
+    # Closest approach about 0 NM in about 32 s. Group 5's code showed metres here, labelled
+    # NM, and missed this pair entirely: the two start in different 20 NM grid cells.
+    assert "AAA1" in text and "BBB2" in text and " NM" in text
+    nm = float(text.split(" at ")[1].split(" NM")[0])
+    secs = float(text.split("CPA in ")[1].split("s")[0])
+    assert nm < 0.2 and 28 < secs < 36
+    assert errors == []
+
+
+def test_random_demo_still_available(browser: Any, globe: GlobeServer) -> None:
+    page, errors = _open(browser, globe.url + "?demo=random")
+    page.wait_for_function("typeof aircraftStates !== 'undefined' && aircraftStates.length === 50")
+    assert errors == []

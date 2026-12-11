@@ -72,12 +72,19 @@ def synth_cmd(
     noise: Annotated[float, typer.Option(help="Noise RMS per I/Q, fraction of full scale")] = 0.007,
     lead_in: Annotated[float, typer.Option(help="Seconds of noise before the first burst")] = 1e-3,
     fmt: FmtOpt = "sc16q11",
+    traffic: Annotated[
+        bool,
+        typer.Option(
+            "--traffic", help="Moving made-up aircraft around Chicago instead of fixed frames"
+        ),
+    ] = False,
     frame: Annotated[
         list[str], typer.Option("--frame", help="112-bit frame hex (repeatable; default: textbook)")
     ] = [],  # noqa: B006
 ) -> None:
     """Write synthetic ADS-B IQ with a known answer (truth.jsonl) for testing."""
     from adsb_trust.iq.synth import TEXTBOOK_FRAMES, SynthConfig, write_synth
+    from adsb_trust.iq.traffic import DEMO_FLEET
 
     cfg = SynthConfig(
         seconds=seconds,
@@ -88,6 +95,7 @@ def synth_cmd(
         lead_in_s=lead_in,
         fmt=_fmt(fmt) or "sc16q11",
         frames=tuple(frame) or TEXTBOOK_FRAMES,
+        traffic=DEMO_FLEET if traffic else (),
     )
     try:
         m = write_synth(cfg, out)

@@ -160,3 +160,31 @@ def test_stalled_disk_does_not_stall_decoder(tmp_path: Path) -> None:
     os.close(disk)
     assert bytes(got) == data and bytes(drained) == data
     assert elapsed < 5
+
+
+def test_traffic_positions_reach_aircraft_json(tmp_path: Path) -> None:
+    """Synthetic moving aircraft -> readsb -> aircraft.json at the true positions (VIZ-03)."""
+    from adsb_trust.iq.synth import SynthConfig, write_synth
+    from adsb_trust.iq.traffic import DEMO_FLEET
+
+    need("readsb")
+    rec = tmp_path / "traffic"
+    write_synth(SynthConfig(seconds=4.0, traffic=DEMO_FLEET, lead_in_s=0.3, seed=7), rec)
+    cfg = load_pipeline(
+        write_configs(tmp_path, rec, decoders=["readsb"], speed=1, split=False, json_dir=True)
+    )
+    assert run(cfg, describe_source(cfg.source), capture_name="x") == 0
+    aircraft = json.loads((tmp_path / "json" / "aircraft.json").read_text())["aircraft"]
+    by_hex = {a["hex"]: a for a in aircraft}
+    assert set(by_hex) == {f"{f.icao:06x}" for f in DEMO_FLEET}
+    truth = [json.loads(line) for line in (rec / "truth.jsonl").open()]
+    for f in DEMO_FLEET:
+        a = by_hex[f"{f.icao:06x}"]
+        sent = [t for t in truth if t["icao"] == a["hex"] and t["kind"] == "position"]
+        assert a["flight"].strip() == f.callsign
+        # aircraft.json is written once a second, so it holds one of the recent positions;
+        # it must be one that was sent, to within the CPR grid (about 5 m)
+        assert any(
+            abs(a["lat"] - t["lat"]) < 1e-4 and abs(a["lon"] - t["lon"]) < 1e-4 for t in sent[-4:]
+        )
+        assert abs(a["gs"] - f.gs_kt) <= 1 and abs(a["track"] - f.track_deg) < 0.5
