@@ -26,12 +26,14 @@ def _open(browser: Any, url: str) -> tuple[Any, list[str]]:
     return page, errors
 
 
+def _wait(page: Any, expr: str, arg: object = None) -> None:
+    """Poll on a timer, not on animation frames: with software WebGL and Group 5's large
+    models a frame can take seconds, and frame-based polling then times out (seen in CI)."""
+    page.wait_for_function(expr, arg=arg, polling=250, timeout=60_000)
+
+
 def _wait_status(page: Any, text: str) -> None:
-    page.wait_for_function(
-        "t => document.getElementById('feedStatus').textContent.includes(t)",
-        arg=text,
-        timeout=30_000,
-    )
+    _wait(page, "t => document.getElementById('feedStatus').textContent.includes(t)", text)
 
 
 def test_live_aircraft_replace_random_planes(browser: Any, globe: GlobeServer) -> None:
@@ -49,7 +51,7 @@ def test_live_aircraft_replace_random_planes(browser: Any, globe: GlobeServer) -
     ]
     # Unknown types get Group 5's fallback model (cargo.glb); a missing model file would give
     # a point instead.
-    page.wait_for_function("viewer.entities.getById('de0001') !== undefined")
+    _wait(page, "viewer.entities.getById('de0001') !== undefined")
     assert page.evaluate("viewer.entities.getById('de0001').model !== undefined")
 
     # The decoder drops an aircraft: it disappears from the globe at the next poll.
@@ -57,8 +59,8 @@ def test_live_aircraft_replace_random_planes(browser: Any, globe: GlobeServer) -
     doc["aircraft"] = [a for a in doc["aircraft"] if a["hex"] != "de0002"]
     (globe.data_dir / "aircraft.json").write_text(json.dumps(doc))
     _wait_status(page, "Live: 3 aircraft")
-    page.wait_for_function("viewer.entities.getById('de0002') === undefined")
-    page.wait_for_function("viewer.entities.getById('de0002_cone') === undefined")
+    _wait(page, "viewer.entities.getById('de0002') === undefined")
+    _wait(page, "viewer.entities.getById('de0002_cone') === undefined")
     assert errors == []
 
 
@@ -97,9 +99,8 @@ def test_collision_panel_in_nautical_miles(browser: Any, globe: GlobeServer) -> 
     (globe.data_dir / "aircraft.json").write_text(json.dumps(doc))
     page, errors = _open(browser, globe.url)
     _wait_status(page, "Live: 2 aircraft")
-    page.wait_for_function(
-        "document.getElementById('collisionBox').textContent.includes('Potential Conflict')",
-        timeout=30_000,
+    _wait(
+        page, "document.getElementById('collisionBox').textContent.includes('Potential Conflict')"
     )
     text = page.text_content("#collisionBox")
     # Closest approach about 0 NM in about 32 s. Group 5's code showed metres here, labelled
@@ -113,5 +114,5 @@ def test_collision_panel_in_nautical_miles(browser: Any, globe: GlobeServer) -> 
 
 def test_random_demo_still_available(browser: Any, globe: GlobeServer) -> None:
     page, errors = _open(browser, globe.url + "?demo=random")
-    page.wait_for_function("typeof aircraftStates !== 'undefined' && aircraftStates.length === 50")
+    _wait(page, "typeof aircraftStates !== 'undefined' && aircraftStates.length === 50")
     assert errors == []
