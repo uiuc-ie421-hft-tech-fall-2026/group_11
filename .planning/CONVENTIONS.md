@@ -36,3 +36,9 @@ reused from previous class groups is credited by name.
   byte-identical output. (The IQ replayer paces itself by the wall clock on purpose; its
   output bytes still do not depend on it.)
 - Unknown values are omitted, never written as zero.
+- Made-up test data must not look like real data: synthetic aircraft use callsigns starting
+  `SYN` and ICAO addresses checked to be absent from the aircraft database (`DE0001`-`DE0006`;
+  our first choice, `A0A001`-`A0A006`, belonged to registered aircraft), and files are flagged
+  synthetic in their manifest.
+- Tests that need outside programs (readsb, dump1090-fa, mbuffer, Node, Chromium) skip locally
+  when they are missing; CI installs them, so they always run there.

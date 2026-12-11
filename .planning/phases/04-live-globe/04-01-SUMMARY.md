@@ -23,7 +23,7 @@ aircraft.json. Synthetic IQ with six moving aircraft goes through readsb onto th
 
 | Req | Status |
 |-----|--------|
-| VIZ-01 copy with credit and model license table | Done (PR 9 copy; all models kept per Matthew; licenses listed in web/MODELS.md) |
+| VIZ-01 copy with credit and model license table | Done (PR #9 copy; all models kept at Matthew's request, 2026-12-11; licenses listed in web/MODELS.md) |
 | VIZ-02 live aircraft, about once a second, data time | Done |
 | VIZ-03 replay shows the same aircraft at the same pace | Done for synthetic IQ (real recording still to come) |
 | VIZ-04 known display bugs fixed and listed | Done, plus two more found (grid cells, unknown types) |

@@ -1,7 +1,7 @@
 # Phase 3: Decoder and Stream Splitting - Context
 
 **Gathered:** 2026-12-11
-**Status:** Implemented (PR open for review)
+**Status:** Complete (PR #8, merged 2026-12-11)
 **Requirements:** DEC-01, DEC-02, DEC-03, DEC-04, SPLIT-01, SPLIT-02, SPLIT-03
 
 ## Goal

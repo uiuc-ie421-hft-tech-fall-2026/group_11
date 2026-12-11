@@ -11,7 +11,11 @@ This roadmap builds a live ADS-B pipeline from raw radio samples to a 3D globe a
  or live Pluto+     └──► raw IQ to disk           6. ...running 24/7, many receivers
 ```
 
-Phase 1 (done) gave us one common message format and readers for the decoder's output formats.
+Status (2026-12-11): Phases 1-4 are done, so the professor's first goal (recorded IQ replayed
+live on the globe) works end to end with synthetic IQ; it waits only for his recording. Phases 5
+and 6 (the database) are next and are not planned in detail yet.
+
+Phase 1 gave us one common message format and readers for the decoder's output formats.
 Phase 2 builds the IQ source: a recorded file played back at real speed, behaving like a live
 radio. Phase 3 puts an off-the-shelf decoder (readsb) behind it and splits the IQ stream so raw
 samples are also saved. Phase 4 puts the decoded aircraft on Group 5's globe; at the end of Phase 4
@@ -41,11 +45,12 @@ is in the database.
 - **Order.** 1 → 2 → 3 → 4 is the path to the professor's first goal. Phase 5 needs only Phase 1
   (it loads recordings and Beast captures), so it can start in parallel with Phases 2-4 if the team
   wants to split up. Phase 6 needs Phases 3 and 5.
-- **Group 5's code.** Matthew approved copying it into the repo with credit (2026-12-10). It is
-  only on Matthew's Mac (`~/Downloads/group-05-adsb-before-us`), so the first task of Phase 4 copies
-  it from his machine into `web/`. Before committing, list every `.glb` model's origin and license;
-  any model whose license does not allow redistribution is left out of the repo and fetched by a
-  setup script instead (or replaced by a free model).
+- **Group 5's code.** Copied into `web/` from Matthew's Mac with credit (PR #9, 2026-12-11). Every
+  `.glb` model's origin and license is listed in `web/MODELS.md`. Matthew chose to keep all of the
+  models in this private repository (2026-12-11), including the Fab-marketplace and unknown-origin
+  ones; check that table before the repository is made public.
+- **Group 10's Hesperus.** Removed on 2026-12-11 at Matthew's request (PR #10); only `test.txt` is
+  kept, with its MIT license, in `fixtures/hesperus/`.
 - **Inputs we still need from the professor:** his recorded IQ file (13 minutes, Pluto+ near
   Willis Tower: exact format, sample rate, centre frequency), the Pluto+ host/port and sample type
   string for live use, whether the receivers have one or two antennas each, the link he meant by
@@ -80,7 +85,7 @@ is in the database.
   3. `adsbt iq inspect FILE` reports format, rate, centre frequency, duration and level, and `adsbt iq convert` turns the common formats into the decoder's input format with a manifest (source, sha256, format, rate, frequency).
   4. A synthetic IQ file of known messages (`adsbt iq synth`) exists and is used by the tests.
   5. A config file chooses the source (`file`, `tcp`, or `pluto`), and the live Pluto+ path is written and unit-tested against a fake server; the real-hardware check waits for the professor's connection details.
-**Status**: Implemented 2026-12-10 (live Pluto+ hardware check and MATLAB files wait for the professor)
+**Status**: Complete (PR #7, merged 2026-12-10). The live Pluto+ hardware check and MATLAB files wait for the professor.
 **Plans**: 1 plan
 - [x] 02-01-PLAN.md — IQ source package, `adsbt iq` commands, tests, docs
 **Research**: `.planning/research/PIPELINE.md` sections 1-3
@@ -96,20 +101,24 @@ is in the database.
   3. With splitting on, raw IQ is written to disk through `mbuffer` while readsb decodes; throttling the disk on purpose does not drop decoder input, and the saved file replays to the same messages.
   4. Switching the decoder to dump1090-fa is a config change, and the docs say how to install it.
   5. (Optional) Two decoders on the same IQ feed a readsb in network-only mode, which merges them into one Beast stream.
-**Plans**: 03-01 (complete, 2026-12-11; `.planning/phases/03-decoder-and-stream-splitting/`)
+**Status**: Complete (PR #8, merged 2026-12-11)
+**Plans**: 1 plan
+- [x] 03-01-PLAN.md — `adsbt pipeline`, pinned decoder builds, split + record mbuffers, merger, end-to-end tests
 **Research**: `.planning/research/PIPELINE.md` sections 3-5
 
 ### Phase 4: Live Globe (Group 5)
 **Goal**: The user watches aircraft decoded from IQ appear and move on Group 5's 3D globe in real time, from a replayed file now and from a live Pluto+ later.
 **In plain words**: Replace Group 5's random planes with the real decoded aircraft. When this phase ends, the professor's first goal is met.
-**Depends on**: Phase 3; Matthew's machine for the one-time copy of Group 5's code
+**Depends on**: Phase 3; Group 5's code copied in from Matthew's machine (PR #9)
 **Requirements**: VIZ-01, VIZ-02, VIZ-03, VIZ-04, VIZ-05
 **Success Criteria** (what must be TRUE):
-  1. `web/` contains Group 5's app with a CREDITS.md entry naming Kaan Yigit, Jonathan Wang, Maison Wu and Bartu Koksal, a header on every copied or derived file, and a model license table; models we may not redistribute are not committed.
+  1. `web/` contains Group 5's app with a CREDITS.md entry naming Kaan Yigit, Jonathan Wang, Maison Wu and Bartu Koksal, a header on every copied or derived file, and a model license table (all models kept at Matthew's request, 2026-12-11).
   2. With the pipeline running on the professor's recording, the globe shows its aircraft within about 2 s of the decoder seeing them, updating once a second, with 3D models chosen from the aircraft type.
   3. The collision panel shows correct units, and the fixes are listed in `web/README.md`.
   4. The page works without a Cesium Ion token (offline imagery), and a headless browser test in CI loads it, receives aircraft from a fixture aircraft.json, and checks they appear.
-**Plans**: 04-01 (complete, 2026-12-11; `.planning/phases/04-live-globe/`)
+**Status**: Complete (PR #11 on top of PR #9; on main since 2026-12-11). Criterion 2 was checked with synthetic moving aircraft; the professor's recording has not arrived yet.
+**Plans**: 1 plan
+- [x] 04-01-PLAN.md — live feed from aircraft.json, offline imagery, bug fixes, `iq synth --traffic`, browser tests
 **UI hint**: yes
 **Research**: `.planning/research/PIPELINE.md` section 6
 
@@ -125,7 +134,7 @@ is in the database.
   4. The example queries in `docs/database.md` run in tests on a small fixture and return the expected answers.
   5. CI runs the database tests against a real PostgreSQL server.
 **Plans**: TBD
-**Research**: `.planning/research/PIPELINE.md` section 7; schema design is the main open decision (sign-off by Matthew before the migration is frozen)
+**Research**: `.planning/research/PIPELINE.md` section 7. Already decided (Matthew, 2026-12-10): PostgreSQL, and each frame stored once with one reception row per antenna or receiver. Still open: how to recognise the same transmission heard twice (bytes plus a time window), and where the database runs 24/7; the table design needs Matthew's sign-off before the migration is frozen.
 
 ### Phase 6: Live Database Writer and 24/7 Operation
 **Goal**: While the globe shows live traffic, every decoded message is also written to the database, continuously, from several receivers, with nothing lost across restarts.
@@ -148,7 +157,7 @@ is in the database.
 | 1. Contracts and Ingest | 4/4 | Complete | 2026-12-10 |
 | 2. IQ Replay Source | 1/1 | Complete | 2026-12-10 |
 | 3. Decoder and Stream Splitting | 1/1 | Complete | 2026-12-11 |
-| 4. Live Globe (Group 5) | 1/1 | Implemented (PR review) | 2026-12-11 |
+| 4. Live Globe (Group 5) | 1/1 | Complete | 2026-12-11 |
 | 5. Normalized Database | 0/TBD | Not started | - |
 | 6. Live Database Writer and 24/7 Operation | 0/TBD | Not started | - |
 

@@ -38,14 +38,14 @@
 
 - [x] **VIZ-01**: Group 5's globe is copied into `web/` with credit (CREDITS.md entry naming the team, a header on every file we copy or derive, and a license note for each `.glb` model that says where it came from and under what terms)
 - [x] **VIZ-02**: The globe shows the decoder's live aircraft instead of its 50 random planes, updating about once a second from readsb's aircraft.json, with time taken from the data rather than the browser clock
-- [x] **VIZ-03**: Replaying an IQ file shows the same aircraft, at the same pace, as a live run would
-- [x] **VIZ-04**: Group 5's known display bugs are fixed in our copy (collision distances shown in metres but labelled NM; the unused separation setting) and the fixes are listed in `web/README.md`
+- [x] **VIZ-03**: Replaying an IQ file shows the same aircraft, at the same pace, as a live run would (checked with synthetic moving aircraft, `adsbt iq synth --traffic`; the professor's recording is still to come)
+- [x] **VIZ-04**: Group 5's known display bugs are fixed in our copy (collision distances shown in metres but labelled NM; the unused separation setting) and the fixes are listed in `web/README.md`. Done 2026-12-11, plus two more found by the tests (pairs across grid-cell edges never compared; unknown types never checked). Not changed: Group 5's method skips head-on pairs (flagged in `web/README.md`)
 - [x] **VIZ-05**: The globe still runs without a Cesium Ion token (offline imagery fallback), so demos do not depend on an account
 
 ### Database
 
 - [ ] **DB-01**: A normalized PostgreSQL schema stores each fact once: sites, receivers, antennas, decoders (name, version, options), capture sessions, IQ files, aircraft, aircraft types, callsigns, and messages, with positions, velocities, identification and integrity fields in their own tables keyed to the message
-- [ ] **DB-02**: The same transmitted message heard by several antennas or receivers is stored once, with one reception row per antenna (time and signal level), so multi-antenna data can be compared
+- [ ] **DB-02**: The same transmitted message heard by several antennas or receivers is stored once, with one reception row per antenna (time and signal level), so multi-antenna data can be compared (design approved by Matthew, 2026-12-10)
 - [ ] **DB-03**: Schema changes are versioned migrations, and the schema is documented with a diagram and plain-language table descriptions
 - [ ] **DB-04**: A batch loader writes a canonical recording (Phase 1 format) or a Beast capture into the database, and loading the same input twice does not create duplicates
 - [ ] **DB-05**: A live writer reads the decoder's Beast stream and writes to the database while the globe displays the same data, and a slow or stopped database never slows or stops the display
@@ -82,7 +82,7 @@
 | Low-latency C++ decoding, latency benchmarks, camera fusion, FPGA | Group 9's work |
 | RF transmission | Receive only |
 | Spoofing detection, injection and detector comparison (for now) | Parked in `SpoofingTestSuite/`; returns as ANA-02 after the database |
-| Extending Group 10's globe or reviving its Julia backend | The target globe is Group 5's; Group 10's folder stays as credited legacy |
+| Extending Group 10's globe or reviving its Julia backend | The target globe is Group 5's; Group 10's project was removed on 2026-12-11 (Matthew), keeping only `test.txt` in `fixtures/hesperus/` |
 | Multilateration / angle-of-arrival | Needs synchronised multi-receiver or multi-antenna phase data; possible future analysis on stored data, not v1 |
 
 ## Traceability
@@ -128,4 +128,4 @@
 
 ---
 *Requirements defined: 2026-12-10*
-*Last updated: 2026-12-10 after the refocus on the IQ pipeline and database (spoofing requirements moved to SpoofingTestSuite/planning/)*
+*Last updated: 2026-12-11 after Phases 2-4 (IQ source, decoder and splitting, live globe) were completed and merged*

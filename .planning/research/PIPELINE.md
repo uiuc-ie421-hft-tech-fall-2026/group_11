@@ -107,6 +107,11 @@ it from source (needs `libzstd-dev`, `zlib1g-dev`, `libncurses-dev`; no SDR libr
 - Licensing: no LICENSE file (package.json says ISC, which is npm's default); some `.glb` models
   come from the Fab marketplace with varying licenses. Matthew approved copying the code with
   credit (2026-12-10). Each model's terms still need checking before it is committed.
+- **Outcome (Phase 4, 2026-12-11).** Copied into `web/` (PR #9); all models kept at Matthew's
+  request with their origins in `web/MODELS.md`. The feed works as sketched above (poll
+  `/data/aircraft.json` once a second; readsb's `t` becomes `icaoType`). Fixed: NM label,
+  unused `maxHorizSepNM`, grid pairs across cell edges, unknown types never checked. Not
+  changed: `cpa()` skips pairs more than 135 degrees apart (head-on). Details: `web/README.md`.
 
 ## 7. Database
 
@@ -154,7 +159,9 @@ globe is never touched.
 2. Live Pluto+: host, port (iiod 30431?), sample type string, one or two antennas per receiver.
 3. "readsb-dsp": which project he meant.
 4. His own pipeline code (he offered to send it).
-5. (Matthew) Database engine sign-off (PostgreSQL recommended) and the frame/reception design.
+5. (Matthew) Database engine sign-off and the frame/reception design. **Answered 2026-12-10:**
+   PostgreSQL; each frame stored once with one reception row per antenna or receiver. Still open:
+   the rule for "same transmission" (bytes plus time window).
 6. (Matthew) Where the database runs for 24/7 use (lab machine, cloud, a Pi?).
 
 ## Sources
