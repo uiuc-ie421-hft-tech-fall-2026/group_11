@@ -32,7 +32,7 @@ The project started as a spoofing-detection test suite. That work is parked, int
 | 1. Contracts and ingest | Common message format and readers for the decoder's outputs (Beast, SBS, aircraft.json) | **Done** |
 | 2. IQ replay source | Play a recorded IQ file at real speed to a pipe or socket; live Pluto+ by config | **Done** |
 | 3. Decoder and stream splitting | readsb decodes the IQ stream; raw IQ saved to disk at the same time (pipes, FIFOs, mbuffer) | **Done** |
-| 4. Live globe (Group 5) | Group 5's globe copied in with credit, showing decoded aircraft in real time | **Done** (in review) |
+| 4. Live globe (Group 5) | Group 5's globe copied in with credit, showing decoded aircraft in real time | **Done** |
 | 5. Normalized database | PostgreSQL schema, migrations, batch loader, example queries | Planned |
 | 6. Live database writer, 24/7 | Database writes in parallel with the globe; reconnects, many receivers, partitions, health | Planned |
 
@@ -44,7 +44,7 @@ Plan: [`.planning/ROADMAP.md`](.planning/ROADMAP.md),
 ## Install
 
 You need Python 3.12 or newer and [uv](https://docs.astral.sh/uv/) (`brew install uv` on
-macOS). Group 10's legacy globe demo needs Node.js (tested with Node 22).
+macOS). Group 5's globe in `web/` needs Node.js (tested with Node 22).
 
 ```bash
 git clone https://github.com/mguerra5/group-11-adsb-spoofing.git
@@ -59,8 +59,8 @@ prefix.
 
 ## Try it
 
-Every command in this section was run on a clean checkout on 2026-12-10, and the printed
-output shown is what it printed.
+Every command in this section was run on a clean checkout of `main` on 2026-12-11 (Ubuntu 24.04),
+and the printed output shown is what it printed.
 
 ### 1. Convert decoder output into the common format
 
@@ -110,13 +110,13 @@ formats, the source config for a live Pluto+, and what was measured: [`docs/iq.m
 
 One command runs IQ source → saved raw IQ → readsb, set up by
 [`configs/pipeline.toml`](configs/pipeline.toml) (which IQ source, which decoder, ports,
-saving on or off). Checked on 2026-12-11 on Linux.
+saving on or off).
 
 ```bash
 # once: build readsb and dump1090-fa at pinned commits (about 10 s), and mbuffer from apt
-sudo apt-get install -y build-essential pkg-config libzstd-dev zlib1g-dev libncurses-dev mbuffer
+sudo apt-get update && sudo apt-get install -y build-essential pkg-config libzstd-dev zlib1g-dev libncurses-dev mbuffer
 scripts/build-decoders.sh && export PATH="$PWD/.tools/bin:$PATH"
-scripts/fetch-aircraft-db.sh       # optional: aircraft registration and type
+scripts/fetch-aircraft-db.sh       # optional: aircraft registration and type (tar1090-db)
 
 uv run --project backend adsbt iq synth data/iq/synth --seconds 5 --lead-in 2
 uv run --project backend adsbt pipeline plan configs/pipeline.toml   # show the commands only
@@ -124,6 +124,9 @@ uv run --project backend adsbt pipeline up configs/pipeline.toml --name demo
 # ready: Beast 127.0.0.1:30005, SBS 127.0.0.1:30003, aircraft.json in data/live/json
 # raw IQ saved under data/iq/captures/demo
 ```
+
+The input file is 5 seconds long, so `pipeline up` stops on its own after about 7 seconds (readsb
+logs "Abnormal exit" when its input ends; that is expected).
 
 While it runs, `nc 127.0.0.1 30003` shows decoded messages
 (`MSG,1,1,1,4840D6,...,KLM1023 ,...`), and `data/live/json/aircraft.json` lists the aircraft
@@ -138,16 +141,23 @@ cd web && npm ci && node server.js        # http://localhost:8001 (no Cesium tok
 # other terminal, repository root: six made-up aircraft flying around Chicago
 uv run --project backend adsbt iq synth data/iq/synth --traffic --seconds 300 --lead-in 2
 uv run --project backend adsbt pipeline up configs/pipeline.toml
+# wrote data/iq/synth: 720000000 samples (300 s), 7512 bursts
+# ready: Beast 127.0.0.1:30005, SBS 127.0.0.1:30003, aircraft.json in data/live/json
 ```
 
-The page reads readsb's aircraft.json every second. What we changed in Group 5's app and why:
-[`web/README.md`](web/README.md).
+Open http://localhost:8001. The status line at the bottom left reads `Live: 6 aircraft` and the
+data time, and the six test aircraft (`SYN001` to `SYN006`) appear near Chicago and move as the
+5-minute recording plays. The page reads readsb's aircraft.json every second. Without a Cesium
+Ion token it uses the coarse map bundled with Cesium; put `CESIUM_ION_TOKEN=...` in `web/.env`
+(git-ignored) for Cesium's normal imagery. Group 5's original random-planes demo is at
+http://localhost:8001/?demo=random. The synthetic IQ file is about 2.9 GB. What we changed in
+Group 5's app and why: [`web/README.md`](web/README.md).
 
 ### 5. Run the tests
 
 ```bash
 cd backend
-uv run pytest -q --cov                   # 180 tests, 99% line coverage (CI gate: 90%)
+uv run pytest -q --cov                   # 180 tests, 98.5% line coverage (CI gate: 90%), about 1 min
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src
 uv run lint-imports                      # layer rules
@@ -156,27 +166,37 @@ uv run adsbt schema check                # committed JSON Schemas match the code
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs all of the above on every
 push, with readsb, dump1090-fa and mbuffer installed, so the end-to-end decoder tests run there
-too (locally they are skipped when the programs are missing). The parked spoofing suite in `SpoofingTestSuite/` is not in CI; run its tests by hand.
+too (locally they are skipped when the programs are missing). The globe tests open the page in
+headless Chromium and need `npm ci` in `web/` first.
+
+### 6. The parked spoofing suite
+
+The spoof simulator, the five cited attacks, the answer key and the leakage probe still work and
+are tested, but they are not in CI. How to run them: [`SpoofingTestSuite/README.md`](SpoofingTestSuite/README.md).
 
 ## Repository layout
 
 | Path | What it is |
 |------|------------|
 | `backend/` | Python package `adsb_trust` and the `adsbt` command line (common format, converters, IQ source; database loader to come) |
-| `configs/` | Receiver location, IQ source (`iq-source.toml`) |
-| `docs/` | IQ source, recording format, JSON Schemas |
+| `configs/` | Receiver location, IQ source (`iq-source.toml`), pipeline (`pipeline.toml`) |
+| `docs/` | IQ source, pipeline, recording format, JSON Schemas |
+| `scripts/` | Build readsb and dump1090-fa at pinned commits; fetch the aircraft database |
+| `web/` | Group 5's Cesium globe and Express server, fed by readsb (Phase 4) |
 | `fixtures/` | Small committed inputs: Group 10's `test.txt` (MIT, in `fixtures/hesperus/`) and its converted form, hand-made Beast/SBS captures |
 | `data/` | Your local recordings, IQ files and runs (gitignored) |
 | `SpoofingTestSuite/` | Parked spoofing work: simulator, spoof injector, answer key, detector contract, old plan |
 | `.planning/` | Project plan, requirements, roadmap, research and per-phase plans |
 
-Coming: `web/` (Group 5's globe, Phase 4).
 
 ## Credits and sources
 
 - **Group 5** (UIUC IE 421, Spring 2025; Kaan Yigit, Jonathan Wang, Maison Wu, Bartu Koksal):
-  their real-time ADS-B tracking and collision warning globe is our target visualization and
-  will be copied into `web/` with credit in Phase 4.
+  their "Real-time ADS-B Tracking and Collision Warning System" globe is our visualization. It
+  is copied into [`web/`](web/README.md) with credit (Matthew approved, 2026-12-10), and every
+  change we made is marked "Group 11" in the file and listed in `web/README.md`. Their folder
+  has no license file (its `package.json` says ISC). Some of their aircraft models may not allow
+  redistribution: check [`web/MODELS.md`](web/MODELS.md) before making the repository public.
 - **Group 10's Hesperus** (UIUC, Spring 2025; Derek Warner, Vani Ramesh, Sirihaasa Nallamothu,
   Swetha Yegappan; MIT license, (c) 2025 Derek Warner): the `test.txt` sample recording used by our
   converter tests, copied with its MIT license to [`fixtures/hesperus/`](fixtures/hesperus/). The rest of their project was removed on 2026-12-11.
@@ -191,4 +211,5 @@ Everything else, with licenses and dates checked: [`CREDITS.md`](CREDITS.md). Ho
 ## License
 
 The backend is GPL-3.0-or-later because it depends on pyModeS (GPL-3.0). Group 10's `test.txt` in
-`fixtures/hesperus/` stays under its own MIT license.
+`fixtures/hesperus/` stays under its own MIT license. Group 5's code and models in `web/` keep
+their own terms (see above).

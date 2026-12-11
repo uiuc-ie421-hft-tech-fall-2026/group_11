@@ -14,11 +14,11 @@ warning panel) is the target visualization for this project (professor's choice,
 | What | Where it is used here |
 |------|-----------------------|
 | The 3D Cesium globe and its server | Copied into `web/` (2026-12-10, Matthew approved copying with credit) and fed by the decoder in Phase 4. Files we changed carry a header naming Group 5 and marking each Group 11 change; `web/README.md` lists the changes. |
-| Their 3D aircraft models (`.glb`) | Planned, case by case: some come from the Fab marketplace under their own licenses. Each model's origin and license will be listed in `web/MODELS.md`; models we may not redistribute stay out of the repo. |
+| Their 3D aircraft models (`.glb`) | All kept in `web/public/models/` in this private repository (Matthew's request, 2026-12-10). Each model's origin and license is in `web/MODELS.md`; some come from the Fab marketplace and may not allow redistribution, so check before making the repository public. |
 | Their aircraft record shape (dump1090 aircraft.json field names plus `icaoType`) | The reason the decoder feed is readsb's aircraft.json (`.planning/research/PIPELINE.md` section 6). |
 
-The original folder has no license file (its `package.json` says ISC, npm's default). Until the
-copy lands, the code lives only on Matthew's machine and is not in this repository.
+The original folder has no license file (its `package.json` says ISC, npm's default). The copy
+in `web/` was made on 2026-12-10 with Matthew's approval.
 
 ### Group 10, "Hesperus" (UIUC, Spring 2025)
 
