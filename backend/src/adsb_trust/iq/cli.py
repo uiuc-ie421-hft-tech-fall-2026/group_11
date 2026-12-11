@@ -70,6 +70,7 @@ def synth_cmd(
     rate_per_s: Annotated[float, typer.Option(help="Mean bursts per second")] = 300.0,
     amplitude: Annotated[float, typer.Option(help="Pulse amplitude, fraction of full scale")] = 0.3,
     noise: Annotated[float, typer.Option(help="Noise RMS per I/Q, fraction of full scale")] = 0.007,
+    lead_in: Annotated[float, typer.Option(help="Seconds of noise before the first burst")] = 1e-3,
     fmt: FmtOpt = "sc16q11",
     frame: Annotated[
         list[str], typer.Option("--frame", help="112-bit frame hex (repeatable; default: textbook)")
@@ -84,6 +85,7 @@ def synth_cmd(
         rate_per_s=rate_per_s,
         amplitude=amplitude,
         noise_rms=noise,
+        lead_in_s=lead_in,
         fmt=_fmt(fmt) or "sc16q11",
         frames=tuple(frame) or TEXTBOOK_FRAMES,
     )

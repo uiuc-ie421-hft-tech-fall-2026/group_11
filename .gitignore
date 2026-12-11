@@ -11,3 +11,4 @@ htmlcov/
 !/data/README.md
 node_modules/
 .env
+.tools/

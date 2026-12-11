@@ -12,6 +12,7 @@ import typer
 from adsb_trust import __version__
 from adsb_trust.config import load_receiver_config
 from adsb_trust.iq.cli import app as iq_app
+from adsb_trust.pipeline.cli import app as pipeline_app
 from adsb_trust.schema.manifest import SourceInfo, TimeInfo
 
 app = typer.Typer(
@@ -20,6 +21,7 @@ app = typer.Typer(
 convert_app = typer.Typer(help="Convert ADS-B data into the canonical recording format.")
 schema_app = typer.Typer(help="Export or check the published JSON Schemas.")
 app.add_typer(iq_app, name="iq")
+app.add_typer(pipeline_app, name="pipeline")
 app.add_typer(convert_app, name="convert")
 app.add_typer(schema_app, name="schema")
 

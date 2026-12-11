@@ -20,6 +20,23 @@ jobs:
           cache-dependency-glob: backend/uv.lock
       - name: Install
         run: uv sync --locked
+      - name: Decoder build tools and mbuffer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libzstd-dev zlib1g-dev libncurses-dev mbuffer
+      - name: Cache decoders (pinned commits in scripts/build-decoders.sh)
+        id: decoders
+        uses: actions/cache@v4
+        with:
+          path: .tools
+          key: decoders-${{ runner.os }}-${{ hashFiles('scripts/build-decoders.sh') }}
+      - name: Build readsb and dump1090-fa
+        if: steps.decoders.outputs.cache-hit != 'true'
+        working-directory: .
+        run: scripts/build-decoders.sh all .tools
+      - name: Put decoders on PATH
+        run: echo "$GITHUB_WORKSPACE/.tools/bin" >> "$GITHUB_PATH"
       - name: Lint
         run: uv run ruff check .
       - name: Format
@@ -30,6 +47,8 @@ jobs:
         run: uv run lint-imports
       - name: Schemas up to date
         run: uv run adsbt schema check
-      - name: Unit tests with coverage
-        run: uv run pytest -q --cov --cov-report=term-missing
+      - name: Unit and pipeline tests with coverage
+        run: |
+          command -v readsb dump1090-fa mbuffer
+          uv run pytest -q --cov --cov-report=term-missing
 

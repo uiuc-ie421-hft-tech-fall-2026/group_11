@@ -31,7 +31,7 @@ is in the database.
 
 - [x] **Phase 1: Contracts and Ingest** - Common message format, manifests, and readers for Beast, SBS and aircraft.json (the decoder's output formats)
 - [x] **Phase 2: IQ Replay Source** - Play a recorded IQ file at real speed to a pipe or socket so it looks like a live SDR; read a live Pluto+ by config
-- [ ] **Phase 3: Decoder and Stream Splitting** - readsb decodes the IQ stream; raw IQ is saved to disk at the same time; optional second decoder merged
+- [x] **Phase 3: Decoder and Stream Splitting** - readsb decodes the IQ stream; raw IQ is saved to disk at the same time; optional second decoder merged
 - [ ] **Phase 4: Live Globe (Group 5)** - Group 5's globe copied in with credit and fed by the decoder in real time
 - [ ] **Phase 5: Normalized Database** - PostgreSQL schema, migrations, batch loader and example queries
 - [ ] **Phase 6: Live Database Writer and 24/7 Operation** - Decoder output written to the database in parallel with the globe; reconnects, many receivers, partitions, health
@@ -96,7 +96,7 @@ is in the database.
   3. With splitting on, raw IQ is written to disk through `mbuffer` while readsb decodes; throttling the disk on purpose does not drop decoder input, and the saved file replays to the same messages.
   4. Switching the decoder to dump1090-fa is a config change, and the docs say how to install it.
   5. (Optional) Two decoders on the same IQ feed a readsb in network-only mode, which merges them into one Beast stream.
-**Plans**: TBD
+**Plans**: 03-01 (complete, 2026-12-11; `.planning/phases/03-decoder-and-stream-splitting/`)
 **Research**: `.planning/research/PIPELINE.md` sections 3-5
 
 ### Phase 4: Live Globe (Group 5)
@@ -146,8 +146,8 @@ is in the database.
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Contracts and Ingest | 4/4 | Complete | 2026-12-10 |
-| 2. IQ Replay Source | 1/1 | Implemented (PR review) | 2026-12-10 |
-| 3. Decoder and Stream Splitting | 0/TBD | Not started | - |
+| 2. IQ Replay Source | 1/1 | Complete | 2026-12-10 |
+| 3. Decoder and Stream Splitting | 1/1 | Implemented (PR review) | 2026-12-11 |
 | 4. Live Globe (Group 5) | 0/TBD | Not started | - |
 | 5. Normalized Database | 0/TBD | Not started | - |
 | 6. Live Database Writer and 24/7 Operation | 0/TBD | Not started | - |

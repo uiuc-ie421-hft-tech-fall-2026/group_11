@@ -24,6 +24,7 @@ Key facts that are easy to get wrong:
 - pyModeS 3.x is not backwards compatible with 2.x: use `decode(hex)`; do not use `PipeDecoder` (it hides anomalies) or batch decode with timestamps (it pairs CPR internally).
 - Beast escaping: every literal `0x1A` after the type byte is doubled; signal byte to dBFS is `20*log10(byte/255)`; MLAT counter is 12 MHz in readsb/dump1090.
 - readsb's demodulator runs at a fixed 2.4 MS/s and reads `UC8`, `SC16` or `SC16Q11` from a file or stdin (`--device-type ifile --ifile -`).
+- One `mbuffer` with several `-o` outputs writes them in step (a stalled disk stalls the decoder); the pipeline uses a split mbuffer plus a separate record mbuffer. `-f` applies only to the next `-o`. Decoders are built by `scripts/build-decoders.sh` (pinned commits) into `.tools/bin`.
 - Python >= 3.12, uv with a committed `uv.lock` (one per package: `backend/`, `SpoofingTestSuite/backend/`).
 
 ## Conventions

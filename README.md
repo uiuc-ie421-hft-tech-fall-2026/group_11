@@ -30,8 +30,8 @@ The project started as a spoofing-detection test suite. That work is parked, int
 | Phase | What it delivers | Status |
 |-------|------------------|--------|
 | 1. Contracts and ingest | Common message format and readers for the decoder's outputs (Beast, SBS, aircraft.json) | **Done** |
-| 2. IQ replay source | Play a recorded IQ file at real speed to a pipe or socket; live Pluto+ by config | **Done** (in review) |
-| 3. Decoder and stream splitting | readsb decodes the IQ stream; raw IQ saved to disk at the same time (pipes, FIFOs, mbuffer) | Next |
+| 2. IQ replay source | Play a recorded IQ file at real speed to a pipe or socket; live Pluto+ by config | **Done** |
+| 3. Decoder and stream splitting | readsb decodes the IQ stream; raw IQ saved to disk at the same time (pipes, FIFOs, mbuffer) | **Done** (in review) |
 | 4. Live globe (Group 5) | Group 5's globe copied in with credit, showing decoded aircraft in real time | Planned |
 | 5. Normalized database | PostgreSQL schema, migrations, batch loader, example queries | Planned |
 | 6. Live database writer, 24/7 | Database writes in parallel with the globe; reconnects, many receivers, partitions, health | Planned |
@@ -103,15 +103,39 @@ uv run --project backend adsbt iq serve data/iq/synth --port 31001 --loop
 uv run --project backend adsbt iq read 127.0.0.1:31001 | readsb --device-type ifile --ifile - --iformat SC16Q11 --raw
 ```
 
-readsb is not bundled yet (Phase 3 adds a build script); build it from
-https://github.com/wiedehopf/readsb. Everything else, including formats, the source config for a
-live Pluto+, and what was measured: [`docs/iq.md`](docs/iq.md).
+readsb comes from `scripts/build-decoders.sh` (next section). Everything else, including
+formats, the source config for a live Pluto+, and what was measured: [`docs/iq.md`](docs/iq.md).
 
-### 3. Run the tests
+### 3. Decode it live and save the raw IQ (the pipeline)
+
+One command runs IQ source → saved raw IQ → readsb, set up by
+[`configs/pipeline.toml`](configs/pipeline.toml) (which IQ source, which decoder, ports,
+saving on or off). Checked on 2026-12-11 on Linux.
+
+```bash
+# once: build readsb and dump1090-fa at pinned commits (about 10 s), and mbuffer from apt
+sudo apt-get install -y build-essential pkg-config libzstd-dev zlib1g-dev libncurses-dev mbuffer
+scripts/build-decoders.sh && export PATH="$PWD/.tools/bin:$PATH"
+scripts/fetch-aircraft-db.sh       # optional: aircraft registration and type
+
+uv run --project backend adsbt iq synth data/iq/synth --seconds 5 --lead-in 2
+uv run --project backend adsbt pipeline plan configs/pipeline.toml   # show the commands only
+uv run --project backend adsbt pipeline up configs/pipeline.toml --name demo
+# ready: Beast 127.0.0.1:30005, SBS 127.0.0.1:30003, aircraft.json in data/live/json
+# raw IQ saved under data/iq/captures/demo
+```
+
+While it runs, `nc 127.0.0.1 30003` shows decoded messages
+(`MSG,1,1,1,4840D6,...,KLM1023 ,...`), and `data/live/json/aircraft.json` lists the aircraft
+with their type from the database (`4840d6` is an `F70`, `40621d` a `B77W`). The saved
+`data/iq/captures/demo/samples.sc16q11` is byte-identical to the input. Two decoders merged,
+why there are two mbuffers, and what was measured: [`docs/pipeline.md`](docs/pipeline.md).
+
+### 4. Run the tests
 
 ```bash
 cd backend
-uv run pytest -q --cov                   # 140 tests, 99% line coverage (CI gate: 90%)
+uv run pytest -q --cov                   # 167 tests, 98% line coverage (CI gate: 90%)
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src
 uv run lint-imports                      # layer rules
@@ -119,9 +143,10 @@ uv run adsbt schema check                # committed JSON Schemas match the code
 ```
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs all of the above on every
-push. The parked spoofing suite in `SpoofingTestSuite/` is not in CI; run its tests by hand.
+push, with readsb, dump1090-fa and mbuffer installed, so the end-to-end decoder tests run there
+too (locally they are skipped when the programs are missing). The parked spoofing suite in `SpoofingTestSuite/` is not in CI; run its tests by hand.
 
-### 4. Legacy globe demo (Group 10's Hesperus)
+### 5. Legacy globe demo (Group 10's Hesperus)
 
 Group 10's globe is no longer the target (Group 5's is, from Phase 4), but their demo still
 runs. It replays `test.txt` over a WebSocket. It needs internet access (Cesium loads from cesium.com) and a

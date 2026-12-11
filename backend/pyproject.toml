@@ -40,6 +40,7 @@ markers = ["slow: runs external tools in a subprocess"]
 
 [tool.coverage.run]
 source = ["adsb_trust"]
+omit = ["*/__main__.py"]  # run as a subprocess by the pipeline (not measured)
 
 [tool.coverage.report]
 fail_under = 90
