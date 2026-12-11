@@ -37,6 +37,16 @@ jobs:
         run: scripts/build-decoders.sh all .tools
       - name: Put decoders on PATH
         run: echo "$GITHUB_WORKSPACE/.tools/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Globe dependencies (Group 5's web/, Cesium)
+        working-directory: web
+        run: npm ci --no-audit --no-fund
+      - name: Headless Chromium for the globe tests
+        run: uv run playwright install --with-deps chromium
       - name: Lint
         run: uv run ruff check .
       - name: Format
