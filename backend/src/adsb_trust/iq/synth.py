@@ -64,6 +64,7 @@ class SynthConfig:
     carrier_offset_hz: float = 20e3
     fmt: IqFormat = "sc16q11"
     seed: int = 0
+    lead_in_s: float = 1e-3  # quiet time before the first burst
 
 
 @dataclass(frozen=True)
@@ -89,7 +90,7 @@ def check_frames(frames: Sequence[str]) -> list[str]:
 def schedule(cfg: SynthConfig, rng: np.random.Generator) -> list[Burst]:
     frames = check_frames(cfg.frames)
     bursts: list[Burst] = []
-    t = 1e-3
+    t = cfg.lead_in_s
     end = cfg.seconds - (BURST_US + 10.0) * 1e-6
     k = 0
     spacing = 1.0 / cfg.rate_per_s

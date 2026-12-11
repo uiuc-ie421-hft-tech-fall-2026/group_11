@@ -66,13 +66,14 @@ Full list with dates and how far each was checked: `.planning/research/PIPELINE.
 
 | Source | Used for |
 |--------|----------|
-| readsb, wiedehopf fork (https://github.com/wiedehopf/readsb), GPL-3.0-or-later | First decoder: reads IQ from a file or stdin, serves Beast/SBS/aircraft.json. Run as a separate program; not copied into this repo. Its `convert.c` scaling defines our IQ formats (`adsb_trust/iq/formats.py`). |
-| FlightAware dump1090-fa (https://github.com/flightaware/dump1090), GPL-2.0-or-later | Planned alternative decoder. |
+| readsb, wiedehopf fork (https://github.com/wiedehopf/readsb), GPL-3.0-or-later | Default decoder and the merger for two decoders (`adsb_trust/pipeline/`): reads IQ from stdin or a FIFO, serves Beast/SBS/aircraft.json. Built from commit 5a43f40 by `scripts/build-decoders.sh` (locally and in CI); run as a separate program, not copied into this repo. Its `convert.c` scaling defines our IQ formats (`adsb_trust/iq/formats.py`). |
+| FlightAware dump1090-fa (https://github.com/flightaware/dump1090), GPL-2.0-or-later | Alternative decoder (`[[decoder]] kind = "dump1090-fa"`), built from commit 465e063 by `scripts/build-decoders.sh`; run as a separate program, not copied into this repo. |
 | Analog Devices libiio / `iiod` and libiio-utils 0.25 (`iio_attr`, `iio_readdev`) (https://github.com/analogdevicesinc/libiio), LGPL-2.1-or-later (library) / GPL-2.0 (utilities) | Live IQ input from the Pluto+ (`adsb_trust/iq/source.py`): run as separate programs, not bundled. |
 | Analog Devices AD9361 Linux driver documentation (https://analogdevicesinc.github.io/linux/drivers/iio-transceiver/ad9361.html) | Attribute names used to tune the Pluto+ (RX LO frequency, sampling frequency, gain control mode). |
 | SigMF specification (https://github.com/sigmf/SigMF/blob/main/sigmf-spec.md) | Reading `.sigmf-meta` datatype, sample rate and centre frequency (`adsb_trust/iq/files.py`). |
 | GNU Radio File Sink (https://wiki.gnuradio.org/index.php/File_Sink) | The `cf32` complex-float file format we convert from. |
-| mbuffer, Thomas Maier-Komor (https://man.archlinux.org/man/mbuffer.1.en) | Planned buffering and splitting of the IQ stream (professor's suggestion). |
+| mbuffer, Thomas Maier-Komor (https://man.archlinux.org/man/mbuffer.1.en), GPL-3.0 | Buffers and splits the IQ stream to the raw-IQ file and the decoder(s) (professor's suggestion; `adsb_trust/pipeline/commands.py`). |
+| tar1090-db, csv branch, wiedehopf (https://github.com/wiedehopf/tar1090-db/tree/csv), built from the Mictronics aircraft database (https://www.mictronics.de/aircraft-database/) | readsb `--db-file`: registration and type in aircraft.json. Fetched by `scripts/fetch-aircraft-db.sh`, not committed (no license stated). The test fixture `backend/tests/pipeline/fixtures/aircraft-mini.csv.gz` holds 42 rows from it (commit 33dd01d, 2026-12-07): the two aircraft in the synthetic IQ plus 40 rows because readsb ignores database files under 1000 bytes. |
 | PostgreSQL (https://www.postgresql.org) | Planned database engine. |
 | E. F. Codd, "Further Normalization of the Data Base Relational Model", IBM RJ909, 1971 | What "normalized" means in the database design. |
 

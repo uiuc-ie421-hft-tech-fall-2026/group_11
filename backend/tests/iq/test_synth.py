@@ -71,3 +71,8 @@ def test_check_frames() -> None:
         check_frames(["5D4840D6202CC3"])
     with pytest.raises(ValueError, match="no frames"):
         check_frames([])
+
+
+def test_lead_in_delays_first_burst() -> None:
+    bursts, _ = generate(SynthConfig(seconds=0.1, seed=5, lead_in_s=0.05))
+    assert bursts[0].t == 0.05 and all(b.t >= 0.05 for b in bursts)

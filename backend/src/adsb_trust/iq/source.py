@@ -50,6 +50,7 @@ class TcpSource:
     port: int
     format: IqFormat = "sc16q11"
     reconnect: bool = True
+    rate: float = 2.4e6  # samples/s the stream carries (readsb needs 2.4 MS/s)
 
 
 @dataclass(frozen=True)
@@ -123,6 +124,7 @@ def load_source(path: Path) -> Source:
             port=int(t["port"]),
             format=fmt("sc16q11") or "sc16q11",
             reconnect=bool(t.get("reconnect", True)),
+            rate=float(t.get("rate", 2.4e6)),
         )
     gain_mode = t.get("gain_mode", "slow_attack")
     if gain_mode not in ("manual", "fast_attack", "slow_attack", "hybrid"):

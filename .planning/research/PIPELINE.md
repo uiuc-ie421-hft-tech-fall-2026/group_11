@@ -73,11 +73,22 @@ it from source (needs `libzstd-dev`, `zlib1g-dev`, `libncurses-dev`; no SDR libr
   stalling the decoder: `iq-source | mbuffer -m 1G -o /data/iq/run.sc16 -o - | readsb --ifile - ...`
   (exact flags to be tested in Phase 3; whether one slow `-o` output can still hold back the
   others is the key thing to measure).
+  **Measured in Phase 3 (2026-12-11, mbuffer R20230301):** it can. One mbuffer writes its
+  outputs in step: with the file output stalled, the stdout output stopped after 96 KB of an
+  8 MB stream. Fix used: a small "split" mbuffer feeds the decoder and a FIFO, and a second
+  "record" mbuffer (`-i FIFO -m 512M -o file`) holds the disk-side buffer; then the decoder side
+  got all 8 MB at once while the disk took nothing. Also: `-f` (needed to write into an existing
+  FIFO) applies only to the next `-o`, and `-v 1` silences the "No controlling terminal"
+  warning while keeping errors.
 - At 9.6 MB/s, a 1 GB buffer covers about 100 s of disk stall (arithmetic).
 - **Merging two decoders:** readsb can run with networking only and accept Beast input, either
   listening (`--net-bi-port`) or connecting out (`--net-connector HOST,PORT,beast_in`) [P10]. Two
   decoders on the same IQ can feed one such readsb, which then serves the combined stream on its own
   Beast port. How it de-duplicates the same frame from two inputs must be checked in Phase 3.
+  **Checked in Phase 3:** the Beast output carries every copy (436 from readsb + 395 from
+  dump1090-fa on the same 1 s of synthetic IQ); aircraft.json is merged per aircraft (readsb's
+  tracker skips duplicate positions, `track.c` `duplicate_check`). Frame-level de-duplication is
+  left to the database writer, which stores each frame once with one reception row per source.
 
 ## 6. The globe: Group 5's Spring 2025 app (assessed locally 2026-12-10)
 

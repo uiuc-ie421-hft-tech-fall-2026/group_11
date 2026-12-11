@@ -37,6 +37,8 @@ def test_tcp_source(tmp_path: Path) -> None:
     s = load_source(_cfg(tmp_path, '[source]\nkind="tcp"\n[tcp]\nport=31001\n'))
     assert s == TcpSource("127.0.0.1", 31001)
     assert decoder_format(s) == "sc16q11"
+    s = load_source(_cfg(tmp_path, '[source]\nkind="tcp"\n[tcp]\nport=1\nrate=2e6\n'))
+    assert isinstance(s, TcpSource) and s.rate == 2e6
 
 
 def test_pluto_source_commands(tmp_path: Path) -> None:

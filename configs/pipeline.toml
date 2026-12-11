@@ -1,0 +1,35 @@
+# The live pipeline: IQ source -> (raw IQ saved to disk) -> decoder(s) -> Beast/SBS/aircraft.json.
+#   adsbt pipeline plan configs/pipeline.toml   # print the shell commands, start nothing
+#   adsbt pipeline up configs/pipeline.toml     # run until the IQ stream ends (or Ctrl-C)
+# Paths are relative to this file. Build the decoders with scripts/build-decoders.sh.
+# See docs/pipeline.md.
+
+[iq]
+source = "iq-source.toml"   # which IQ source: file replay, TCP stream or Pluto+
+
+# One [[decoder]] reads the IQ directly. Two or more each get a copy of the IQ (through
+# named pipes) and a network-only readsb merges their messages into the outputs below.
+[[decoder]]
+kind = "readsb"             # readsb | dump1090-fa
+binary = "readsb"           # name on PATH or full path
+
+# [[decoder]]
+# kind = "dump1090-fa"
+# binary = "dump1090-fa"
+
+[output]
+host = "127.0.0.1"          # 127.0.0.1 = this computer only; 0.0.0.0 = the whole network
+beast_port = 30005          # Beast binary (raw frames, signal level, 12 MHz timestamp)
+sbs_port = 30003            # SBS / BaseStation text
+raw_port = 30002            # AVR hex text
+json_dir = "../data/live/json"   # aircraft.json for the globe, rewritten every json_every_s
+json_every_s = 1.0
+db_file = "../data/aircraft-db/aircraft.csv.gz"   # scripts/fetch-aircraft-db.sh (readsb only)
+verbatim = false            # true: pass frames through without readsb's error correction
+merger_binary = "readsb"
+
+[split]
+enabled = true              # save the raw IQ while decoding (mbuffer)
+dir = "../data/iq/captures" # one folder per run: samples.<format> + manifest.json
+buffer = "512M"             # recorder memory that absorbs disk stalls (sc16q11 at 2.4 MS/s = 9.6 MB/s)
+binary = "mbuffer"

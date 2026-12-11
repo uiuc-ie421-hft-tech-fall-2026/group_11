@@ -23,16 +23,16 @@
 
 ### Stream Splitting
 
-- [ ] **SPLIT-01**: One IQ stream feeds the raw-IQ recorder and the decoder at the same time using standard Linux tools (pipes, FIFOs, `tee`, `mbuffer`), and a slow disk does not stall the decoder (buffer size documented and tested)
-- [ ] **SPLIT-02**: Raw IQ written to disk during a live run is a valid file that the replayer (IQ-01) can play back and that decodes to the same messages
-- [ ] **SPLIT-03** (optional): Two decoders (for example readsb and dump1090-fa) run on the same IQ, and their outputs merge into one de-duplicated stream (readsb in network-only mode accepting Beast input from both)
+- [x] **SPLIT-01**: One IQ stream feeds the raw-IQ recorder and the decoder at the same time using standard Linux tools (pipes, FIFOs, `tee`, `mbuffer`), and a slow disk does not stall the decoder (buffer size documented and tested)
+- [x] **SPLIT-02**: Raw IQ written to disk during a live run is a valid file that the replayer (IQ-01) can play back and that decodes to the same messages
+- [x] **SPLIT-03** (optional): Two decoders (for example readsb and dump1090-fa) run on the same IQ, and their outputs merge into one de-duplicated stream (readsb in network-only mode accepting Beast input from both). Done 2026-12-11: aircraft.json is de-duplicated per aircraft; the Beast stream keeps both copies, and the database stores each frame once
 
 ### Decoder
 
-- [ ] **DEC-01**: readsb, built from a pinned commit by a script that CI also runs, decodes the IQ stream and serves Beast (30005), SBS (30003) and aircraft.json (`--write-json`)
-- [ ] **DEC-02**: The decoder is chosen by config; dump1090-fa is the documented alternative, and any decoder that serves Beast works with the rest of the pipeline
-- [ ] **DEC-03**: An end-to-end known-answer test runs synthetic IQ (IQ-05) through the decoder and checks that the expected messages come out, in CI
-- [ ] **DEC-04**: readsb's aircraft database (`--db-file`) is wired in so aircraft.json carries registration and type, which the globe uses to pick 3D models
+- [x] **DEC-01**: readsb, built from a pinned commit by a script that CI also runs, decodes the IQ stream and serves Beast (30005), SBS (30003) and aircraft.json (`--write-json`)
+- [x] **DEC-02**: The decoder is chosen by config; dump1090-fa is the documented alternative, and any decoder that serves Beast works with the rest of the pipeline
+- [x] **DEC-03**: An end-to-end known-answer test runs synthetic IQ (IQ-05) through the decoder and checks that the expected messages come out, in CI
+- [x] **DEC-04**: readsb's aircraft database (`--db-file`) is wired in so aircraft.json carries registration and type, which the globe uses to pick 3D models
 
 ### Globe (Group 5's Spring 2025 app)
 
@@ -97,13 +97,13 @@
 | IQ-03 | Phase 2 | Partial (no hardware yet) |
 | IQ-04 | Phase 2 | Partial (MATLAB files pending) |
 | IQ-05 | Phase 2 | Complete |
-| DEC-01 | Phase 3 | Pending |
-| DEC-02 | Phase 3 | Pending |
-| DEC-03 | Phase 3 | Pending |
-| DEC-04 | Phase 3 | Pending |
-| SPLIT-01 | Phase 3 | Pending |
-| SPLIT-02 | Phase 3 | Pending |
-| SPLIT-03 | Phase 3 | Pending |
+| DEC-01 | Phase 3 | Complete |
+| DEC-02 | Phase 3 | Complete |
+| DEC-03 | Phase 3 | Complete |
+| DEC-04 | Phase 3 | Complete |
+| SPLIT-01 | Phase 3 | Complete |
+| SPLIT-02 | Phase 3 | Complete |
+| SPLIT-03 | Phase 3 | Complete |
 | VIZ-01 | Phase 4 | Pending |
 | VIZ-02 | Phase 4 | Pending |
 | VIZ-03 | Phase 4 | Pending |
