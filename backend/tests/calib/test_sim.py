@@ -91,3 +91,8 @@ def test_bad_scenarios() -> None:
     cfg = scenario("airport")
     with pytest.raises(ValueError, match="reference"):
         simulate(replace(cfg, antennas=cfg.antennas[1:]))
+
+
+def test_long_captures_stay_valid() -> None:
+    cfg = replace(scenario("airport", gates=1), seconds=3600.0)
+    assert simulate(cfg).truth["messages_sent"] > 80_000  # type: ignore[operator]

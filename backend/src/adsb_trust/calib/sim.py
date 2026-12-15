@@ -25,7 +25,7 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -45,6 +45,8 @@ CLOCK_HZ = 12e6
 FT_M = 0.3048
 ORD = (41.9786, -87.9048)
 MDW = (41.7860, -87.7524)
+# level flight: over a long capture the demo climbs and descents would leave the valid range
+LEVEL_FLEET = tuple(replace(f, vrate_fpm=0.0) for f in DEMO_FLEET)
 
 
 @dataclass(frozen=True)
@@ -64,7 +66,7 @@ class SimConfig:
     antennas: tuple[SimAntenna, ...]
     gates: tuple[tuple[float, float], ...]
     ground_alt_m: float
-    flights: tuple[Flight, ...] = DEMO_FLEET
+    flights: tuple[Flight, ...] = LEVEL_FLEET
     seconds: float = 600.0
     timing_noise_s: float = 100e-9
     position_error_m: float = 3.0  # fixed error of each parked aircraft's reported position
