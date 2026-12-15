@@ -62,7 +62,7 @@
 ### Antenna Calibration (professor's suggestion, added 2026-12-15)
 
 - [x] **CAL-01**: Aircraft on the ground are decoded to a position (surface CPR), given a reference point within 45 NM
-- [ ] **CAL-02**: A simulator writes one Beast capture per antenna from known antenna positions, clocks and parked aircraft, with the truth kept in a separate file
+- [x] **CAL-02**: A simulator writes one Beast capture per antenna from known antenna positions, clocks and parked aircraft, with the truth kept in a separate file
 - [ ] **CAL-03**: Aircraft that are fully stopped are found automatically and their positions averaged
 - [ ] **CAL-04**: Captures from receivers with unrelated clocks are time-aligned from the messages they have in common
 - [ ] **CAL-05**: The other antennas' positions relative to one surveyed antenna are solved from parked aircraft, with uncertainties, and weak geometry is reported
@@ -130,7 +130,7 @@
 | OPS-03 | Phase 6 | Pending |
 | OPS-04 | Phase 6 | Pending |
 | CAL-01 | Phase 7 | Complete |
-| CAL-02 | Phase 8 | Pending |
+| CAL-02 | Phase 8 | Complete |
 | CAL-03 | Phase 9 | Pending |
 | CAL-04 | Phase 9 | Pending |
 | CAL-05 | Phase 9 | Pending |

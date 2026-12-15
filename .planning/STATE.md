@@ -3,10 +3,10 @@ gsd_state_version: '1.0'
 status: planning
 progress:
   total_phases: 10
-  completed_phases: 5
-  total_plans: 8
-  completed_plans: 8
-  percent: 50
+  completed_phases: 6
+  total_plans: 9
+  completed_plans: 9
+  percent: 60
 ---
 
 # Project State
@@ -25,9 +25,9 @@ Plan: none in progress (Phases 5 and 6 have roadmap and requirement entries only
 Status: IQ source → readsb → Group 5's globe works end to end on synthetic IQ, with raw IQ saved at the same time. Everything is merged to main (Phase 2 PR #7, Phase 3 PR #8, Group 5 copy PR #9, Group 10 removal PR #10, Phase 4 PR #11 / main f1f8084).
 Last activity: 2026-12-11 — Planning docs brought up to date after Phases 2-4.
 
-Calibration track: Phases 7-10 added 2026-12-15 beside the database work (Phase 7 done, in PR review).
+Calibration track: Phases 7-10 added 2026-12-15 beside the database work (Phases 7-8 done, in PR review).
 
-Progress: [█████░░░░░] 50%
+Progress: [██████░░░░] 60%
 
 ## Accumulated Context
 

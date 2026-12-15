@@ -43,7 +43,7 @@ is in the database.
 **Calibration track** (added 2026-12-15 at the professor's suggestion; does not need the database):
 
 - [x] **Phase 7: Surface Positions** - Aircraft on the ground get a position, so parked planes can be used as reference transmitters
-- [ ] **Phase 8: Multi-Antenna Simulator** - Beast captures from several made-up antennas with known positions and clocks
+- [x] **Phase 8: Multi-Antenna Simulator** - Beast captures from several made-up antennas with known positions and clocks
 - [ ] **Phase 9: Calibration Solver** - Find the other antennas' positions and clocks from aircraft stopped at the gate
 - [ ] **Phase 10: Accuracy Study** - How accurate it can be, by antenna spacing, timing error and number of gates
 
@@ -178,7 +178,7 @@ is in the database.
 **Success Criteria** (what must be TRUE):
   1. Same seed, byte-identical captures; they read back through the normal Beast reader.
   2. Arrival-time differences match the geometry and clocks in the truth file.
-**Plans**: TBD
+**Plans**: 08-01 (complete, 2026-12-15)
 
 ### Phase 9: Calibration Solver
 **Goal**: Antenna positions relative to one surveyed antenna, with honest error bars, from parked aircraft.
@@ -212,7 +212,7 @@ is in the database.
 | 5. Normalized Database | 0/TBD | Not started | - |
 | 6. Live Database Writer and 24/7 Operation | 0/TBD | Not started | - |
 | 7. Surface Positions | 1/1 | Complete | 2026-12-15 |
-| 8. Multi-Antenna Simulator | 0/TBD | Not started | - |
+| 8. Multi-Antenna Simulator | 1/1 | Complete | 2026-12-15 |
 | 9. Calibration Solver | 0/TBD | Not started | - |
 | 10. Accuracy Study | 0/TBD | Not started | - |
 
