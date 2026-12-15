@@ -43,6 +43,7 @@ from adsb_trust.wire.beast import MLAT_MASK, BeastFrame, encode_frame
 
 CLOCK_HZ = 12e6
 FT_M = 0.3048
+HEIGHT_ERROR_M = 5.0  # how well the installer knows an antenna's height (our guess)
 ORD = (41.9786, -87.9048)
 MDW = (41.7860, -87.7524)
 # level flight: over a long capture the demo climbs and descents would leave the valid range
@@ -215,7 +216,7 @@ def simulate(cfg: SimConfig) -> SimResult:
 
 
 def config_toml(cfg: SimConfig) -> str:
-    """What a real user would write down: the surveyed antenna and the file names."""
+    """What a real user would write down: the surveyed antenna, rough heights, file names."""
     ref, *others = cfg.antennas
     lat, lon, alt = cfg.reference
     lines = [
@@ -230,8 +231,12 @@ def config_toml(cfg: SimConfig) -> str:
         f"lon = {lon}",
         f"alt_m = {alt}",
     ]
+    rng = np.random.default_rng([cfg.seed, 4])
+    frame = LocalFrame(*cfg.reference)
     for a in others:
+        measured = frame.geodetic(np.array(a.enu_m))[2] + rng.normal(0.0, HEIGHT_ERROR_M)
         lines += ["", "[[antenna]]", f'name = "{a.name}"', f'capture = "{a.name}.beast"']
+        lines += [f"alt_m = {measured:.1f}", f"alt_sigma_m = {HEIGHT_ERROR_M}"]
     return "\n".join(lines) + "\n"
 
 

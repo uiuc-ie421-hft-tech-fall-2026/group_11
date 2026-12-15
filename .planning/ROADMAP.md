@@ -44,7 +44,7 @@ is in the database.
 
 - [x] **Phase 7: Surface Positions** - Aircraft on the ground get a position, so parked planes can be used as reference transmitters
 - [x] **Phase 8: Multi-Antenna Simulator** - Beast captures from several made-up antennas with known positions and clocks
-- [ ] **Phase 9: Calibration Solver** - Find the other antennas' positions and clocks from aircraft stopped at the gate
+- [x] **Phase 9: Calibration Solver** - Find the other antennas' positions and clocks from aircraft stopped at the gate
 - [ ] **Phase 10: Accuracy Study** - How accurate it can be, by antenna spacing, timing error and number of gates
 
 ## Execution Notes
@@ -189,7 +189,7 @@ is in the database.
   1. Captures with unrelated, drifting clocks are lined up without being told the offset.
   2. On simulated data the true positions lie within the reported error bars.
   3. Too few aircraft or poor geometry is reported, never hidden behind a confident number.
-**Plans**: TBD
+**Plans**: 09-01 (complete, 2026-12-15; real captures still to come)
 
 ### Phase 10: Accuracy Study
 **Goal**: Know when this works before asking for real antennas.
@@ -213,7 +213,7 @@ is in the database.
 | 6. Live Database Writer and 24/7 Operation | 0/TBD | Not started | - |
 | 7. Surface Positions | 1/1 | Complete | 2026-12-15 |
 | 8. Multi-Antenna Simulator | 1/1 | Complete | 2026-12-15 |
-| 9. Calibration Solver | 0/TBD | Not started | - |
+| 9. Calibration Solver | 1/1 | Complete (simulated data only) | 2026-12-15 |
 | 10. Accuracy Study | 0/TBD | Not started | - |
 
 Parked (not in this roadmap): the spoofing test suite, whose Phase 2 (spoof injection and answer

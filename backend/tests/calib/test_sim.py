@@ -82,7 +82,7 @@ def test_cli_config_does_not_leak_the_answer(tmp_path: Path) -> None:
     res = CliRunner().invoke(app, args)
     assert res.exit_code == 0, res.output
     cfg = tomllib.loads((tmp_path / "s/calibration.toml").read_text())
-    assert [set(a) for a in cfg["antenna"]] == [{"name", "capture"}] * 3
+    assert [set(a) for a in cfg["antenna"]] == [{"name", "capture", "alt_m", "alt_sigma_m"}] * 3
     assert json.loads((tmp_path / "s/truth.json").read_text())["synthetic"] is True
 
 
