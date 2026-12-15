@@ -29,7 +29,7 @@ Unknown values are **left out of the line, never written as 0**. A missing `gs_k
 | `t_recv` | seconds | When our computer received it (live feeds only). |
 | `lat`, `lon` | degrees WGS84 | Claimed position. Always both or neither. |
 | `alt_baro_ft`, `alt_geom_ft` | feet | Barometric and GNSS altitude. |
-| `on_ground` | bool | aircraft.json's `alt_baro: "ground"` becomes `on_ground: true` with no altitude. |
+| `on_ground` | bool | aircraft.json's `alt_baro: "ground"` becomes `on_ground: true` with no altitude. Beast surface-position messages (type codes 5-8) are `true` as well. |
 | `gs_kt`, `track_deg`, `vrate_fpm` | knots, degrees, ft/min | Claimed velocity. |
 | `callsign`, `squawk`, `category` | text | Identity. |
 | `rssi_dbfs` | dBFS (<= 0) | Received signal strength. Per message from Beast; an 8-message average in aircraft.json; absent in SBS. |
@@ -106,6 +106,12 @@ uv run adsbt convert hesperus-json ../fixtures/hesperus/test.txt --out ../data/r
 uv run adsbt convert sbs capture.sbs --out ../data/recordings/x [--tz America/Chicago]
 uv run adsbt convert beast capture.beast --out ../data/recordings/y [--beast-clock 12e6] [--t0 EPOCH]
 ```
+
+Aircraft on the ground send a *surface* position, which repeats every 90 degrees of latitude and
+longitude, so it needs a point within 45 NM to decode. `convert beast` uses the receiver's location
+from `configs/receiver.toml`; if that is not set, give `--surface-ref 41.98,-87.90` or an airport
+code (`--surface-ref KORD`). Without either, those lines keep `on_ground`, `gs_kt` and the raw
+`cpr_*` fields but have no `lat`/`lon`.
 
 Add `--gzip` for `obs.jsonl.gz`, `--synthetic` for made-up traffic, `--receiver` for another
 receiver config.

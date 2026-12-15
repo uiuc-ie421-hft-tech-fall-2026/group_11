@@ -40,7 +40,17 @@ is in the database.
 - [ ] **Phase 5: Normalized Database** - PostgreSQL schema, migrations, batch loader and example queries
 - [ ] **Phase 6: Live Database Writer and 24/7 Operation** - Decoder output written to the database in parallel with the globe; reconnects, many receivers, partitions, health
 
+**Calibration track** (added 2026-12-15 at the professor's suggestion; does not need the database):
+
+- [x] **Phase 7: Surface Positions** - Aircraft on the ground get a position, so parked planes can be used as reference transmitters
+- [ ] **Phase 8: Multi-Antenna Simulator** - Beast captures from several made-up antennas with known positions and clocks
+- [ ] **Phase 9: Calibration Solver** - Find the other antennas' positions and clocks from aircraft stopped at the gate
+- [ ] **Phase 10: Accuracy Study** - How accurate it can be, by antenna spacing, timing error and number of gates
+
 ## Execution Notes
+
+- **Calibration track (7-10).** Runs beside the database (5-6) and reads Beast files, not the
+  database. The database stays the main focus. One PR per phase, each built on the one before.
 
 - **Order.** 1 → 2 → 3 → 4 is the path to the professor's first goal. Phase 5 needs only Phase 1
   (it loads recordings and Beast captures), so it can start in parallel with Phases 2-4 if the team
@@ -150,6 +160,47 @@ is in the database.
   6. A soak test runs the replayed recording in a loop for at least an hour without memory growth or errors.
 **Plans**: TBD
 
+### Phase 7: Surface Positions
+**Goal**: A Beast capture's aircraft on the ground come out with a position and `on_ground`.
+**In plain words**: Parked planes were being filed under "other"; now we know where they stand.
+**Depends on**: Phase 1
+**Requirements**: CAL-01
+**Success Criteria** (what must be TRUE):
+  1. The surface pair in Sun's textbook decodes to the book's position.
+  2. Without a reference point within 45 NM no position is guessed.
+**Plans**: 07-01 (complete, 2026-12-15)
+
+### Phase 8: Multi-Antenna Simulator
+**Goal**: One command writes what several antennas would each record, plus the true answer.
+**In plain words**: Fake antennas whose positions we know, so the solver can be marked.
+**Depends on**: Phase 7
+**Requirements**: CAL-02
+**Success Criteria** (what must be TRUE):
+  1. Same seed, byte-identical captures; they read back through the normal Beast reader.
+  2. Arrival-time differences match the geometry and clocks in the truth file.
+**Plans**: TBD
+
+### Phase 9: Calibration Solver
+**Goal**: Antenna positions relative to one surveyed antenna, with honest error bars, from parked aircraft.
+**In plain words**: Planes at the gate do not move, so they tell us where our antennas are.
+**Depends on**: Phase 8
+**Requirements**: CAL-03, CAL-04, CAL-05
+**Success Criteria** (what must be TRUE):
+  1. Captures with unrelated, drifting clocks are lined up without being told the offset.
+  2. On simulated data the true positions lie within the reported error bars.
+  3. Too few aircraft or poor geometry is reported, never hidden behind a confident number.
+**Plans**: TBD
+
+### Phase 10: Accuracy Study
+**Goal**: Know when this works before asking for real antennas.
+**In plain words**: How far apart, how many gates, how good a clock.
+**Depends on**: Phase 9
+**Requirements**: CAL-06
+**Success Criteria** (what must be TRUE):
+  1. readsb's own timestamp error is measured on synthetic IQ, not assumed.
+  2. `docs/calibration.md` has the table and says what to ask the professor for.
+**Plans**: TBD
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
@@ -160,6 +211,10 @@ is in the database.
 | 4. Live Globe (Group 5) | 1/1 | Complete | 2026-12-11 |
 | 5. Normalized Database | 0/TBD | Not started | - |
 | 6. Live Database Writer and 24/7 Operation | 0/TBD | Not started | - |
+| 7. Surface Positions | 1/1 | Complete | 2026-12-15 |
+| 8. Multi-Antenna Simulator | 0/TBD | Not started | - |
+| 9. Calibration Solver | 0/TBD | Not started | - |
+| 10. Accuracy Study | 0/TBD | Not started | - |
 
 Parked (not in this roadmap): the spoofing test suite, whose Phase 2 (spoof injection and answer
 key) was completed on 2026-12-10 and lives in `SpoofingTestSuite/`.

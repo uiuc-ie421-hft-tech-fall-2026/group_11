@@ -4,6 +4,10 @@ Every frame is decoded on its own with pyModeS ``decode()``. Positions come from
 even/odd pairing (see cpr_pairing). Time is the 48-bit MLAT counter divided by the clock
 rate, relative to the first frame (12 MHz for dump1090/readsb; 1 GHz for Radarcape).
 
+Surface positions (type codes 5-8, aircraft on the ground) get ``on_ground: true``. They only
+get a lat/lon when ``surface_ref`` (a point within 45 NM, normally the receiver) is given,
+because surface CPR repeats every 90 degrees.
+
 Sources:
     Signal byte: dump1090-fa net_io.c writes round(sqrt(power) * 255),
     https://github.com/flightaware/dump1090. Message decoding: pyModeS 3.7.0 (J. Sun et al.,
@@ -22,7 +26,7 @@ from typing import Any
 import pyModeS
 
 from adsb_trust.ingest.common import as_float, as_int, finalize
-from adsb_trust.ingest.cpr_pairing import CprPairer
+from adsb_trust.ingest.cpr_pairing import CprPairer, SurfaceCprPairer
 from adsb_trust.schema.capability import Capability
 from adsb_trust.schema.observation import OBS_SCHEMA_VERSION, Kind, Observation
 from adsb_trust.wire.beast import MLAT_MASK, BeastFrame, BeastReader
@@ -53,7 +57,7 @@ def kind_for(df: int | None, tc: int | None, crc_ok: bool) -> Kind:
         return "other"
     if 1 <= tc <= 4:
         return "ident"
-    if 9 <= tc <= 18 or 20 <= tc <= 22:
+    if 5 <= tc <= 18 or 20 <= tc <= 22:
         return "position"
     if tc == 19:
         return "velocity"
@@ -118,11 +122,16 @@ def frames_from_bytes(chunks: Iterable[bytes]) -> tuple[list[BeastFrame], BeastR
 
 
 def convert(
-    chunks: Iterable[bytes], *, clock_hz: float = DEFAULT_CLOCK_HZ, t0: float | None = None
+    chunks: Iterable[bytes],
+    *,
+    clock_hz: float = DEFAULT_CLOCK_HZ,
+    t0: float | None = None,
+    surface_ref: tuple[float, float] | None = None,
 ) -> BeastResult:
     frames, reader = frames_from_bytes(chunks)
     clock = _Clock(clock_hz)
     pairer = CprPairer()
+    surface = SurfaceCprPairer(surface_ref) if surface_ref is not None else None
     skipped = {
         "heartbeats": 0,
         "mode_ac": 0,
@@ -157,10 +166,17 @@ def convert(
         fields: dict[str, Any] = {}
         if crc_ok:
             fields = _decoded_fields(d)
+            if tc is not None and 5 <= tc <= 8:
+                fields["on_ground"] = True
             if kind == "position" and fields["cpr_fmt"] is not None and tc is not None and tc < 19:
-                pos = pairer.add(
-                    icao_raw.lower(), t, fields["cpr_fmt"], fields["cpr_lat"], fields["cpr_lon"]
-                )
+                icao = icao_raw.lower()
+                cpr = fields["cpr_fmt"], fields["cpr_lat"], fields["cpr_lon"]
+                if tc >= 9:
+                    pos = pairer.add(icao, t, *cpr)
+                elif surface is not None:
+                    pos = surface.add(icao, t, *cpr, gs_kt=fields["gs_kt"])
+                else:
+                    pos = None
                 if pos is not None:
                     fields["lat"], fields["lon"] = round(pos[0], 6), round(pos[1], 6)
         out.append(

@@ -89,3 +89,26 @@ def test_receiver_config_is_used(repo: Path, tmp_path: Path) -> None:
     )
     m = json.loads((tmp_path / "o" / "manifest.json").read_text())
     assert m["receiver"] == {"alt_m": None, "lat": 40.1, "lon": -88.2, "provenance": "configured"}
+
+
+@pytest.mark.parametrize(
+    ("arg", "ref"),
+    [("41.98,-87.90", (41.98, -87.90)), ("kord", (41.98, -87.90)), (None, (40.0, -88.0))],
+)
+def test_beast_surface_ref(
+    repo: Path, tmp_path: Path, arg: str | None, ref: tuple[float, float]
+) -> None:
+    rec = tmp_path / "r.toml"
+    rec.write_text('[receiver]\nprovenance = "configured"\nlat = 40.0\nlon = -88.0\n')
+    args = ["convert", "beast", str(cases(repo)[2][1]), "--out", str(tmp_path / "o")]
+    args += ["--receiver", str(rec)] + (["--surface-ref", arg] if arg else [])
+    run(args)
+    got = json.loads((tmp_path / "o/manifest.json").read_text())["converter"]["options"]
+    lat, lon = (float(x) for x in got["surface_ref"].split(","))
+    assert (lat, lon) == pytest.approx(ref, abs=0.02)  # KORD is looked up by pyModeS
+
+
+@pytest.mark.parametrize("bad", ["1,2,3", "x,y", "95,0", "ZZZZZ"])
+def test_beast_bad_surface_ref(repo: Path, tmp_path: Path, bad: str) -> None:
+    args = ["convert", "beast", str(cases(repo)[2][1]), "--out", str(tmp_path / "o")]
+    assert runner.invoke(app, [*args, "--surface-ref", bad]).exit_code == 2

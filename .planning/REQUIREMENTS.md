@@ -59,6 +59,15 @@
 - [ ] **OPS-03**: Message tables are partitioned by time and a retention setting drops or archives old partitions, so storage stays bounded
 - [ ] **OPS-04**: The pipeline reports its health (messages per second per receiver, decoder up or down, database lag, dropped samples) in a form the team can watch
 
+### Antenna Calibration (professor's suggestion, added 2026-12-15)
+
+- [x] **CAL-01**: Aircraft on the ground are decoded to a position (surface CPR), given a reference point within 45 NM
+- [ ] **CAL-02**: A simulator writes one Beast capture per antenna from known antenna positions, clocks and parked aircraft, with the truth kept in a separate file
+- [ ] **CAL-03**: Aircraft that are fully stopped are found automatically and their positions averaged
+- [ ] **CAL-04**: Captures from receivers with unrelated clocks are time-aligned from the messages they have in common
+- [ ] **CAL-05**: The other antennas' positions relative to one surveyed antenna are solved from parked aircraft, with uncertainties, and weak geometry is reported
+- [ ] **CAL-06**: A study states the accuracy to expect by antenna spacing, timing error and number of gates
+
 ## v2 Requirements
 
 ### Analysis
@@ -83,7 +92,7 @@
 | RF transmission | Receive only |
 | Spoofing detection, injection and detector comparison (for now) | Parked in `SpoofingTestSuite/`; returns as ANA-02 after the database |
 | Extending Group 10's globe or reviving its Julia backend | The target globe is Group 5's; Group 10's project was removed on 2026-12-11 (Matthew), keeping only `test.txt` in `fixtures/hesperus/` |
-| Multilateration / angle-of-arrival | Needs synchronised multi-receiver or multi-antenna phase data; possible future analysis on stored data, not v1 |
+| Multilateration of aircraft / angle-of-arrival | Locating *aircraft* by timing or phase is not v1. Locating our own *antennas* from parked aircraft is in scope since 2026-12-15 (CAL) |
 
 ## Traceability
 
@@ -120,10 +129,16 @@
 | OPS-02 | Phase 6 | Pending |
 | OPS-03 | Phase 6 | Pending |
 | OPS-04 | Phase 6 | Pending |
+| CAL-01 | Phase 7 | Complete |
+| CAL-02 | Phase 8 | Pending |
+| CAL-03 | Phase 9 | Pending |
+| CAL-04 | Phase 9 | Pending |
+| CAL-05 | Phase 9 | Pending |
+| CAL-06 | Phase 10 | Pending |
 
 **Coverage:**
-- v1 requirements: 31 total
-- Mapped to phases: 31
+- v1 requirements: 37 total
+- Mapped to phases: 37
 - Unmapped: 0 ✓
 
 ---
