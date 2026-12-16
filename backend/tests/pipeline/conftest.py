@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import shutil
 import socket
 from pathlib import Path
@@ -11,10 +12,15 @@ from adsb_trust.iq.synth import SynthConfig, write_synth
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
-def free_port() -> int:
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        return int(s.getsockname()[1])
+def output_ports() -> tuple[int, int, int]:
+    """Free (beast, raw, sbs) ports. The SBS port must not end in 5: readsb then also opens the
+    ports ending in 6 to 9 (net_io.c), which may be taken."""
+    for base in range(20000, 30000, 10):
+        with contextlib.ExitStack() as held, contextlib.suppress(OSError):
+            for port in range(base, base + 3):
+                held.enter_context(socket.create_server(("127.0.0.1", port)))
+            return base, base + 1, base + 2
+    raise RuntimeError("no free ports")
 
 
 def need(*binaries: str) -> None:
@@ -47,9 +53,9 @@ def write_configs(
     lines = ['[iq]\nsource = "src.toml"']
     for d in decoders:
         lines.append(f'[[decoder]]\nkind = "{d}"')
+    beast, raw, sbs = output_ports()
     lines.append(
-        f"[output]\nbeast_port = {free_port()}\nsbs_port = {free_port()}\n"
-        f"raw_port = {free_port()}"
+        f"[output]\nbeast_port = {beast}\nsbs_port = {sbs}\nraw_port = {raw}"
         + ('\njson_dir = "json"' if json_dir else "")
         + (f'\ndb_file = "{FIXTURES / "aircraft-mini.csv.gz"}"' if db else "")
     )
