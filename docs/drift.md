@@ -3,6 +3,20 @@
 Are our antennas still behaving the way they did a few minutes ago? Every stream is compared with
 one reference stream. Only drift is reported; the IQ is never changed.
 
+```bash
+uv run --project backend adsbt drift run configs/drift.toml --out data/drift/report.jsonl
+```
+
+```
+   window (s) stream      phase      gain      time  planes  notes
+        30-40 rx2      +15.0 deg +0.25 dB   +9.5 ns       4
+        40-50 rx2      +20.0 deg +0.33 dB  +12.8 ns       4  DRIFT: phase
+```
+
+`DRIFT` means a limit in `[drift]` was passed. With too few aircraft, or aircraft that disagree,
+the line says so and never raises an alert. Unknown values are a dash (left out of the JSON).
+Results on our own recording are in `report.md`.
+
 ## Configure the streams
 
 `configs/drift.toml` lists one `[[stream]]` per antenna, and which one is the reference. Each
@@ -28,7 +42,21 @@ uv run --project backend adsbt drift sim data/drift/demo --phase 30 --gain 0.5 -
 This writes IQ from two made-up antennas that hear the same parked aircraft. The second one drifts
 by 30 degrees, 0.5 dB and 20 ns per minute (`truth.json`).
 
-## Measure
+## How drift is worked out
+
+An aircraft at the gate does not move, so its phase, gain and time difference between two antennas
+should stay the same. For every window, each aircraft is compared with its own baseline (its first
+`baseline_s` at rest), and the median over the aircraft is the drift. Newly stopped aircraft join
+as long as at least `min_planes` known ones agree. Otherwise the baseline starts again, and `since`
+in the JSON says when.
+
+- Phase may turn by less than half a circle between two windows; a faster turn is misread.
+- Use a fixed receiver gain. Automatic gain looks like gain drift.
+- The result says that two antennas changed relative to each other, not which one.
+
+To add a method, see the top of `backend/src/adsb_trust/drift/track.py`, then set `method`.
+
+## Measure only
 
 ```bash
 uv run --project backend adsbt drift measure configs/drift.toml --out data/drift/measured.jsonl

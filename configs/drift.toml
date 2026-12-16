@@ -29,7 +29,7 @@ window_s = 30                  # one report line per window
 baseline_s = 120               # an aircraft's first seconds at rest; drift is measured from here
 min_stop_s = 30
 max_move_m = 15
-min_planes = 2                 # fewer: reported, but marked low confidence
+min_planes = 2                 # fewer: reported with low confidence, never an alert
 min_messages = 5
 min_coherence = 0.6            # 1 = the two signals are identical apart from phase and gain
 outlier_deg = 10

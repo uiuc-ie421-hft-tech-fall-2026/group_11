@@ -65,8 +65,8 @@
 - [x] **CAL-02**: Any number of IQ streams are listed in a config file and read sample-aligned; a file can be replaced by a live source without changing code
 - [x] **CAL-03**: A simulator writes multi-stream IQ with known phase, gain and time drift
 - [x] **CAL-04**: Phase, gain and time difference from the reference stream are measured per message of aircraft on the ground
-- [ ] **CAL-05**: Drift since a baseline is reported per stream and time window, with the number of planes used; missing or thin data is said so, never filled in
-- [ ] **CAL-06**: The detection method, its windows and its alert limits are set in the config file, and another method can be added without changing the rest
+- [x] **CAL-05**: Drift since a baseline is reported per stream and time window, with the number of planes used; missing or thin data is said so, never filled in
+- [x] **CAL-06**: The detection method, its windows and its alert limits are set in the config file, and another method can be added without changing the rest
 
 ## v2 Requirements
 
@@ -134,8 +134,8 @@
 | CAL-02 | Phase 8 | Complete |
 | CAL-03 | Phase 8 | Complete |
 | CAL-04 | Phase 9 | Complete |
-| CAL-05 | Phase 10 | Pending |
-| CAL-06 | Phase 10 | Pending |
+| CAL-05 | Phase 10 | Complete |
+| CAL-06 | Phase 10 | Complete |
 
 **Coverage:**
 - v1 requirements: 37 total
