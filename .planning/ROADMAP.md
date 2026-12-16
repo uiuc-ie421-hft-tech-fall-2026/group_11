@@ -199,7 +199,7 @@ is in the database.
 **Success Criteria** (what must be TRUE):
   1. readsb's own timestamp error is measured on synthetic IQ, not assumed.
   2. `docs/calibration.md` has the table and says what to ask the professor for.
-**Plans**: 10-01 (complete, 2026-12-15)
+**Plans**: 10-01 (complete, 2026-12-16)
 
 ## Progress
 
@@ -214,7 +214,7 @@ is in the database.
 | 7. Surface Positions | 1/1 | Complete | 2026-12-15 |
 | 8. Multi-Antenna Simulator | 1/1 | Complete | 2026-12-15 |
 | 9. Calibration Solver | 1/1 | Complete (simulated data only) | 2026-12-15 |
-| 10. Accuracy Study | 1/1 | Complete | 2026-12-15 |
+| 10. Accuracy Study | 1/1 | Complete | 2026-12-16 |
 
 Parked (not in this roadmap): the spoofing test suite, whose Phase 2 (spoof injection and answer
 key) was completed on 2026-12-10 and lives in `SpoofingTestSuite/`.

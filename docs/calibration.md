@@ -57,10 +57,17 @@ ellipsoid (check the exact value with NOAA's geoid calculator, https://geodesy.n
 
 - **Height must be given.** Parked aircraft are all at about the same height, so moving an antenna
   up or down hardly changes the data. Without `alt_m` the answer is marked weak.
-- **Reported aircraft positions are metres off**, and this usually matters more than timing. More
-  gates and more antennas help; a longer recording of the same aircraft does not.
+- **readsb stamps weak signals up to about 150 ns (45 m) later than strong ones.** This fixed error is
+  the main limit. Aircraft positions being metres off comes next. More gates help; a longer recording
+  of the same aircraft does not.
 - **Gates must lie in different directions.** One distant airport is nearly a single direction.
 - **Antennas on one roof cannot be told apart** this way: their spacing is smaller than the error.
+
+## How accurate
+
+Simulated, with 12 gates around an airport: median error 86 m, and one antenna in ten off by more than
+about 300 m. With 30 gates: 61 m. From downtown, using O'Hare and Midway: 199 m. All cases, the readsb
+measurement and the assumptions are in [`report.md`](../report.md).
 
 ## Reading the report
 
