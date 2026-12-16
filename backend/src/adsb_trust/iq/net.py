@@ -58,7 +58,7 @@ class IqServer:
         self.wait_for_client = wait_for_client
         self.client_queue_chunks = client_queue_chunks
         self.stats = ServerStats()
-        self._clients: set[asyncio.Queue[bytes | None]] = set()
+        self._clients: dict[asyncio.Queue[bytes | None], asyncio.StreamWriter] = {}
         self._first_client = asyncio.Event()
         self._server: asyncio.Server | None = None
 
@@ -73,7 +73,7 @@ class IqServer:
 
     async def _handle(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
         q: asyncio.Queue[bytes | None] = asyncio.Queue(self.client_queue_chunks)
-        self._clients.add(q)
+        self._clients[q] = writer
         self.stats.clients_served += 1
         self._first_client.set()
         try:
@@ -83,7 +83,7 @@ class IqServer:
         except (ConnectionError, OSError):
             pass
         finally:
-            self._clients.discard(q)
+            self._clients.pop(q, None)
             writer.close()
             with contextlib.suppress(ConnectionError, OSError):
                 await writer.wait_closed()
@@ -93,8 +93,9 @@ class IqServer:
             try:
                 q.put_nowait(chunk)
             except asyncio.QueueFull:
-                self._clients.discard(q)
                 self.stats.clients_dropped_slow += 1
+                # close() would wait for a client that may never read again
+                self._clients.pop(q).transport.abort()
                 with contextlib.suppress(asyncio.QueueEmpty):
                     while True:
                         q.get_nowait()
