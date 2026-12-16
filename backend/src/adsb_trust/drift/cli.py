@@ -6,11 +6,34 @@ Sources: none needed (command line only).
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 
 import typer
 
+if TYPE_CHECKING:
+    from adsb_trust.drift.track import Report
+
 app = typer.Typer(help="Calibration drift between IQ streams.", no_args_is_help=True)
+
+
+HEADER = f"{'window (s)':>13} {'stream':<8}{'phase':>9}{'gain':>10}{'time':>10}  planes  notes"
+
+
+def _line(r: Report) -> str:
+    """One row of the table; unknown values are shown as a dash."""
+    values = [
+        "-".rjust(width) if v is None else f"{v:+.{digits}f} {unit}".rjust(width)
+        for v, digits, unit, width in (
+            (r.phase_deg, 1, "deg", 10),
+            (r.gain_db, 2, "dB", 9),
+            (r.time_ns, 1, "ns", 10),
+        )
+    ]
+    notes = [f"DRIFT: {', '.join(r.alerts)}"] if r.alerts else []
+    notes += [r.reason] if r.reason else []
+    notes += [f"left out: {', '.join(r.left_out)}"] if r.left_out else []
+    span = f"{r.start:g}-{r.end:g}"
+    return f"{span:>13} {r.stream:<8}{''.join(values)}  {r.planes:>6}  {'; '.join(notes)}".rstrip()
 
 
 @app.callback()
@@ -73,3 +96,48 @@ def measure_command(
         f"ground, {len(stops)} stops; {stats.too_late} came too late",
         err=True,
     )
+
+
+@app.command("run")
+def run_command(
+    config: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="drift.toml")],
+    out: Annotated[
+        Path | None, typer.Option(help="Also write the report here, one JSON line per window")
+    ] = None,
+) -> None:
+    """Report how far each stream's phase, gain and time have drifted, window by window."""
+    import contextlib
+    import json
+    from dataclasses import asdict
+
+    from adsb_trust.drift.config import load_config
+    from adsb_trust.drift.decode import DecoderError
+    from adsb_trust.drift.measure import MeasureStats, messages
+    from adsb_trust.drift.track import make_method
+
+    stats = MeasureStats()
+    try:
+        cfg = load_config(config)
+        method = make_method(cfg)
+        with out.open("w", encoding="utf-8") if out else contextlib.nullcontext() as file:
+
+            def show(reports: list[Report]) -> None:
+                for r in reports:
+                    typer.echo(_line(r))
+                    if file is not None:
+                        row = {
+                            k: round(v, 3) if isinstance(v, float) else v
+                            for k, v in asdict(r).items()
+                            if v is not None and v != ()
+                        }
+                        file.write(json.dumps(row) + "\n")
+                        file.flush()
+
+            typer.echo(HEADER)
+            for m in messages(cfg, stats):
+                show(method.add(m))
+            show(method.finish(stats.seconds))
+    except (ValueError, KeyError, OSError, DecoderError) as e:
+        typer.echo(f"error: {e}", err=True)
+        raise typer.Exit(2) from e
+    typer.echo(f"{stats.seconds:.1f} s read, {stats.messages} messages", err=True)
