@@ -2,7 +2,8 @@
 // Changed by Group 11 (2026-12-11), each change marked "Group 11":
 //   - aircraft come from the decoder (live_feed.js) instead of 50 random planes
 //     (the random demo is still there: open the page with ?demo=random);
-//   - runs without a Cesium Ion token, using the Natural Earth II imagery bundled with Cesium;
+//   - runs without a Cesium Ion token, using OpenStreetMap over the Natural Earth II
+//     imagery bundled with Cesium (the latter alone when offline);
 //   - an aircraft whose 3D model file is missing is drawn as a point (web/MODELS.md);
 //   - aircraft of unknown type are included ("Other / unknown" in the type filter);
 //   - the collision panel shows nautical miles (it showed metres labelled NM), and the
@@ -29,8 +30,23 @@ if (!HAS_ION_TOKEN) {
 }
 const viewer = new Cesium.Viewer("cesiumContainer", viewerOptions);
 
+// Group 11: street map on top of the bundled one, which is a plain green blur when zoomed in.
+// Without internet its tiles do not load and the bundled map stays visible.
+// Sources: Cesium OpenStreetMapImageryProvider
+// (https://cesium.com/learn/cesiumjs/ref-doc/OpenStreetMapImageryProvider.html);
+// map data (c) OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+if (!HAS_ION_TOKEN) {
+  viewer.imageryLayers.addImageryProvider(new Cesium.OpenStreetMapImageryProvider({
+    url: "https://tile.openstreetmap.org/",
+    maximumLevel: 19,
+    credit: new Cesium.Credit(
+      '<a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a>', true)
+  }));
+}
+
+// Group 11: start 150 km up (was 15 km), so that the traffic around Chicago is in view
 viewer.camera.flyTo({
-  destination: Cesium.Cartesian3.fromDegrees(-87.6298, 41.8781, 15000),
+  destination: Cesium.Cartesian3.fromDegrees(-87.75, 41.9, 150000),
   duration: 2
 });
 
@@ -320,22 +336,30 @@ function getVelocityMeterSec(a) {
   return velocityECEF;
 }
 
-// Function to track camera to a specific aircraft
+// Follow a specific aircraft.
+// Group 11: the camera used to fly to the aircraft's own position, which is inside its 3D model.
+// It now follows from VIEW_FROM (metres east, north, up of the aircraft); a double click on the
+// aircraft or its cone does the same, and the home button or a double click elsewhere stops it.
+// Source: Cesium Viewer.trackedEntity and Entity.viewFrom,
+// https://cesium.com/learn/cesiumjs/ref-doc/Viewer.html#trackedEntity
+const VIEW_FROM = new Cesium.Cartesian3(0, -4000, 2500);
+
 function trackAircraft(hex) {
-  const ac = aircraftStates.find(a => a.hex === hex);
-  if (!ac) return;
-  
-  const pos = Cesium.Cartesian3.fromDegrees(ac.lon, ac.lat, ac.alt_baro * 0.3048);
-  viewer.camera.flyTo({
-    destination: pos,
-    orientation: {
-      heading: Cesium.Math.toRadians(ac.track),
-      pitch: Cesium.Math.toRadians(-30),
-      roll: 0.0
-    },
-    duration: 1.0
-  });
+  const ent = aircraftEntities.get(hex);
+  if (!ent) return;
+  viewer.selectedEntity = ent;
+  viewer.trackedEntity = ent;
 }
+
+viewer.screenSpaceEventHandler.setInputAction(click => {
+  const picked = viewer.scene.pick(click.position);
+  const id = picked && picked.id && picked.id.id;
+  if (typeof id === "string" && aircraftEntities.has(id.replace(/_cone$/, ""))) {
+    trackAircraft(id.replace(/_cone$/, ""));
+  } else {
+    viewer.trackedEntity = undefined;
+  }
+}, Cesium.ScreenSpaceEventType.LEFT_DOUBLE_CLICK);
 
 // Update collisionBox UI based on alerts[]
 function updateCollisionBox(alerts) {
@@ -436,6 +460,7 @@ function updateEntities() {
         id: ac.hex,
         name: ac.flight,
         position: pos,
+        viewFrom: VIEW_FROM, // Group 11
         orientation: orientation,
         // Group 11: a point when no redistributable model exists for this type
         model: modelUri ? {
@@ -443,6 +468,9 @@ function updateEntities() {
           scale: getModelSizeForAircraft(ac.icaoType),
           minimumPixelSize: 64,
           maximumScale: 2000,
+          // Group 11: tinted, because the pale models vanish against a street map
+          color: Cesium.Color.fromCssColorString("#c2185b"),
+          colorBlendAmount: 0.7,
           colorBlendMode: Cesium.ColorBlendMode.MIX
         } : undefined,
         point: modelUri ? undefined : {
@@ -462,6 +490,7 @@ function updateEntities() {
           fillColor: Cesium.Color.WHITE,
           style: Cesium.LabelStyle.FILL_AND_OUTLINE,
           outlineWidth: 2,
+          pixelOffset: new Cesium.Cartesian2(0, 24), // Group 11: below the aircraft, not on it
           verticalOrigin: Cesium.VerticalOrigin.TOP
         }
       });
@@ -477,6 +506,8 @@ function updateEntities() {
     if (!coneEntities.has(coneId)) {
       const coneEnt = viewer.entities.add({
         id: coneId,
+        name: ac.flight, // Group 11
+        viewFrom: VIEW_FROM, // Group 11
         position: coneCenter,
         orientation: new Cesium.ConstantProperty(quat),
         cylinder: {

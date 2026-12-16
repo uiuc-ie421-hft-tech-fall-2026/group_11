@@ -1,0 +1,13 @@
+# Like pipeline.toml, but replays the two-antenna recording and does not save the IQ again
+# (so mbuffer is not needed).
+[iq]
+source = "recording-source.toml"
+
+[[decoder]]
+kind = "readsb"
+
+[output]
+json_dir = "../data/live/json"
+
+[split]
+enabled = false

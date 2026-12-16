@@ -21,6 +21,7 @@ DUMP1090_COMMIT=465e06330372ab0586a6a5063c66b60a8750f2b6
 what=${1:-all}
 prefix=$(mkdir -p "${2:-.tools}" && cd "${2:-.tools}" && pwd)
 mkdir -p "$prefix/bin" "$prefix/src"
+jobs=$(nproc 2>/dev/null || sysctl -n hw.ncpu)   # Linux, macOS
 
 fetch() {  # repo commit dir
   if [ ! -d "$3/.git" ]; then
@@ -33,12 +34,12 @@ fetch() {  # repo commit dir
 
 if [ "$what" = readsb ] || [ "$what" = all ]; then
   fetch "$READSB_REPO" "$READSB_COMMIT" "$prefix/src/readsb"
-  make -C "$prefix/src/readsb" -j"$(nproc)" RTLSDR=no >/dev/null
+  make -C "$prefix/src/readsb" -j"$jobs" RTLSDR=no >/dev/null
   install -m 755 "$prefix/src/readsb/readsb" "$prefix/bin/readsb"
 fi
 if [ "$what" = dump1090-fa ] || [ "$what" = all ]; then
   fetch "$DUMP1090_REPO" "$DUMP1090_COMMIT" "$prefix/src/dump1090"
-  make -C "$prefix/src/dump1090" -j"$(nproc)" \
+  make -C "$prefix/src/dump1090" -j"$jobs" \
     RTLSDR=no BLADERF=no HACKRF=no LIMESDR=no SOAPYSDR=no dump1090 >/dev/null
   install -m 755 "$prefix/src/dump1090/dump1090" "$prefix/bin/dump1090-fa"
 fi

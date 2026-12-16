@@ -4,7 +4,7 @@ kind = "file"
 
 [file]
 path = "../data/iq/rx1_and_rx2.tar.gz"
-member = "rx2.dat"             # name inside the archive: tar -tzf FILE
+member = "20261208T211731.461248969_rx2.dat"   # list the names: tar -tzf FILE
 format = "sc16q11"
 rate = 2400000
 speed = 0                      # as fast as possible; 1 = real time

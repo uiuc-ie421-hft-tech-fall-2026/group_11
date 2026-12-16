@@ -29,8 +29,8 @@ second. `--traffic` makes six made-up aircraft (callsigns `SYN001` to `SYN006`) 
 Chicago, so there is something to watch before the professor's recording arrives. Group 5's
 original random-planes demo is at `http://localhost:8001/?demo=random`.
 
-Without a Cesium Ion token the page uses the low-resolution Natural Earth II imagery that ships
-with Cesium and hides the search box. With a token in `web/.env` (`CESIUM_ION_TOKEN=...`) it
+Without a Cesium Ion token the page uses OpenStreetMap tiles (offline: the low-resolution Natural
+Earth II imagery that ships with Cesium) and hides the search box. With a token in `web/.env` (`CESIUM_ION_TOKEN=...`) it
 uses Cesium's default imagery as before.
 
 ## What Group 11 changed
@@ -39,7 +39,8 @@ uses Cesium's default imagery as before.
 |--------|-------|-----|
 | Aircraft come from the decoder's aircraft.json every second; the random planes only with `?demo=random`. Positions are shown as the decoder reported them (no movement on the browser clock); the status line shows the time in the data. | `public/live_feed.js` (new), `public/atc_collision_tracker.js`, `public/config-fetch.js`, `public/index.html`, `server.js` | VIZ-02, VIZ-03 |
 | Aircraft whose speed or track is unknown are drawn but left out of the collision check. Records without a position or altitude, or with a position older than 60 s, are not drawn. | `public/live_feed.js`, `public/atc_collision_tracker.js` | Real data has gaps that the random planes never had |
-| Runs without a Cesium Ion token (Natural Earth II imagery, no search box). | `public/atc_collision_tracker.js` | VIZ-05 |
+| Clicking a name in the conflict panel, or double-clicking an aircraft or its cone, follows the aircraft from behind and above (the camera used to fly inside the model). Aircraft are tinted and labels sit below them. | `public/atc_collision_tracker.js` | VIZ-05 |
+| Runs without a Cesium Ion token (OpenStreetMap, offline Natural Earth II; no search box). Starts 150 km up instead of 15 km. | `public/atc_collision_tracker.js` | VIZ-05 |
 | An aircraft whose model file is missing is drawn as an orange point instead of failing to load (all of Group 5's models are in the repo now, so this only matters if one is taken out; see `MODELS.md`). | `public/atc_collision_tracker.js` | Licensing (VIZ-01) |
 | Bug: the collision panel showed the closest-approach distance in metres but labelled it NM. Now NM. | `public/atc_collision_tracker.js` | VIZ-04 |
 | Bug: "Max Horizontal Sep (NM)" was read but never used. Now pairs farther apart are skipped; default 10 NM (the value Group 5 had before they changed it to 2000). | `public/atc_collision_tracker.js`, `public/index.html` | VIZ-04 |

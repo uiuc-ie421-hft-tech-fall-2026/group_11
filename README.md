@@ -41,6 +41,9 @@ Plan: [`.planning/ROADMAP.md`](.planning/ROADMAP.md),
 [`.planning/PROJECT.md`](.planning/PROJECT.md). Research for Phases 2-6:
 [`.planning/research/PIPELINE.md`](.planning/research/PIPELINE.md).
 
+Beside the database work, a **calibration drift** report compares our antennas using aircraft stopped
+at the gate (Phases 7-10, done): [`docs/drift.md`](docs/drift.md), results in [`report.md`](report.md).
+
 ## Install
 
 You need Python 3.12 or newer and [uv](https://docs.astral.sh/uv/) (`brew install uv` on
@@ -56,6 +59,41 @@ uv run --project backend adsbt --help
 All commands below are run from the repository root. Output goes under `data/`, which is
 gitignored. To save typing, `alias adsbt="uv run --project backend adsbt"` and drop the
 prefix.
+
+## Quick start: our two-antenna recording
+
+Watch the recording on the globe, and check the two antennas for drift. Run on macOS on 2026-12-16.
+
+```bash
+# once: build readsb (Linux packages: section 3 below; macOS needs the Xcode tools, pkg-config and zstd)
+scripts/build-decoders.sh readsb && export PATH="$PWD/.tools/bin:$PATH"
+(cd web && npm ci)
+
+# once: put the recording where the configs expect it (a link is enough, it is never unpacked)
+mkdir -p data/iq
+ln -s ~/Downloads/20261208T211731.461248969_rx1_and_rx2.tar.gz data/iq/rx1_and_rx2.tar.gz
+```
+
+**Globe**, in two terminals, then open http://localhost:8001:
+
+```bash
+(cd web && node server.js)
+uv run --project backend adsbt pipeline up configs/recording.toml    # real speed, repeats until Ctrl-C
+```
+
+**Drift report**, about 2 minutes for the 19.5 minute recording:
+
+```bash
+uv run --project backend adsbt drift run configs/drift.toml --out data/drift.jsonl
+#    window (s) stream      phase      gain      time  planes  notes
+#          0-30 rx2       +0.0 deg +0.00 dB   +0.0 ns       3  baseline starts here
+#         30-60 rx2       -2.2 deg +0.15 dB   -0.7 ns       3
+```
+
+Another recording: change `path` and `member` in `configs/recording-source.toml` (globe) and
+`configs/drift-rx1.toml`, `configs/drift-rx2.toml` (drift). More antennas, limits and live input are
+set in `configs/drift.toml`. No recording at hand: `adsbt drift sim data/drift/demo` makes one with
+known drift; then run `adsbt drift run data/drift/demo/drift.toml`.
 
 ## Try it
 
@@ -148,7 +186,7 @@ uv run --project backend adsbt pipeline up configs/pipeline.toml
 Open http://localhost:8001. The status line at the bottom left reads `Live: 6 aircraft` and the
 data time, and the six test aircraft (`SYN001` to `SYN006`) appear near Chicago and move as the
 5-minute recording plays. The page reads readsb's aircraft.json every second. Without a Cesium
-Ion token it uses the coarse map bundled with Cesium; put `CESIUM_ION_TOKEN=...` in `web/.env`
+Ion token it uses OpenStreetMap (offline: the coarse map bundled with Cesium); put `CESIUM_ION_TOKEN=...` in `web/.env`
 (git-ignored) for Cesium's normal imagery. Group 5's original random-planes demo is at
 http://localhost:8001/?demo=random. The synthetic IQ file is about 2.9 GB. What we changed in
 Group 5's app and why: [`web/README.md`](web/README.md).
@@ -157,7 +195,7 @@ Group 5's app and why: [`web/README.md`](web/README.md).
 
 ```bash
 cd backend
-uv run pytest -q --cov                   # 180 tests, 98.5% line coverage (CI gate: 90%), about 1 min
+uv run pytest -q --cov                   # 250 tests, 97% line coverage (CI gate: 90%), about 1.5 min
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src
 uv run lint-imports                      # layer rules
@@ -179,8 +217,8 @@ are tested, but they are not in CI. How to run them: [`SpoofingTestSuite/README.
 | Path | What it is |
 |------|------------|
 | `backend/` | Python package `adsb_trust` and the `adsbt` command line (common format, converters, IQ source; database loader to come) |
-| `configs/` | Receiver location, IQ source (`iq-source.toml`), pipeline (`pipeline.toml`) |
-| `docs/` | IQ source, pipeline, recording format, JSON Schemas |
+| `configs/` | Receiver location, IQ source (`iq-source.toml`), pipeline (`pipeline.toml`), the two-antenna recording (`recording.toml`), drift (`drift.toml`) |
+| `docs/` | IQ source, pipeline, drift, recording format, JSON Schemas |
 | `scripts/` | Build readsb and dump1090-fa at pinned commits; fetch the aircraft database |
 | `web/` | Group 5's Cesium globe and Express server, fed by readsb (Phase 4) |
 | `fixtures/` | Small committed inputs: Group 10's `test.txt` (MIT, in `fixtures/hesperus/`) and its converted form, hand-made Beast/SBS captures |
