@@ -42,6 +42,7 @@ class FileSource:
     rate: float | None = None
     speed: float = 1.0
     loop: bool = False
+    member: str | None = None  # one file inside the .tar.gz at ``path``
 
 
 @dataclass(frozen=True)
@@ -50,6 +51,7 @@ class TcpSource:
     port: int
     format: IqFormat = "sc16q11"
     reconnect: bool = True
+    channels: int = 1  # receive channels interleaved in the stream
     rate: float = 2.4e6  # samples/s the stream carries (readsb needs 2.4 MS/s)
 
 
@@ -62,6 +64,7 @@ class PlutoSource:
     gain_db: float | None = None  # only with gain_mode = "manual"
     buffer_samples: int = 65536
     format: IqFormat = "sc16q11"
+    channels: int = 1  # 2 = both receive inputs, sample by sample (RX1 IQ, RX2 IQ, ...)
 
     def setup_commands(self) -> list[list[str]]:
         """iio_attr calls that tune the radio before streaming."""
@@ -72,12 +75,18 @@ class PlutoSource:
              str(self.sample_rate_hz)],
             [*phy, "-i", "-c", "ad9361-phy", "voltage0", "gain_control_mode", self.gain_mode],
         ]  # fmt: skip
+        if self.channels == 2:
+            cmds.append(
+                [*phy, "-i", "-c", "ad9361-phy", "voltage1", "gain_control_mode", self.gain_mode]
+            )
         if self.gain_mode == "manual":
             if self.gain_db is None:
                 raise ValueError("gain_db is required when gain_mode is manual")
-            cmds.append(
-                [*phy, "-i", "-c", "ad9361-phy", "voltage0", "hardwaregain", f"{self.gain_db:g}"]
-            )
+            for rx in range(self.channels):
+                cmds.append(
+                    [*phy, "-i", "-c", "ad9361-phy", f"voltage{rx}", "hardwaregain",
+                     f"{self.gain_db:g}"]
+                )  # fmt: skip
         return cmds
 
     def stream_command(self) -> list[str]:
@@ -88,8 +97,7 @@ class PlutoSource:
             "-b",
             str(self.buffer_samples),
             "cf-ad9361-lpc",
-            "voltage0",
-            "voltage1",
+            *(f"voltage{i}" for i in range(2 * self.channels)),
         ]
 
 
@@ -117,13 +125,18 @@ def load_source(path: Path) -> Source:
             rate=float(t["rate"]) if "rate" in t else None,
             speed=float(t.get("speed", 1.0)),
             loop=bool(t.get("loop", False)),
+            member=t.get("member"),
         )
+    channels = int(t.get("channels", 1))
+    if channels not in (1, 2):
+        raise ValueError(f"{path}: channels must be 1 or 2")
     if kind == "tcp":
         return TcpSource(
             host=str(t.get("host", "127.0.0.1")),
             port=int(t["port"]),
             format=fmt("sc16q11") or "sc16q11",
             reconnect=bool(t.get("reconnect", True)),
+            channels=channels,
             rate=float(t.get("rate", 2.4e6)),
         )
     gain_mode = t.get("gain_mode", "slow_attack")
@@ -137,6 +150,7 @@ def load_source(path: Path) -> Source:
         gain_db=float(t["gain_db"]) if "gain_db" in t else None,
         buffer_samples=int(t.get("buffer_samples", 65536)),
         format=fmt("sc16q11") or "sc16q11",
+        channels=channels,
     )
 
 

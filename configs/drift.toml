@@ -1,0 +1,41 @@
+# Calibration drift: which IQ streams to compare, and how. See docs/drift.md.
+#   adsbt drift sim data/drift/demo      makes a small made-up example with its own drift.toml
+
+reference = "rx1"              # every other stream is compared with this one
+
+[location]                     # any point within 45 NM of the airport (surface positions need it)
+lat = 41.98
+lon = -87.90
+
+# One block per antenna. `source` is an IQ source file like iq-source.toml: a recording now, a
+# live tcp or pluto source later, without changing anything here.
+[[stream]]
+name = "rx1"
+source = "drift-rx1.toml"
+sync_group = "main"            # streams fed by one clock and one oscillator share a group
+
+[[stream]]
+name = "rx2"
+source = "drift-rx2.toml"
+sync_group = "main"
+# channel = 1                  # second channel of a source that carries two
+# offset_samples = 0           # skip samples first, if the recordings do not start together
+# [stream.test_drift]          # add made-up drift, to check that it is reported
+# phase_deg_per_min = 5.0
+
+[drift]
+method = "stopped_planes"
+window_s = 30                  # one report line per window
+baseline_s = 120               # an aircraft's first seconds at rest; drift is measured from here
+min_stop_s = 30
+max_move_m = 15
+min_planes = 2                 # fewer: reported, but marked low confidence
+min_messages = 5
+min_coherence = 0.6            # 1 = the two signals are identical apart from phase and gain
+outlier_deg = 10
+alert_phase_deg = 15
+alert_gain_db = 1.0
+alert_time_ns = 50
+
+[decoder]
+binary = "readsb"

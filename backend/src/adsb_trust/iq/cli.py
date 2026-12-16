@@ -37,11 +37,17 @@ def _fmt(name: str | None) -> IqFormat | None:
     return parse_format(name) if name is not None else None
 
 
-def _input(path: Path, fmt: str | None, rate: float | None, cf: float | None = None) -> IqInput:
+def _input(
+    path: Path,
+    fmt: str | None,
+    rate: float | None,
+    cf: float | None = None,
+    member: str | None = None,
+) -> IqInput:
     from adsb_trust.iq.files import IqInputError, resolve
 
     try:
-        return resolve(path, fmt=_fmt(fmt), rate=rate, center_freq=cf)
+        return resolve(path, fmt=_fmt(fmt), rate=rate, center_freq=cf, member=member)
     except IqInputError as e:
         typer.echo(f"error: {e}", err=True)
         raise typer.Exit(2) from e
@@ -253,7 +259,6 @@ def source_cmd(
     ] = False,
 ) -> None:
     """Run the IQ source named in a config file (file, tcp or pluto); samples go to --out."""
-    from adsb_trust.iq.files import resolve
     from adsb_trust.iq.net import read_stream
     from adsb_trust.iq.replay import replay_to
     from adsb_trust.iq.source import FileSource, TcpSource, load_source
@@ -264,7 +269,7 @@ def source_cmd(
         typer.echo(f"error: {e}", err=True)
         raise typer.Exit(2) from e
     if isinstance(src, FileSource):
-        inp = _input(src.path, src.format, src.rate)
+        inp = _input(src.path, src.format, src.rate, member=src.member)
         plan = [
             f"replay {inp.path} ({inp.format}, {inp.sample_rate_hz:g} S/s, speed {src.speed:g})"
         ]
@@ -282,8 +287,7 @@ def source_cmd(
         return
     with _sink(out) as sink:
         if isinstance(src, FileSource):
-            replay_to(sink, resolve(src.path, fmt=src.format, rate=src.rate), speed=src.speed,
-                      loop=src.loop)  # fmt: skip
+            replay_to(sink, inp, speed=src.speed, loop=src.loop)
         elif isinstance(src, TcpSource):
             read_stream(src.host, src.port, sink, src.format, reconnect=src.reconnect)
         else:

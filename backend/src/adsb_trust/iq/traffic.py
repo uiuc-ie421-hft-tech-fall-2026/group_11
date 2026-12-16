@@ -105,6 +105,12 @@ def surface_position_stopped(icao: int, lat: float, lon: float, odd: bool) -> st
     return _df17(icao, me)
 
 
+def acquisition_squitter(icao: int) -> str:
+    """DF11 acquisition squitter (56 bits): the address and parity only, about once a second."""
+    head = bytes([0x5D]) + icao.to_bytes(3, "big")
+    return (head + crc24(head).to_bytes(3, "big")).hex().upper()
+
+
 def airborne_velocity(icao: int, gs_kt: float, track_deg: float, vrate_fpm: float) -> str:
     """TC 19 subtype 1 (ground speed), barometric vertical rate."""
     v_ew = gs_kt * math.sin(math.radians(track_deg))

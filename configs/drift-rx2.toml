@@ -1,0 +1,10 @@
+# Antenna 2 for configs/drift.toml. Same format as iq-source.toml; change `kind` to go live.
+[source]
+kind = "file"
+
+[file]
+path = "../data/iq/rx1_and_rx2.tar.gz"
+member = "rx2.dat"             # name inside the archive: tar -tzf FILE
+format = "sc16q11"
+rate = 2400000
+speed = 0                      # as fast as possible; 1 = real time
