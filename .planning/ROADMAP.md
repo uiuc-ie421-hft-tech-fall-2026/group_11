@@ -40,8 +40,19 @@ is in the database.
 - [ ] **Phase 5: Normalized Database** - PostgreSQL schema, migrations, batch loader and example queries
 - [ ] **Phase 6: Live Database Writer and 24/7 Operation** - Decoder output written to the database in parallel with the globe; reconnects, many receivers, partitions, health
 
+**Calibration drift track** (added 2026-12-15 from the professor's suggestion; goal narrowed by Matthew 2026-12-16; does not need the database):
+
+- [x] **Phase 7: Surface Positions** - Aircraft on the ground get a position, so stopped planes can be used as fixed transmitters
+- [ ] **Phase 8: Multi-Stream IQ Input** - Read several sample-aligned IQ streams by config, from files now and live later; simulator with known drift
+- [ ] **Phase 9: Phase, Gain and Time Measurement** - Compare each stream with the reference, message by message, for aircraft on the ground
+- [ ] **Phase 10: Drift Detector** - Report how far phase, gain and time have drifted since a baseline, using stopped planes
+
 ## Execution Notes
 
+- **Calibration drift track (7-10).** Runs beside the database (5-6). It reports drift; correcting the
+  stream is out of scope for now (Matthew, 2026-12-16). An earlier version of Phases 8-10 solved for
+  antenna positions from arrival times; it was dropped because all antennas are on one roof, where
+  that method cannot work (closed PR #16).
 - **Order.** 1 → 2 → 3 → 4 is the path to the professor's first goal. Phase 5 needs only Phase 1
   (it loads recordings and Beast captures), so it can start in parallel with Phases 2-4 if the team
   wants to split up. Phase 6 needs Phases 3 and 5.
@@ -150,6 +161,37 @@ is in the database.
   6. A soak test runs the replayed recording in a loop for at least an hour without memory growth or errors.
 **Plans**: TBD
 
+### Phase 7: Surface Positions
+**Goal**: A Beast capture's aircraft on the ground come out with a position and `on_ground`.
+**In plain words**: Parked planes were being filed under "other"; now we know where they stand.
+**Depends on**: Phase 1
+**Requirements**: CAL-01
+**Success Criteria** (what must be TRUE):
+  1. The surface pair in Sun's textbook decodes to the book's position.
+  2. Without a reference point within 45 NM no position is guessed.
+**Plans**: 07-01 (complete, 2026-12-15)
+
+### Phase 8: Multi-Stream IQ Input
+**Goal**: Any number of IQ streams are read in step, and moving from files to live radios is a config change.
+**In plain words**: Open both antennas' recordings side by side.
+**Depends on**: Phases 2, 7
+**Requirements**: CAL-02, CAL-03
+**Plans**: TBD
+
+### Phase 9: Phase, Gain and Time Measurement
+**Goal**: For every message of an aircraft on the ground, how each stream differs from the reference.
+**In plain words**: Same message, two antennas: compare the waves.
+**Depends on**: Phase 8; readsb
+**Requirements**: CAL-04
+**Plans**: TBD
+
+### Phase 10: Drift Detector
+**Goal**: A report of phase, gain and time drift per stream, with the number of planes behind it.
+**In plain words**: Planes at the gate do not move, so if their signals change, our equipment did.
+**Depends on**: Phase 9
+**Requirements**: CAL-05, CAL-06
+**Plans**: TBD
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
@@ -160,6 +202,10 @@ is in the database.
 | 4. Live Globe (Group 5) | 1/1 | Complete | 2026-12-11 |
 | 5. Normalized Database | 0/TBD | Not started | - |
 | 6. Live Database Writer and 24/7 Operation | 0/TBD | Not started | - |
+| 7. Surface Positions | 1/1 | Complete | 2026-12-15 |
+| 8. Multi-Stream IQ Input | 0/TBD | Not started | - |
+| 9. Phase, Gain and Time Measurement | 0/TBD | Not started | - |
+| 10. Drift Detector | 0/TBD | Not started | - |
 
 Parked (not in this roadmap): the spoofing test suite, whose Phase 2 (spoof injection and answer
 key) was completed on 2026-12-10 and lives in `SpoofingTestSuite/`.

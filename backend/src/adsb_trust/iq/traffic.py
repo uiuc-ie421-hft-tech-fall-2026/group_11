@@ -16,7 +16,8 @@ Sources:
     https://mode-s.org/decode/ : DF17 layout and CRC (chapter "ADS-B basics", generator
     0x1FFF409), identification (TC 1-4, 6-bit character set), airborne position (TC 9-18,
     12-bit altitude with the Q bit, CPR with NZ = 15 and 17 bits), airborne velocity
-    (TC 19 subtype 1).
+    (TC 19 subtype 1), surface position (TC 5-8, movement and track fields, CPR over 90
+    degrees instead of 360).
     pyModeS 3.7.0 ``position.cprNL`` (number of longitude zones), the same library that
     checks the frames (CREDITS.md).
     E. Williams, "Aviation Formulary V1.47", https://edwilliams.org/avform147.htm
@@ -79,12 +80,13 @@ def altitude_code(alt_ft: float) -> int:
     return ((n >> 4) << 5) | (1 << 4) | (n & 0xF)
 
 
-def cpr_encode(lat: float, lon: float, odd: bool) -> tuple[int, int]:
+def cpr_encode(lat: float, lon: float, odd: bool, surface: bool = False) -> tuple[int, int]:
     i = int(odd)
-    dlat = 360.0 / (4 * NZ - i)
+    span = 90.0 if surface else 360.0
+    dlat = span / (4 * NZ - i)
     yz = math.floor(CPR_BITS * (lat % dlat) / dlat + 0.5)
     rlat = dlat * (yz / CPR_BITS + math.floor(lat / dlat))
-    dlon = 360.0 / max(cprNL(rlat) - i, 1)
+    dlon = span / max(cprNL(rlat) - i, 1)
     xz = math.floor(CPR_BITS * (lon % dlon) / dlon + 0.5)
     return yz % CPR_BITS, xz % CPR_BITS
 
@@ -93,6 +95,13 @@ def airborne_position(icao: int, lat: float, lon: float, alt_ft: float, odd: boo
     """TC 11 airborne position with barometric altitude."""
     yz, xz = cpr_encode(lat, lon, odd)
     me = (11 << 51) | (altitude_code(alt_ft) << 36) | (int(odd) << 34) | (yz << 17) | xz
+    return _df17(icao, me)
+
+
+def surface_position_stopped(icao: int, lat: float, lon: float, odd: bool) -> str:
+    """TC 7 surface position of an aircraft standing still (movement 1), track not valid."""
+    yz, xz = cpr_encode(lat, lon, odd, surface=True)
+    me = (7 << 51) | (1 << 44) | (int(odd) << 34) | (yz << 17) | xz
     return _df17(icao, me)
 
 

@@ -13,7 +13,7 @@ from adsb_trust import __version__
 from adsb_trust.config import load_receiver_config
 from adsb_trust.iq.cli import app as iq_app
 from adsb_trust.pipeline.cli import app as pipeline_app
-from adsb_trust.schema.manifest import SourceInfo, TimeInfo
+from adsb_trust.schema.manifest import ReceiverInfo, SourceInfo, TimeInfo
 
 app = typer.Typer(
     help="ADS-B pipeline tools (IQ replay, decoder output, database).", no_args_is_help=True
@@ -151,6 +151,23 @@ def convert_sbs(
     _report(out, m.counts.observations, m.counts.aircraft, result.skipped)
 
 
+def _surface_ref(value: str | None, info: ReceiverInfo) -> tuple[float, float] | None:
+    if value is None:
+        return None if info.lat is None or info.lon is None else (info.lat, info.lon)
+    from pyModeS.position import resolve_surface_ref
+
+    try:
+        if "," not in value:
+            lat, lon = resolve_surface_ref(value.upper())
+        else:
+            lat, lon = (float(x) for x in value.split(","))
+        if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            raise ValueError("out of range")
+    except ValueError as e:
+        raise typer.BadParameter(f"--surface-ref {value!r}: {e}") from e
+    return float(lat), float(lon)
+
+
 @convert_app.command("beast")
 def convert_beast(
     input: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
@@ -161,13 +178,22 @@ def convert_beast(
     beast_clock: Annotated[float, typer.Option(help="MLAT counter rate in Hz")] = 12e6,
     t0: Annotated[float | None, typer.Option(help="Epoch seconds of the first frame")] = None,
     synthetic: Annotated[bool, typer.Option(help="Mark the traffic as made up")] = False,
+    surface_ref: Annotated[
+        str | None,
+        typer.Option(
+            help="Point within 45 NM of aircraft on the ground: LAT,LON or an ICAO airport code "
+            "(default: the receiver's location, if configured)"
+        ),
+    ] = None,
 ) -> None:
     """Convert a raw Beast (port 30005) byte capture."""
     from adsb_trust.ingest import beast
     from adsb_trust.recording.writer import write_recording
 
     data = input.read_bytes()
-    result = beast.convert([data], clock_hz=beast_clock, t0=t0)
+    info = load_receiver_config(receiver).receiver
+    ref = _surface_ref(surface_ref, info)
+    result = beast.convert([data], clock_hz=beast_clock, t0=t0, surface_ref=ref)
     if t0 is None:
         time = TimeInfo(
             kind="relative",
@@ -188,9 +214,13 @@ def convert_beast(
         name=name or out.name,
         source=_source(input, "beast", data),
         converter_name="beast",
-        converter_options={"beast_clock_hz": beast_clock, "t0": t0},
+        converter_options={
+            "beast_clock_hz": beast_clock,
+            "t0": t0,
+            "surface_ref": None if ref is None else f"{ref[0]},{ref[1]}",
+        },
         pymodes_version=pkg_version("pyModeS"),
-        receiver=load_receiver_config(receiver).receiver,
+        receiver=info,
         synthetic=synthetic,
         time=time,
         capabilities=set(beast.CAPABILITIES),
