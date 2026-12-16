@@ -74,11 +74,13 @@ mkdir -p data/iq
 ln -s ~/Downloads/20261208T211731.461248969_rx1_and_rx2.tar.gz data/iq/rx1_and_rx2.tar.gz
 ```
 
-**Globe**, in two terminals, then open http://localhost:8001:
+**Globe**, in three terminals, then open http://localhost:8001. The third fills the "Antenna calibration"
+panel (bottom left); the first line comes after about a minute:
 
 ```bash
 (cd web && node server.js)
 uv run --project backend adsbt pipeline up configs/recording.toml    # real speed, repeats until Ctrl-C
+uv run --project backend adsbt drift run configs/drift.toml --speed 1 --out data/live/drift.jsonl
 ```
 
 **Drift report**, about 2 minutes for the 19.5 minute recording:
@@ -195,7 +197,7 @@ Group 5's app and why: [`web/README.md`](web/README.md).
 
 ```bash
 cd backend
-uv run pytest -q --cov                   # 250 tests, 97% line coverage (CI gate: 90%), about 1.5 min
+uv run pytest -q --cov                   # 253 tests, 97% line coverage (CI gate: 90%), about 1.5 min
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src
 uv run lint-imports                      # layer rules

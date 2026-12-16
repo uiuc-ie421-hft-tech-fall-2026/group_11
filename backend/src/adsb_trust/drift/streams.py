@@ -46,8 +46,10 @@ class _Source:
         self.path = path
         self.proc: subprocess.Popen[bytes] | None = None
 
-    def start(self) -> None:
+    def start(self, speed: float | None) -> None:
         argv = [sys.executable, "-m", "adsb_trust", "iq", "source", str(self.path)]
+        if speed is not None:
+            argv += ["--speed", str(speed)]
         self.proc = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
 
     def read(self, samples: int) -> bytes:
@@ -66,8 +68,9 @@ class _Source:
 class StreamSet:
     """``with StreamSet(streams) as s: for chunks in s.chunks(n)``: one byte string per stream."""
 
-    def __init__(self, streams: Sequence[StreamConfig]) -> None:
+    def __init__(self, streams: Sequence[StreamConfig], speed: float | None = None) -> None:
         self.streams = streams
+        self.speed = speed  # for files, in place of the one in their source file
         self.sources: dict[Path, _Source] = {}
         for s in streams:
             src = self.sources.setdefault(s.source.resolve(), _Source(s.source))
@@ -85,7 +88,7 @@ class StreamSet:
 
     def __enter__(self) -> StreamSet:
         for src in self.sources.values():
-            src.start()
+            src.start(self.speed)
         return self
 
     def __exit__(

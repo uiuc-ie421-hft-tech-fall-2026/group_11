@@ -6,6 +6,7 @@ require('dotenv').config();
 
 const express = require('express');
 const path    = require('path');
+const fs      = require('fs'); // Group 11
 const app     = express();
 const PORT    = process.env.PORT || 8001;
 
@@ -30,6 +31,25 @@ app.get('/data/aircraft.json', (req, res) => {
       res.status(404).json({ error: 'no aircraft.json yet: is `adsbt pipeline up` running?' });
     }
   });
+});
+
+// Group 11: the newest calibration drift line per antenna (`adsbt drift run --out`, one JSON object
+// per line) and the age of the file, so the page can tell when the report stopped.
+const DRIFT_JSONL = path.resolve(__dirname, process.env.DRIFT_JSONL || '../data/live/drift.jsonl');
+app.get('/data/drift.json', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const [text, stat] = await Promise.all([
+      fs.promises.readFile(DRIFT_JSONL, 'utf8'), fs.promises.stat(DRIFT_JSONL)]);
+    const newest = new Map();
+    for (const line of text.split('\n').slice(0, -1)) { // the last piece may be half written
+      const r = JSON.parse(line);
+      newest.set(r.stream, r);
+    }
+    res.json({ age_s: (Date.now() - stat.mtimeMs) / 1000, reports: [...newest.values()] });
+  } catch {
+    res.status(404).json({ error: 'no drift report yet: is `adsbt drift run` running?' });
+  }
 });
 
 // 3) Return only the Cesium Ion token in JSON

@@ -13,6 +13,10 @@ uv run --project backend adsbt drift run configs/drift.toml --out data/drift/rep
         40-50 rx2      +20.0 deg +0.33 dB  +12.8 ns       4  DRIFT: phase
 ```
 
+To show it on the globe, write to `data/live/drift.jsonl` and add `--speed 1` when the input is a
+recording. The panel reads that file every 5 seconds and says when it stops changing. A replayed
+recording is reported once, also when the globe's own replay repeats.
+
 `DRIFT` means a limit in `[drift]` was passed. With too few aircraft, or aircraft that disagree,
 the line says so and never raises an alert. Unknown values are a dash (left out of the JSON).
 Results on our own recording are in `report.md`.

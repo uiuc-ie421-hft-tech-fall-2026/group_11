@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import signal
 import time
 from dataclasses import replace
 from pathlib import Path
@@ -60,6 +61,8 @@ def up_cmd(
     ] = 0.0,
 ) -> None:
     """Run the pipeline until the IQ stream ends (or Ctrl-C)."""
+    # stopped by `kill`: end the decoder and the source too, as with Ctrl-C
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
     cfg, info = _load(config)
     capture = _name(name)
     plan = build_plan(cfg, info.fmt, run_dir=Path("/tmp"), capture_name=capture)

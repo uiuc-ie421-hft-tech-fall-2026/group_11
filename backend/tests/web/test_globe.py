@@ -7,6 +7,7 @@ internet is needed. WebGL is software-rendered, which is slow but enough to chec
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -75,6 +76,26 @@ def test_following_an_aircraft_stays_outside_it(browser: Any, globe: GlobeServer
     page.wait_for_timeout(1000)
     assert page.evaluate(distance) > 2000  # metres; it used to end up at 0
     assert errors == []
+
+
+def test_drift_panel(browser: Any, globe: GlobeServer) -> None:
+    text = "document.getElementById('driftStatus').textContent"
+    page, errors = _open(browser, globe.url)
+    _wait(page, f"{text}.includes('Not running')")
+    ok = {"stream": "rx2", "start": 0, "end": 30, "planes": 3, "confidence": "ok"}
+    ok |= {"phase_deg": -2.2, "gain_db": 0.15, "time_ns": -0.7}
+    bad = ok | {"start": 30, "end": 60, "phase_deg": 20.0, "alerts": ["phase"]}
+    none = {"stream": "rx3", "start": 30, "end": 60, "planes": 0, "confidence": "none"}
+    path = globe.data_dir / "drift.jsonl"
+    path.write_text(json.dumps(ok) + "\n")
+    _wait(page, f"{text}.includes('rx2: OK') && {text}.includes('phase -2.2 °')")
+    lines = [json.dumps(r) for r in (ok, bad, none)]
+    path.write_text("\n".join(lines) + '\n{"stream": "rx2", "sta')  # a line being written
+    _wait(page, f"{text}.includes('rx2: DRIFT: phase') && {text}.includes('rx3: NO DATA')")
+    assert "Not updating" not in page.evaluate(text)
+    os.utime(path, (1e9, 1e9))
+    _wait(page, f"{text}.includes('Not updating')")
+    assert [e for e in errors if "drift" in e.lower()] == []
 
 
 def test_record_mapping(browser: Any, globe: GlobeServer) -> None:

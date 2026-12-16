@@ -8,6 +8,7 @@ import json
 import subprocess
 import sys
 from collections.abc import Iterator
+from dataclasses import replace
 from pathlib import Path
 from typing import Annotated, BinaryIO
 
@@ -257,6 +258,9 @@ def source_cmd(
     dry_run: Annotated[
         bool, typer.Option("--dry-run", help="Print what would run, and the decoder command")
     ] = False,
+    speed: Annotated[
+        float | None, typer.Option(min=0, help="For a file: use this speed, not the config's")
+    ] = None,
 ) -> None:
     """Run the IQ source named in a config file (file, tcp or pluto); samples go to --out."""
     from adsb_trust.iq.net import read_stream
@@ -269,6 +273,8 @@ def source_cmd(
         typer.echo(f"error: {e}", err=True)
         raise typer.Exit(2) from e
     if isinstance(src, FileSource):
+        if speed is not None:
+            src = replace(src, speed=speed)
         inp = _input(src.path, src.format, src.rate, member=src.member)
         plan = [
             f"replay {inp.path} ({inp.format}, {inp.sample_rate_hz:g} S/s, speed {src.speed:g})"

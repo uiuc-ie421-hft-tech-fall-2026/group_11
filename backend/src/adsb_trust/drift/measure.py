@@ -162,7 +162,9 @@ class _Recent:
         return to_complex(raw, self.formats[stream])  # type: ignore[arg-type]
 
 
-def messages(cfg: DriftConfig, stats: MeasureStats | None = None) -> Iterator[Message]:
+def messages(
+    cfg: DriftConfig, stats: MeasureStats | None = None, speed: float | None = None
+) -> Iterator[Message]:
     """Every intact message of aircraft on the ground, in order, measured on every stream.
 
     Also yields an aircraft's first airborne position after it was on the ground (not measured),
@@ -172,7 +174,7 @@ def messages(cfg: DriftConfig, stats: MeasureStats | None = None) -> Iterator[Me
     names = [s.name for s in cfg.streams]
     ref = names.index(cfg.reference)
     grounded: set[str] = set()
-    with StreamSet(cfg.streams) as streams:
+    with StreamSet(cfg.streams, speed) as streams:
         recent = _Recent(list(streams.formats))
         decoder: Decoder | None = None
         waiting: deque[Heard] = deque()

@@ -1,5 +1,6 @@
 import io
 import tarfile
+import time
 from pathlib import Path
 
 import numpy as np
@@ -132,3 +133,15 @@ def test_wrong_rate_is_refused(tmp_path: Path) -> None:
     a, b = source(tmp_path, "a", iq(10)), source(tmp_path, "b", iq(10), rate=2e6)
     with pytest.raises(DriftConfigError, match=r"need 2\.4 MS/s"):
         StreamSet([StreamConfig("a", a), StreamConfig("b", b)])
+
+
+def test_speed_can_be_set_for_files(tmp_path: Path) -> None:
+    """At real speed 0.5 s of samples take at least 0.5 s; the source file says 0 (fastest)."""
+    a = source(tmp_path, "a", iq(1_200_000 // 1000) * 1000)
+    b = source(tmp_path, "b", iq(1_200_000 // 1000) * 1000)
+    with StreamSet([StreamConfig("a", a), StreamConfig("b", b)], speed=1) as s:
+        chunks = s.chunks(12_000)
+        next(chunks)
+        start = time.monotonic()
+        assert sum(1 for _ in chunks) == 99
+    assert time.monotonic() - start > 0.4

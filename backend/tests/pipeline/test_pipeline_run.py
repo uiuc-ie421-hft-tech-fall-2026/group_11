@@ -188,3 +188,20 @@ def test_traffic_positions_reach_aircraft_json(tmp_path: Path) -> None:
             abs(a["lat"] - t["lat"]) < 1e-4 and abs(a["lon"] - t["lon"]) < 1e-4 for t in sent[-4:]
         )
         assert abs(a["gs"] - f.gs_kt) <= 1 and abs(a["track"] - f.track_deg) < 0.5
+
+
+def test_kill_also_stops_the_decoder(tmp_path: Path, synth_rec: Path) -> None:
+    import signal
+    import subprocess
+    import sys
+
+    need("readsb")
+    path = write_configs(tmp_path, synth_rec, decoders=["readsb"], speed=0.01, split=False)
+    port = load_pipeline(path).output.beast_port
+    argv = [sys.executable, "-m", "adsb_trust", "pipeline", "up", str(path)]
+    with subprocess.Popen(argv, stderr=subprocess.DEVNULL) as p:
+        wait_for_port("127.0.0.1", port)
+        p.send_signal(signal.SIGTERM)
+        p.wait(15)
+    with pytest.raises(OSError):
+        socket.create_connection(("127.0.0.1", port), timeout=0.5).close()
