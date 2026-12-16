@@ -1,0 +1,143 @@
+"""Made-up IQ from several antennas hearing the same parked aircraft, with known drift.
+
+Every antenna hears each aircraft with its own fixed phase and level (that depends on where the
+antenna is), and on top of that the whole antenna drifts in phase, gain and time by a known amount
+per minute. ``truth.json`` holds the drift; the recordings are normal IQ recordings.
+
+Sources:
+    Waveform: ``iq/synth.py``. Messages: ``iq/traffic.py``. A drifting receiver changes all
+    aircraft alike: complex baseband model, e.g. T. S. Rappaport, "Wireless Communications",
+    2nd ed., 2002, chapter 5. Aircraft places and noise sizes are our own inventions.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+import numpy as np
+
+from adsb_trust.drift.config import AddedDrift
+from adsb_trust.iq.files import samples_file, write_manifest
+from adsb_trust.iq.formats import IqFormat, from_complex
+from adsb_trust.iq.synth import BURST_US, burst_envelope
+from adsb_trust.iq.traffic import acquisition_squitter, surface_position_stopped
+from adsb_trust.schema.iq import IqOrigin
+
+ORD = (41.9786, -87.9048)  # O'Hare, rounded (FAA airport data)
+NO_DRIFT = AddedDrift()
+
+
+@dataclass(frozen=True)
+class SimConfig:
+    drifts: tuple[AddedDrift, ...] = (NO_DRIFT, AddedDrift(30.0, 0.5, 20.0))  # one per antenna
+    planes: int = 4
+    seconds: float = 60.0
+    messages_per_s: float = 4.0  # per aircraft; more than real, to keep files short
+    amplitude: float = 0.2
+    noise_rms: float = 0.005
+    fmt: IqFormat = "uc8"
+    seed: int = 0
+
+
+@dataclass(frozen=True)
+class Burst:
+    t: float
+    plane: int
+    hex: str
+
+
+def icao_of(plane: int) -> int:
+    return 0xDE0100 + plane  # DE....: no registered aircraft (see iq/traffic.py)
+
+
+def schedule(cfg: SimConfig) -> list[Burst]:
+    """Evenly mixed surface positions and squitters, never two at once."""
+    rng = np.random.default_rng([cfg.seed, 1])
+    frames = []
+    for k in range(cfg.planes):
+        lat, lon = ORD[0] + 0.004 * np.cos(2.4 * k), ORD[1] + 0.005 * np.sin(2.4 * k)
+        frames.append(
+            [
+                surface_position_stopped(icao_of(k), lat, lon, odd=False),
+                surface_position_stopped(icao_of(k), lat, lon, odd=True),
+                acquisition_squitter(icao_of(k)),
+            ]
+        )
+    slot = 1 / (cfg.messages_per_s * cfg.planes)
+    out = []
+    for i in range(int((cfg.seconds - 0.01) / slot)):
+        k, n = i % cfg.planes, i // cfg.planes
+        t = 0.005 + i * slot + rng.uniform(0, max(slot - 2 * BURST_US * 1e-6, 0.0))
+        out.append(Burst(t, k, frames[k][n % 3]))
+    return out
+
+
+def write_sim(cfg: SimConfig, out: Path, rate: float = 2.4e6) -> list[Path]:
+    """One IQ recording folder per antenna (rx1, rx2, ...), plus truth.json and drift.toml."""
+    bursts = schedule(cfg)
+    rng = np.random.default_rng([cfg.seed, 2])
+    ants = len(cfg.drifts)
+    phase = rng.uniform(-np.pi, np.pi, (ants, cfg.planes))
+    level = cfg.amplitude * 10 ** (rng.uniform(-4, 0, (ants, cfg.planes)) / 20)
+    carrier = rng.uniform(-50e3, 50e3, cfg.planes)  # transponders are never exactly on 1090 MHz
+    total, step = int(cfg.seconds * rate), int(rate)
+    folders = [out / f"rx{a + 1}" for a in range(ants)]
+    for a, (folder, d) in enumerate(zip(folders, cfg.drifts, strict=True)):
+        folder.mkdir(parents=True, exist_ok=True)
+        noise = np.random.default_rng([cfg.seed, 3, a])
+        with (folder / samples_file(cfg.fmt)).open("wb") as f:
+            spill: list[tuple[int, np.ndarray]] = []
+            at = 0
+            for c0 in range(0, total, step):
+                n = min(step, total - c0)
+                z = noise.normal(0, cfg.noise_rms, n) + 1j * noise.normal(0, cfg.noise_rms, n)
+                while at < len(bursts) and bursts[at].t * rate < c0 + n:
+                    b = bursts[at]
+                    at += 1
+                    minutes = b.t / 60
+                    first, env = burst_envelope(
+                        b.hex, b.t + d.time_ns_per_min * minutes * 1e-9, rate
+                    )
+                    k = first + np.arange(len(env))
+                    angle = (
+                        phase[a, b.plane]
+                        + np.radians(d.phase_deg_per_min * minutes)
+                        + 2 * np.pi * carrier[b.plane] * (k / rate - b.t)
+                    )
+                    gain = level[a, b.plane] * 10 ** (d.gain_db_per_min * minutes / 20)
+                    spill.append((first, gain * env * np.exp(1j * angle)))
+                rest = []
+                for first, s in spill:
+                    lo, hi = max(first, c0), min(first + len(s), c0 + n)
+                    if hi > lo:
+                        z[lo - c0 : hi - c0] += s[lo - first : hi - first]
+                    if first + len(s) > c0 + n:
+                        rest.append((first, s))
+                spill = rest
+                f.write(from_complex(z, cfg.fmt)[0])
+        write_manifest(
+            folder,
+            name=folder.name,
+            fmt=cfg.fmt,
+            sample_rate_hz=rate,
+            center_freq_hz=1090e6,
+            synthetic=True,
+            origin=IqOrigin(kind="synthetic", note="adsbt drift sim; see ../truth.json"),
+        )
+        (out / f"{folder.name}.toml").write_text(
+            f'[source]\nkind = "file"\n[file]\npath = "{folder.name}"\nspeed = 0\n', "utf-8"
+        )
+    truth = {"synthetic": True, "config": asdict(cfg), "bursts": len(bursts)}
+    (out / "truth.json").write_text(json.dumps(truth, indent=2, sort_keys=True) + "\n", "utf-8")
+    lines = [
+        "# Synthetic, from `adsbt drift sim`. The answer is in truth.json.",
+        'reference = "rx1"',
+    ]
+    lines += ["", "[location]", f"lat = {ORD[0]}", f"lon = {ORD[1]}"]
+    lines += ["", "[drift]", "window_s = 10", "baseline_s = 10", "min_stop_s = 5"]
+    for folder in folders:
+        lines += ["", "[[stream]]", f'name = "{folder.name}"', f'source = "{folder.name}.toml"']
+    (out / "drift.toml").write_text("\n".join(lines) + "\n", "utf-8")
+    return folders

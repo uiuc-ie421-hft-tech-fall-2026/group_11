@@ -5,6 +5,7 @@ An input can be:
 * an IQ recording folder (``samples.<format>`` + ``manifest.json``, see schema/iq.py);
 * a SigMF pair (``x.sigmf-data`` + ``x.sigmf-meta``), whose metadata gives the datatype,
   sample rate and centre frequency;
+* one file inside a ``.tar.gz`` (``member``), read without unpacking the archive;
 * a bare file, whose format comes from ``--format`` or its extension and whose rate must be
   given with ``--rate``.
 
@@ -17,10 +18,14 @@ Sources:
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
+import tarfile
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
+from typing import IO
 
 from adsb_trust.iq.formats import EXTENSIONS, SIGMF_DATATYPES, IqFormat, bytes_per_sample
 from adsb_trust.schema.iq import IqManifest, IqOrigin, SynthInfo
@@ -39,9 +44,26 @@ class IqInput:
     sample_rate_hz: float
     center_freq_hz: float | None = None
     manifest: IqManifest | None = None
+    member: str | None = None  # name inside the archive ``path``
+
+    @contextlib.contextmanager
+    def open(self) -> Iterator[IO[bytes]]:
+        if self.member is None:
+            with self.path.open("rb") as f:
+                yield f
+            return
+        # "r|*" reads straight through, so nothing is unpacked to disk
+        with tarfile.open(self.path, "r|*") as tar:
+            for info in tar:
+                if info.name == self.member and (inner := tar.extractfile(info)) is not None:
+                    yield inner
+                    return
+        raise IqInputError(f"{self.path.name} has no file {self.member!r}")
 
     @property
     def samples(self) -> int:
+        if self.member is not None:
+            raise IqInputError("length unknown: reading from an archive")
         return self.path.stat().st_size // bytes_per_sample(self.format)
 
     @property
@@ -68,6 +90,7 @@ def resolve(
     fmt: IqFormat | None = None,
     rate: float | None = None,
     center_freq: float | None = None,
+    member: str | None = None,
 ) -> IqInput:
     """Work out format, rate and centre frequency for ``path`` (see module docstring)."""
     manifest: IqManifest | None = None
@@ -75,7 +98,9 @@ def resolve(
     file_rate: float | None = None
     file_cf: float | None = None
     data = path
-    if path.is_dir():
+    if member is not None:
+        file_fmt = EXTENSIONS.get(Path(member).suffix.lower())
+    elif path.is_dir():
         mpath = path / MANIFEST_FILE
         if not mpath.exists():
             raise IqInputError(f"{path} is a folder without {MANIFEST_FILE}")
@@ -108,7 +133,7 @@ def resolve(
     if not data.exists():
         raise IqInputError(f"{data} does not exist")
     cf = center_freq if center_freq is not None else file_cf
-    return IqInput(data, final_fmt, float(final_rate), cf, manifest)
+    return IqInput(data, final_fmt, float(final_rate), cf, manifest, member)
 
 
 def sha256_file(path: Path, block: int = 1 << 20) -> str:

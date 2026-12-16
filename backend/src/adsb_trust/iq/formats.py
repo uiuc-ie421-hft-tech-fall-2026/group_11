@@ -29,7 +29,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import BinaryIO, Literal, get_args
+from typing import IO, BinaryIO, Literal, get_args
 
 import numpy as np
 from numpy.typing import NDArray
@@ -108,7 +108,7 @@ def from_complex(z: NDArray[np.complexfloating], fmt: IqFormat) -> tuple[bytes, 
     return np.clip(rounded, lo, hi).astype(info.dtype).tobytes(), clipped
 
 
-def read_chunks(f: BinaryIO, fmt: IqFormat, chunk_samples: int) -> Iterator[bytes]:
+def read_chunks(f: IO[bytes], fmt: IqFormat, chunk_samples: int) -> Iterator[bytes]:
     """Yield whole-sample chunks of raw bytes; drops a trailing partial sample."""
     bps = bytes_per_sample(fmt)
     want = chunk_samples * bps

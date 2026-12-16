@@ -63,7 +63,7 @@ def timed_chunks(
     n = chunk_samples_for(src.sample_rate_hz, chunk_ms)
     sent = 0
     while True:
-        with src.path.open("rb") as f:
+        with src.open() as f:
             for chunk in read_chunks(f, src.format, n):
                 due = sent / (src.sample_rate_hz * speed) if speed > 0 else None
                 sent += len(chunk) // bps

@@ -43,7 +43,7 @@ is in the database.
 **Calibration drift track** (added 2026-12-15 from the professor's suggestion; goal narrowed by Matthew 2026-12-16; does not need the database):
 
 - [x] **Phase 7: Surface Positions** - Aircraft on the ground get a position, so stopped planes can be used as fixed transmitters
-- [ ] **Phase 8: Multi-Stream IQ Input** - Read several sample-aligned IQ streams by config, from files now and live later; simulator with known drift
+- [x] **Phase 8: Multi-Stream IQ Input** - Read several sample-aligned IQ streams by config, from files now and live later; simulator with known drift
 - [ ] **Phase 9: Phase, Gain and Time Measurement** - Compare each stream with the reference, message by message, for aircraft on the ground
 - [ ] **Phase 10: Drift Detector** - Report how far phase, gain and time have drifted since a baseline, using stopped planes
 
@@ -176,7 +176,7 @@ is in the database.
 **In plain words**: Open both antennas' recordings side by side.
 **Depends on**: Phases 2, 7
 **Requirements**: CAL-02, CAL-03
-**Plans**: TBD
+**Plans**: 08-01 (complete, 2026-12-16)
 
 ### Phase 9: Phase, Gain and Time Measurement
 **Goal**: For every message of an aircraft on the ground, how each stream differs from the reference.
@@ -203,7 +203,7 @@ is in the database.
 | 5. Normalized Database | 0/TBD | Not started | - |
 | 6. Live Database Writer and 24/7 Operation | 0/TBD | Not started | - |
 | 7. Surface Positions | 1/1 | Complete | 2026-12-15 |
-| 8. Multi-Stream IQ Input | 0/TBD | Not started | - |
+| 8. Multi-Stream IQ Input | 1/1 | Complete | 2026-12-16 |
 | 9. Phase, Gain and Time Measurement | 0/TBD | Not started | - |
 | 10. Drift Detector | 0/TBD | Not started | - |
 
