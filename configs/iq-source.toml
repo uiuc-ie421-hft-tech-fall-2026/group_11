@@ -11,12 +11,16 @@ kind = "file"   # file | tcp | pluto
 path = "../data/iq/synth"
 speed = 1.0     # 1 = real time; 4 = four times faster; 0 = as fast as possible
 loop = false
+# member = "rx1.dat"          # path is a .tar.gz: read this file inside it, without unpacking
+# format = "sc16q11"
+# rate = 2400000
 
 [tcp]
 # An IQ stream over TCP, for example `adsbt iq serve` on another machine.
 host = "127.0.0.1"
 port = 31001
 format = "sc16q11"
+# channels = 2              # two receive channels interleaved (adsbt drift only)
 
 [pluto]
 # The professor's Pluto+ over the network (iiod). Not yet tested on the real hardware:
@@ -28,3 +32,4 @@ gain_mode = "slow_attack"   # manual | fast_attack | slow_attack | hybrid
 # gain_db = 40              # only with gain_mode = "manual"
 buffer_samples = 65536
 format = "sc16q11"
+# channels = 2              # both receive inputs (adsbt drift only; not tested on hardware)

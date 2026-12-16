@@ -71,3 +71,20 @@ def test_bad_configs(tmp_path: Path) -> None:
 def test_committed_example_config_loads(repo: Path) -> None:
     s = load_source(repo / "configs" / "iq-source.toml")
     assert isinstance(s, FileSource)
+
+
+def test_two_receive_channels(tmp_path: Path) -> None:
+    s = load_source(_cfg(tmp_path, '[source]\nkind="pluto"\n[pluto]\nchannels=2\n'))
+    assert isinstance(s, PlutoSource) and s.channels == 2
+    assert s.stream_command()[-4:] == ["voltage0", "voltage1", "voltage2", "voltage3"]
+    manual = PlutoSource(gain_mode="manual", gain_db=40, channels=2).setup_commands()
+    assert [c[-3] for c in manual[-2:]] == ["voltage0", "voltage1"]
+    with pytest.raises(ValueError, match="channels"):
+        load_source(_cfg(tmp_path, '[source]\nkind="tcp"\n[tcp]\nport=1\nchannels=3\n'))
+
+
+def test_pipeline_refuses_two_channels(tmp_path: Path) -> None:
+    from adsb_trust.pipeline.run import describe_source
+
+    with pytest.raises(ValueError, match="one channel"):
+        describe_source(_cfg(tmp_path, '[source]\nkind="tcp"\n[tcp]\nport=1\nchannels=2\n'))

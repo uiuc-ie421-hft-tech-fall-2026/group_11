@@ -40,18 +40,19 @@ is in the database.
 - [ ] **Phase 5: Normalized Database** - PostgreSQL schema, migrations, batch loader and example queries
 - [ ] **Phase 6: Live Database Writer and 24/7 Operation** - Decoder output written to the database in parallel with the globe; reconnects, many receivers, partitions, health
 
-**Calibration track** (added 2026-12-15 at the professor's suggestion; does not need the database):
+**Calibration drift track** (added 2026-12-15 from the professor's suggestion; goal narrowed by Matthew 2026-12-16; does not need the database):
 
-- [x] **Phase 7: Surface Positions** - Aircraft on the ground get a position, so parked planes can be used as reference transmitters
-- [x] **Phase 8: Multi-Antenna Simulator** - Beast captures from several made-up antennas with known positions and clocks
-- [x] **Phase 9: Calibration Solver** - Find the other antennas' positions and clocks from aircraft stopped at the gate
-- [ ] **Phase 10: Accuracy Study** - How accurate it can be, by antenna spacing, timing error and number of gates
+- [x] **Phase 7: Surface Positions** - Aircraft on the ground get a position, so stopped planes can be used as fixed transmitters
+- [x] **Phase 8: Multi-Stream IQ Input** - Read several sample-aligned IQ streams by config, from files now and live later; simulator with known drift
+- [ ] **Phase 9: Phase, Gain and Time Measurement** - Compare each stream with the reference, message by message, for aircraft on the ground
+- [ ] **Phase 10: Drift Detector** - Report how far phase, gain and time have drifted since a baseline, using stopped planes
 
 ## Execution Notes
 
-- **Calibration track (7-10).** Runs beside the database (5-6) and reads Beast files, not the
-  database. The database stays the main focus. One PR per phase, each built on the one before.
-
+- **Calibration drift track (7-10).** Runs beside the database (5-6). It reports drift; correcting the
+  stream is out of scope for now (Matthew, 2026-12-16). An earlier version of Phases 8-10 solved for
+  antenna positions from arrival times; it was dropped because all antennas are on one roof, where
+  that method cannot work (closed PR #16).
 - **Order.** 1 → 2 → 3 → 4 is the path to the professor's first goal. Phase 5 needs only Phase 1
   (it loads recordings and Beast captures), so it can start in parallel with Phases 2-4 if the team
   wants to split up. Phase 6 needs Phases 3 and 5.
@@ -170,35 +171,25 @@ is in the database.
   2. Without a reference point within 45 NM no position is guessed.
 **Plans**: 07-01 (complete, 2026-12-15)
 
-### Phase 8: Multi-Antenna Simulator
-**Goal**: One command writes what several antennas would each record, plus the true answer.
-**In plain words**: Fake antennas whose positions we know, so the solver can be marked.
-**Depends on**: Phase 7
-**Requirements**: CAL-02
-**Success Criteria** (what must be TRUE):
-  1. Same seed, byte-identical captures; they read back through the normal Beast reader.
-  2. Arrival-time differences match the geometry and clocks in the truth file.
-**Plans**: 08-01 (complete, 2026-12-15)
+### Phase 8: Multi-Stream IQ Input
+**Goal**: Any number of IQ streams are read in step, and moving from files to live radios is a config change.
+**In plain words**: Open both antennas' recordings side by side.
+**Depends on**: Phases 2, 7
+**Requirements**: CAL-02, CAL-03
+**Plans**: 08-01 (complete, 2026-12-16)
 
-### Phase 9: Calibration Solver
-**Goal**: Antenna positions relative to one surveyed antenna, with honest error bars, from parked aircraft.
-**In plain words**: Planes at the gate do not move, so they tell us where our antennas are.
-**Depends on**: Phase 8
-**Requirements**: CAL-03, CAL-04, CAL-05
-**Success Criteria** (what must be TRUE):
-  1. Captures with unrelated, drifting clocks are lined up without being told the offset.
-  2. On simulated data the true positions lie within the reported error bars.
-  3. Too few aircraft or poor geometry is reported, never hidden behind a confident number.
-**Plans**: 09-01 (complete, 2026-12-15; real captures still to come)
+### Phase 9: Phase, Gain and Time Measurement
+**Goal**: For every message of an aircraft on the ground, how each stream differs from the reference.
+**In plain words**: Same message, two antennas: compare the waves.
+**Depends on**: Phase 8; readsb
+**Requirements**: CAL-04
+**Plans**: TBD
 
-### Phase 10: Accuracy Study
-**Goal**: Know when this works before asking for real antennas.
-**In plain words**: How far apart, how many gates, how good a clock.
+### Phase 10: Drift Detector
+**Goal**: A report of phase, gain and time drift per stream, with the number of planes behind it.
+**In plain words**: Planes at the gate do not move, so if their signals change, our equipment did.
 **Depends on**: Phase 9
-**Requirements**: CAL-06
-**Success Criteria** (what must be TRUE):
-  1. readsb's own timestamp error is measured on synthetic IQ, not assumed.
-  2. `docs/calibration.md` has the table and says what to ask the professor for.
+**Requirements**: CAL-05, CAL-06
 **Plans**: TBD
 
 ## Progress
@@ -212,9 +203,9 @@ is in the database.
 | 5. Normalized Database | 0/TBD | Not started | - |
 | 6. Live Database Writer and 24/7 Operation | 0/TBD | Not started | - |
 | 7. Surface Positions | 1/1 | Complete | 2026-12-15 |
-| 8. Multi-Antenna Simulator | 1/1 | Complete | 2026-12-15 |
-| 9. Calibration Solver | 1/1 | Complete (simulated data only) | 2026-12-15 |
-| 10. Accuracy Study | 0/TBD | Not started | - |
+| 8. Multi-Stream IQ Input | 1/1 | Complete | 2026-12-16 |
+| 9. Phase, Gain and Time Measurement | 0/TBD | Not started | - |
+| 10. Drift Detector | 0/TBD | Not started | - |
 
 Parked (not in this roadmap): the spoofing test suite, whose Phase 2 (spoof injection and answer
 key) was completed on 2026-12-10 and lives in `SpoofingTestSuite/`.

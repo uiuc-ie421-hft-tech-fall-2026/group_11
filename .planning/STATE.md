@@ -3,10 +3,10 @@ gsd_state_version: '1.0'
 status: planning
 progress:
   total_phases: 10
-  completed_phases: 7
-  total_plans: 10
-  completed_plans: 10
-  percent: 70
+  completed_phases: 5
+  total_plans: 8
+  completed_plans: 8
+  percent: 50
 ---
 
 # Project State
@@ -25,9 +25,9 @@ Plan: none in progress (Phases 5 and 6 have roadmap and requirement entries only
 Status: IQ source → readsb → Group 5's globe works end to end on synthetic IQ, with raw IQ saved at the same time. Everything is merged to main (Phase 2 PR #7, Phase 3 PR #8, Group 5 copy PR #9, Group 10 removal PR #10, Phase 4 PR #11 / main f1f8084).
 Last activity: 2026-12-11 — Planning docs brought up to date after Phases 2-4.
 
-Calibration track: Phases 7-10 added 2026-12-15 beside the database work (Phases 7-9 done, in PR review).
+Calibration track: Phases 7-10 added 2026-12-15 beside the database work (Phase 7 done, in PR review).
 
-Progress: [███████░░░] 70%
+Progress: [█████░░░░░] 50%
 
 ## Accumulated Context
 
@@ -40,7 +40,7 @@ Decisions are logged in the PROJECT.md Key Decisions table. Recent ones:
 - [Matthew, 2026-12-11]: Group 10's Hesperus removed except `test.txt` (`fixtures/hesperus/`). All of Group 5's 3D models kept (private repo; check `web/MODELS.md` before going public).
 - [Phase 2]: IQ formats follow readsb; IQ recording = folder with samples.<fmt> + manifest.json; live Pluto+ via iio_attr/iio_readdev (untested on hardware). See phases/02-iq-replay-source/02-CONTEXT.md.
 - [Phase 3]: Decoders run as separate programs joined by pipes/FIFOs; ports bound to 127.0.0.1 by default; two mbuffers (split + record) so a slow disk cannot stall the decoder; merged Beast keeps both copies (database de-duplicates). See phases/03-decoder-and-stream-splitting/03-CONTEXT.md.
-- [Matthew, 2026-12-15]: Work on the professor's parked-plane antenna calibration without waiting for the database; one PR per phase (7-10). Database phases unchanged.
+- [Matthew, 2026-12-16]: Calibration goal is a configurable drift detector that reports phase, gain and time drift between IQ streams (files now, live later, more antennas later). No correction of the stream for now. One PR per phase (7-10); database phases unchanged.
 - [Phase 4]: Globe polls aircraft.json once a second and shows data time; synthetic moving aircraft use addresses DE0001-DE0006 (checked absent from the aircraft database). Group 5's head-on gap in `cpa()` flagged, not changed. See phases/04-live-globe/04-CONTEXT.md.
 
 ### Pending Todos

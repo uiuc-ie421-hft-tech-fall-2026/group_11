@@ -59,14 +59,14 @@
 - [ ] **OPS-03**: Message tables are partitioned by time and a retention setting drops or archives old partitions, so storage stays bounded
 - [ ] **OPS-04**: The pipeline reports its health (messages per second per receiver, decoder up or down, database lag, dropped samples) in a form the team can watch
 
-### Antenna Calibration (professor's suggestion, added 2026-12-15)
+### Calibration Drift (professor's suggestion 2026-12-15, goal set by Matthew 2026-12-16)
 
 - [x] **CAL-01**: Aircraft on the ground are decoded to a position (surface CPR), given a reference point within 45 NM
-- [x] **CAL-02**: A simulator writes one Beast capture per antenna from known antenna positions, clocks and parked aircraft, with the truth kept in a separate file
-- [x] **CAL-03**: Aircraft that are fully stopped are found automatically and their positions averaged
-- [x] **CAL-04**: Captures from receivers with unrelated clocks are time-aligned from the messages they have in common
-- [x] **CAL-05**: The other antennas' positions relative to one surveyed antenna are solved from parked aircraft, with uncertainties, and weak geometry is reported
-- [ ] **CAL-06**: A study states the accuracy to expect by antenna spacing, timing error and number of gates
+- [x] **CAL-02**: Any number of IQ streams are listed in a config file and read sample-aligned; a file can be replaced by a live source without changing code
+- [x] **CAL-03**: A simulator writes multi-stream IQ with known phase, gain and time drift
+- [ ] **CAL-04**: Phase, gain and time difference from the reference stream are measured per message of aircraft on the ground
+- [ ] **CAL-05**: Drift since a baseline is reported per stream and time window, with the number of planes used; missing or thin data is said so, never filled in
+- [ ] **CAL-06**: The detection method, its windows and its alert limits are set in the config file, and another method can be added without changing the rest
 
 ## v2 Requirements
 
@@ -92,7 +92,8 @@
 | RF transmission | Receive only |
 | Spoofing detection, injection and detector comparison (for now) | Parked in `SpoofingTestSuite/`; returns as ANA-02 after the database |
 | Extending Group 10's globe or reviving its Julia backend | The target globe is Group 5's; Group 10's project was removed on 2026-12-11 (Matthew), keeping only `test.txt` in `fixtures/hesperus/` |
-| Multilateration of aircraft / angle-of-arrival | Locating *aircraft* by timing or phase is not v1. Locating our own *antennas* from parked aircraft is in scope since 2026-12-15 (CAL) |
+| Multilateration / angle-of-arrival | Locating aircraft or antennas by timing or phase is not v1 |
+| Correcting the IQ stream | Drift is only reported for now (Matthew, 2026-12-16) |
 
 ## Traceability
 
@@ -131,9 +132,9 @@
 | OPS-04 | Phase 6 | Pending |
 | CAL-01 | Phase 7 | Complete |
 | CAL-02 | Phase 8 | Complete |
-| CAL-03 | Phase 9 | Complete (simulated data) |
-| CAL-04 | Phase 9 | Complete (simulated data) |
-| CAL-05 | Phase 9 | Complete (simulated data) |
+| CAL-03 | Phase 8 | Complete |
+| CAL-04 | Phase 9 | Pending |
+| CAL-05 | Phase 10 | Pending |
 | CAL-06 | Phase 10 | Pending |
 
 **Coverage:**

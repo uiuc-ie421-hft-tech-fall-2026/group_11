@@ -51,8 +51,10 @@ class SourceInfo:
 
 def describe_source(path: Path) -> SourceInfo:
     src = load_source(path)
+    if not isinstance(src, FileSource) and src.channels != 1:
+        raise ValueError("the decoder pipeline takes one channel; use adsbt drift for several")
     if isinstance(src, FileSource):
-        inp = resolve(src.path, fmt=src.format, rate=src.rate)
+        inp = resolve(src.path, fmt=src.format, rate=src.rate, member=src.member)
         synthetic = bool(inp.manifest and inp.manifest.synthetic)
         info = SourceInfo(
             inp.format, inp.sample_rate_hz, inp.center_freq_hz, synthetic,
