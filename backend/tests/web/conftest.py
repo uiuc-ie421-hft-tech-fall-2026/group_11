@@ -26,7 +26,11 @@ class GlobeServer:
         self.data_dir = data_dir
         self.port = _free_port()
         self.url = f"http://127.0.0.1:{self.port}/"
-        env = os.environ | {"AIRCRAFT_JSON_DIR": str(data_dir), "PORT": str(self.port)}
+        env = os.environ | {
+            "AIRCRAFT_JSON_DIR": str(data_dir),
+            "DRIFT_JSONL": str(data_dir / "drift.jsonl"),
+            "PORT": str(self.port),
+        }
         env.pop("CESIUM_ION_TOKEN", None)  # the offline path is what CI can check
         self.proc = subprocess.Popen(
             ["node", "server.js"], cwd=WEB, env=env,

@@ -104,10 +104,15 @@ def run_command(
     out: Annotated[
         Path | None, typer.Option(help="Also write the report here, one JSON line per window")
     ] = None,
+    speed: Annotated[
+        float | None,
+        typer.Option(min=0, help="For files: 1 = as if live (for the globe), 0 = fastest"),
+    ] = None,
 ) -> None:
     """Report how far each stream's phase, gain and time have drifted, window by window."""
     import contextlib
     import json
+    import signal
     from dataclasses import asdict
 
     from adsb_trust.drift.config import load_config
@@ -115,10 +120,14 @@ def run_command(
     from adsb_trust.drift.measure import MeasureStats, messages
     from adsb_trust.drift.track import make_method
 
+    # stopped by `kill`: end the decoder and the sources too, as with Ctrl-C
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
     stats = MeasureStats()
     try:
         cfg = load_config(config)
         method = make_method(cfg)
+        if out is not None:
+            out.parent.mkdir(parents=True, exist_ok=True)
         with out.open("w", encoding="utf-8") if out else contextlib.nullcontext() as file:
 
             def show(reports: list[Report]) -> None:
@@ -134,7 +143,7 @@ def run_command(
                         file.flush()
 
             typer.echo(HEADER)
-            for m in messages(cfg, stats):
+            for m in messages(cfg, stats, speed):
                 show(method.add(m))
             show(method.finish(stats.seconds))
     except (ValueError, KeyError, OSError, DecoderError) as e:
