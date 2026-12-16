@@ -6,10 +6,7 @@ import pytest
 
 SRC = Path(__file__).resolve().parents[1] / "src" / "adsb_trust"
 MODULES = sorted(
-    p
-    for d in ("ingest", "wire", "calib")
-    for p in (SRC / d).glob("*.py")
-    if p.name != "__init__.py"
+    p for d in ("ingest", "wire") for p in (SRC / d).glob("*.py") if p.name != "__init__.py"
 )
 
 

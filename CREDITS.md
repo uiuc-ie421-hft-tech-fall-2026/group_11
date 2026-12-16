@@ -63,14 +63,6 @@ Not reused. Listed because the project is scoped to avoid overlapping their work
 | dump1090-fa `README-json.md` (same repository) | Meaning of aircraft.json fields (`seen`, `seen_pos`, `rssi`, `nic`, `nac_p`, ...). |
 | Junzi Sun, *The 1090 Megahertz Riddle: A Guide to Decoding Mode S and ADS-B Signals*, 2nd ed., TU Delft OPEN Publishing, 2021 (https://mode-s.org/decode/) | Mode S / ADS-B message structure, CPR position encoding, and the 1090ES waveform (preamble timing, pulse-position bits) used by the synthetic IQ generator (`adsb_trust/iq/synth.py`), and the DF17 identification, airborne position (CPR) and velocity encodings and CRC used to make moving test aircraft (`adsb_trust/iq/traffic.py`). The example frames in `fixtures/captures/sample.beast` and in synthetic IQ are the worked examples from this book and the pyModeS documentation. |
 
-## Antenna calibration (`adsb_trust/calib/`)
-
-| Source | Used for |
-|--------|----------|
-| NGA.STND.0036, "Department of Defense World Geodetic System 1984", 2014; B. Hofmann-Wellenhof et al., *GNSS*, Springer, 2008 | Latitude/longitude to metres and back (`geo.py`). |
-| D. W. Allan, "Time and Frequency (Time-Domain) Characterization, Estimation, and Prediction of Precision Clocks and Oscillators", IEEE Trans. UFFC 34(6), 1987 | Receiver clock model (`sim.py`). |
-| Professor David Lariviere, 2026-12-14 | The idea: calibrate antenna positions from aircraft fully stopped at the gate. |
-
 ## Pipeline tools and sources (refocus, 2026-12-10)
 
 Full list with dates and how far each was checked: `.planning/research/PIPELINE.md`.
