@@ -36,3 +36,40 @@ def sim_command(
     drifts = (NO_DRIFT,) * (antennas - 1) + (AddedDrift(phase, gain, time),)
     write_sim(SimConfig(drifts, planes, seconds, seed=seed), out)
     typer.echo(f"wrote {out}: {antennas} antennas, {seconds:g} s; config {out / 'drift.toml'}")
+
+
+@app.command("measure")
+def measure_command(
+    config: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="drift.toml")],
+    out: Annotated[Path, typer.Option(help="One JSON line per message")] = Path("measured.jsonl"),
+) -> None:
+    """Write phase, gain and time differences for every message of aircraft standing still."""
+    import json
+    from dataclasses import asdict
+
+    from adsb_trust.drift.config import load_config
+    from adsb_trust.drift.decode import DecoderError
+    from adsb_trust.drift.measure import MeasureStats, messages
+    from adsb_trust.drift.stops import StopFinder
+
+    stats = MeasureStats()
+    try:
+        cfg = load_config(config)
+        finder = StopFinder(cfg.location, cfg.settings.min_stop_s, cfg.settings.max_move_m)
+        stops: set[str] = set()
+        with out.open("w", encoding="utf-8") as f:
+            for m in messages(cfg, stats):
+                for r in finder.add(m):
+                    stops.add(r.stop)
+                    for name, d in r.message.differences.items():
+                        row = {"t": round(r.message.t, 6), "stop": r.stop, "stream": name}
+                        row |= {k: round(v, 3) for k, v in asdict(d).items()}
+                        f.write(json.dumps(row) + "\n")
+    except (ValueError, KeyError, OSError, DecoderError) as e:
+        typer.echo(f"error: {e}", err=True)
+        raise typer.Exit(2) from e
+    typer.echo(
+        f"{stats.seconds:.1f} s, {stats.messages} messages, {stats.measured} from aircraft on the "
+        f"ground, {len(stops)} stops; {stats.too_late} came too late",
+        err=True,
+    )

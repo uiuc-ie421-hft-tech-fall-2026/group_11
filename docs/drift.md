@@ -27,3 +27,22 @@ uv run --project backend adsbt drift sim data/drift/demo --phase 30 --gain 0.5 -
 
 This writes IQ from two made-up antennas that hear the same parked aircraft. The second one drifts
 by 30 degrees, 0.5 dB and 20 ns per minute (`truth.json`).
+
+## Measure
+
+```bash
+uv run --project backend adsbt drift measure configs/drift.toml --out data/drift/measured.jsonl
+```
+
+readsb finds each message in the reference stream. The same samples are cut out of every stream and
+compared. One line is written per message and stream, only for aircraft that were completely stopped:
+
+| Field | Meaning |
+|-------|---------|
+| `t` | Seconds since the first sample |
+| `stop` | Aircraft address and which of its stops |
+| `phase_deg`, `gain_db`, `time_ns` | The stream compared with the reference |
+| `coherence` | How alike the two copies are, 0 to 1; low means weak signal or two messages at once |
+
+The values differ per aircraft because each one is in a different direction. What matters is whether
+they change while the aircraft stands still.

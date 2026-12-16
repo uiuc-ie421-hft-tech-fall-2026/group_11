@@ -44,7 +44,7 @@ is in the database.
 
 - [x] **Phase 7: Surface Positions** - Aircraft on the ground get a position, so stopped planes can be used as fixed transmitters
 - [x] **Phase 8: Multi-Stream IQ Input** - Read several sample-aligned IQ streams by config, from files now and live later; simulator with known drift
-- [ ] **Phase 9: Phase, Gain and Time Measurement** - Compare each stream with the reference, message by message, for aircraft on the ground
+- [x] **Phase 9: Phase, Gain and Time Measurement** - Compare each stream with the reference, message by message, for aircraft on the ground
 - [ ] **Phase 10: Drift Detector** - Report how far phase, gain and time have drifted since a baseline, using stopped planes
 
 ## Execution Notes
@@ -183,7 +183,7 @@ is in the database.
 **In plain words**: Same message, two antennas: compare the waves.
 **Depends on**: Phase 8; readsb
 **Requirements**: CAL-04
-**Plans**: TBD
+**Plans**: 09-01 (complete, 2026-12-16)
 
 ### Phase 10: Drift Detector
 **Goal**: A report of phase, gain and time drift per stream, with the number of planes behind it.
@@ -204,7 +204,7 @@ is in the database.
 | 6. Live Database Writer and 24/7 Operation | 0/TBD | Not started | - |
 | 7. Surface Positions | 1/1 | Complete | 2026-12-15 |
 | 8. Multi-Stream IQ Input | 1/1 | Complete | 2026-12-16 |
-| 9. Phase, Gain and Time Measurement | 0/TBD | Not started | - |
+| 9. Phase, Gain and Time Measurement | 1/1 | Complete | 2026-12-16 |
 | 10. Drift Detector | 0/TBD | Not started | - |
 
 Parked (not in this roadmap): the spoofing test suite, whose Phase 2 (spoof injection and answer
