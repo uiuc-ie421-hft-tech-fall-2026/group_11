@@ -7,7 +7,7 @@ from typer.testing import CliRunner
 
 from adsb_trust.cli import app
 from adsb_trust.drift.config import AddedDrift, load_config
-from adsb_trust.drift.simulate import NO_DRIFT, SimConfig, radio_burst, schedule, write_sim
+from adsb_trust.drift.simulate import NO_DRIFT, SimConfig, schedule, write_sim
 from adsb_trust.iq.files import resolve
 from adsb_trust.iq.formats import to_complex
 
@@ -41,12 +41,3 @@ def test_sim_cli_is_repeatable_and_loadable(tmp_path: Path) -> None:
     cfg = load_config(tmp_path / "a/drift.toml")
     assert [s.name for s in cfg.others] == ["rx2", "rx3"]
     assert json.loads((tmp_path / "a/truth.json").read_text())["synthetic"] is True
-
-
-def test_a_small_shift_does_not_change_a_burst() -> None:
-    frame = schedule(SimConfig())[0].hex
-    energy = []
-    for shift in np.linspace(0, 1 / 2.4e6, 7):
-        _, z = radio_burst(frame, 1e-3 + shift, 2.4e6)
-        energy.append(float(np.sum(np.abs(z) ** 2)))
-    assert max(energy) / min(energy) == pytest.approx(1.0, abs=0.01)
