@@ -27,6 +27,8 @@ from adsb_trust.schema.iq import IqOrigin
 
 ORD = (41.9786, -87.9048)  # O'Hare, rounded (FAA airport data)
 NO_DRIFT = AddedDrift()
+OVERSAMPLE = 10
+MARGIN = 8  # samples kept on each side for the filter's ringing
 
 
 @dataclass(frozen=True)
@@ -74,6 +76,24 @@ def schedule(cfg: SimConfig) -> list[Burst]:
     return out
 
 
+def radio_burst(hexstr: str, t: float, rate: float) -> tuple[int, np.ndarray]:
+    """A burst as a radio delivers it: low-passed to the sample rate before sampling.
+
+    Without the low-pass, a shift by part of a sample would also change the burst's shape and
+    strength, which a real receiver's filter prevents.
+    """
+    first, env = burst_envelope(hexstr, t, rate * OVERSAMPLE)
+    start = first // OVERSAMPLE - MARGIN
+    n = len(env) // OVERSAMPLE + 2 * MARGIN + 2
+    n += n % 2
+    fine = np.zeros(n * OVERSAMPLE)
+    at = first - start * OVERSAMPLE
+    fine[at : at + len(env)] = env
+    spectrum = np.fft.fft(fine)
+    kept = np.concatenate([spectrum[: n // 2], spectrum[-(n // 2) :]])
+    return start, np.fft.ifft(kept) / OVERSAMPLE
+
+
 def write_sim(cfg: SimConfig, out: Path, rate: float = 2.4e6) -> list[Path]:
     """One IQ recording folder per antenna (rx1, rx2, ...), plus truth.json and drift.toml."""
     bursts = schedule(cfg)
@@ -97,9 +117,7 @@ def write_sim(cfg: SimConfig, out: Path, rate: float = 2.4e6) -> list[Path]:
                     b = bursts[at]
                     at += 1
                     minutes = b.t / 60
-                    first, env = burst_envelope(
-                        b.hex, b.t + d.time_ns_per_min * minutes * 1e-9, rate
-                    )
+                    first, env = radio_burst(b.hex, b.t + d.time_ns_per_min * minutes * 1e-9, rate)
                     k = first + np.arange(len(env))
                     angle = (
                         phase[a, b.plane]
