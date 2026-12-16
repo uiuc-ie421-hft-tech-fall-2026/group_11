@@ -45,7 +45,7 @@ is in the database.
 - [x] **Phase 7: Surface Positions** - Aircraft on the ground get a position, so parked planes can be used as reference transmitters
 - [x] **Phase 8: Multi-Antenna Simulator** - Beast captures from several made-up antennas with known positions and clocks
 - [x] **Phase 9: Calibration Solver** - Find the other antennas' positions and clocks from aircraft stopped at the gate
-- [ ] **Phase 10: Accuracy Study** - How accurate it can be, by antenna spacing, timing error and number of gates
+- [x] **Phase 10: Accuracy Study** - How accurate it can be, by antenna spacing, timing error and number of gates
 
 ## Execution Notes
 
@@ -199,7 +199,7 @@ is in the database.
 **Success Criteria** (what must be TRUE):
   1. readsb's own timestamp error is measured on synthetic IQ, not assumed.
   2. `docs/calibration.md` has the table and says what to ask the professor for.
-**Plans**: TBD
+**Plans**: 10-01 (complete, 2026-12-15)
 
 ## Progress
 
@@ -214,7 +214,7 @@ is in the database.
 | 7. Surface Positions | 1/1 | Complete | 2026-12-15 |
 | 8. Multi-Antenna Simulator | 1/1 | Complete | 2026-12-15 |
 | 9. Calibration Solver | 1/1 | Complete (simulated data only) | 2026-12-15 |
-| 10. Accuracy Study | 0/TBD | Not started | - |
+| 10. Accuracy Study | 1/1 | Complete | 2026-12-15 |
 
 Parked (not in this roadmap): the spoofing test suite, whose Phase 2 (spoof injection and answer
 key) was completed on 2026-12-10 and lives in `SpoofingTestSuite/`.

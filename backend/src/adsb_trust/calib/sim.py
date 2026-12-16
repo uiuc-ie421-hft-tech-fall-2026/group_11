@@ -7,8 +7,8 @@ messages are written as a normal Beast capture, so the solver reads simulated an
 through the same code. ``truth.json`` holds the answer; ``calibration.toml`` holds only what a
 real user would know.
 
-Simplifications: straight-line propagation with no reflections or terrain, the same timing error
-for every message, no signal levels (the Beast signal byte is 0, "no level"), and message loss that
+Simplifications: straight-line propagation with no reflections or terrain, the same size of timing
+error everywhere, no signal levels (the Beast signal byte is 0, "no level"), and message loss that
 does not depend on distance. Simulated accuracy is therefore a best case.
 
 Sources:
@@ -69,7 +69,8 @@ class SimConfig:
     ground_alt_m: float
     flights: tuple[Flight, ...] = LEVEL_FLEET
     seconds: float = 600.0
-    timing_noise_s: float = 100e-9
+    timing_noise_s: float = 50e-9  # random, per message (readsb: 24-44 ns, docs/calibration.md)
+    path_error_s: float = 50e-9  # fixed, per antenna and aircraft (signal level, reflections)
     position_error_m: float = 3.0  # fixed error of each parked aircraft's reported position
     clock_wander: float = 1e-10  # random walk of clock rate, per square root of a second
     shared_clock: bool = False  # all antennas on one clock: only a fixed delay differs
@@ -117,6 +118,7 @@ class Emission:
     t: float
     payload: bytes
     place: Vec  # ENU metres
+    who: int
 
 
 def _emissions(cfg: SimConfig, frame: LocalFrame) -> tuple[list[Emission], list[dict[str, object]]]:
@@ -142,13 +144,14 @@ def _emissions(cfg: SimConfig, frame: LocalFrame) -> tuple[list[Emission], list[
         ):
             t, n = rng.uniform(0, period), 0
             while t < cfg.seconds:
-                out.append(Emission(t, kinds[n % len(kinds)], place))
+                out.append(Emission(t, kinds[n % len(kinds)], place, k))
                 t += period + rng.uniform(-jitter, jitter)
                 n += 1
     by_icao = {f"{f.icao:06x}": f for f in cfg.flights}
     for m in messages(cfg.flights, cfg.seconds, 0.0, rng):
         lat, lon, alt_ft = by_icao[m.icao].at(m.t)
-        out.append(Emission(m.t, bytes.fromhex(m.hex), frame.enu(lat, lon, alt_ft * FT_M)))
+        who = len(cfg.gates) + list(by_icao).index(m.icao)
+        out.append(Emission(m.t, bytes.fromhex(m.hex), frame.enu(lat, lon, alt_ft * FT_M), who))
     out.sort(key=lambda e: e.t)
     return out, parked
 
@@ -175,6 +178,7 @@ def simulate(cfg: SimConfig) -> SimResult:
     sent, parked = _emissions(cfg, frame)
     times = np.array([e.t for e in sent])
     places = np.array([e.place for e in sent])
+    who = np.array([e.who for e in sent])
     captures: dict[str, bytes] = {}
     antennas: list[dict[str, object]] = []
     for i, ant in enumerate(cfg.antennas):
@@ -183,6 +187,8 @@ def simulate(cfg: SimConfig) -> SimResult:
         arrive = times + np.linalg.norm(places - np.array(ant.enu_m), axis=1) / C_M_S
         local = ant.clock_offset_s + arrive * (1 + ppm * 1e-6) + np.interp(arrive, *_wander(cfg, i))
         local += rng.normal(0.0, cfg.timing_noise_s, len(local))
+        errors = np.random.default_rng([cfg.seed, 5, i])
+        local += errors.normal(0.0, cfg.path_error_s, len(cfg.gates) + len(cfg.flights))[who]
         heard = rng.random(len(local)) < ant.receive_prob
         ticks = np.round(local * CLOCK_HZ).astype(np.int64)
         order = [j for j in np.argsort(ticks, kind="stable") if heard[j]]
@@ -207,6 +213,7 @@ def simulate(cfg: SimConfig) -> SimResult:
         "ground_alt_m": cfg.ground_alt_m,
         "seconds": cfg.seconds,
         "timing_noise_s": cfg.timing_noise_s,
+        "path_error_s": cfg.path_error_s,
         "position_error_m": cfg.position_error_m,
         "clock_wander": cfg.clock_wander,
         "shared_clock": cfg.shared_clock,

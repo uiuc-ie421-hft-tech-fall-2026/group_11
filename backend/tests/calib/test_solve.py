@@ -16,12 +16,17 @@ from adsb_trust.cli import app
 RUN = CliRunner()
 
 
-def solved(tmp_path: Path, cfg: sim.SimConfig, heights: bool = True) -> tuple[dict, dict]:  # type: ignore[type-arg]
+def solved(  # type: ignore[type-arg]
+    tmp_path: Path,
+    cfg: sim.SimConfig,
+    heights: bool = True,
+    options: SolveOptions | None = None,
+) -> tuple[dict, dict]:
     r = sim.write_sim(cfg, tmp_path)
     c = load_config(tmp_path / "calibration.toml")
     if not heights:
         c = replace(c, others=tuple(replace(a, alt_m=None) for a in c.others))
-    report = calibrate(c, r.captures)
+    report = calibrate(c, r.captures, options)
     return report, errors_against(report, r.truth)
 
 
@@ -37,7 +42,7 @@ def test_true_position_is_within_the_error_bars(
         assert a["status"] != "failed" and a["other_positions_enu_m"] == []
         for err, sigma in zip(errors[a["name"]], a["sigma_enu_m"], strict=True):
             assert abs(err) < 3 * sigma
-        assert a["timing_sigma_ns"] == pytest.approx(141, rel=0.25)  # 100 ns at each antenna
+        assert a["timing_sigma_ns"] == pytest.approx(78, rel=0.15)  # 50 ns and half a tick, twice
 
 
 def test_perfect_data_gives_the_exact_position() -> None:
@@ -48,7 +53,7 @@ def test_perfect_data_gives_the_exact_position() -> None:
     t = np.linspace(0, 100, len(who))
     path = np.linalg.norm(places - true, axis=1) - np.linalg.norm(places, axis=1)
     lag = path[who] / C_M_S + 3e-6 + 1e-9 * t
-    opt = SolveOptions(position_sigma_m=0.01)
+    opt = SolveOptions(position_sigma_m=0.01, path_sigma_s=1e-12)
     (s,) = solve(places, [Differences(who, t, lag, (15.0, 0.1))], opt)
     assert s.enu == pytest.approx(true, abs=0.05)
 
@@ -68,9 +73,11 @@ def test_reflections_do_not_pull_the_answer() -> None:
 
 
 def test_more_antennas_help_each_other(tmp_path: Path) -> None:
-    cfg = replace(sim.scenario("airport"), seconds=300.0)
-    many, _ = solved(tmp_path / "many", cfg)
-    one, _ = solved(tmp_path / "one", replace(cfg, antennas=cfg.antennas[:2]))
+    """Holds when aircraft position errors dominate, because all antennas share those."""
+    cfg = replace(sim.scenario("airport"), seconds=300.0, path_error_s=0.0)
+    opt = SolveOptions(path_sigma_s=1e-9)
+    many, _ = solved(tmp_path / "many", cfg, options=opt)
+    one, _ = solved(tmp_path / "one", replace(cfg, antennas=cfg.antennas[:2]), options=opt)
     assert many["antennas"][0]["sigma_enu_m"][0] < 0.7 * one["antennas"][0]["sigma_enu_m"][0]
 
 

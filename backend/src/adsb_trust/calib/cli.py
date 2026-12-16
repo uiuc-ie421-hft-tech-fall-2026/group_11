@@ -25,7 +25,9 @@ def sim_command(
     scenario: Annotated[str, typer.Option(help="airport or downtown")] = "airport",
     seconds: Annotated[float, typer.Option(min=1.0, help="Length of the captures")] = 600.0,
     gates: Annotated[int, typer.Option(min=0, help="Number of parked aircraft")] = 12,
-    noise_ns: Annotated[float, typer.Option(min=0.0, help="Timing error per message")] = 100.0,
+    noise_ns: Annotated[
+        float, typer.Option(min=0.0, help="Random timing error per message")
+    ] = 50.0,
     shared_clock: Annotated[bool, typer.Option(help="All antennas on one clock")] = False,
     seed: Annotated[int, typer.Option(min=0)] = 0,
 ) -> None:
@@ -92,3 +94,43 @@ def solve_command(
         out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", "utf-8")
     if any(a["status"] == "failed" for a in report["antennas"]):
         raise typer.Exit(1)
+
+
+@app.command("timing")
+def timing_command(
+    recording: Annotated[
+        Path, typer.Argument(exists=True, file_okay=False, help="Folder from adsbt iq synth")
+    ],
+    capture: Annotated[
+        Path, typer.Argument(exists=True, dir_okay=False, help="Beast output of the decoder")
+    ],
+) -> None:
+    """Measure how precisely a decoder stamps messages, on synthetic IQ."""
+    from adsb_trust.calib.timing import timing_errors
+    from adsb_trust.wire.beast import BeastReader
+
+    try:
+        r = timing_errors(recording / "truth.jsonl", BeastReader().feed(capture.read_bytes()))
+    except (OSError, ValueError) as e:
+        typer.echo(f"error: {e}", err=True)
+        raise typer.Exit(2) from e
+    typer.echo(
+        f"{len(r.errors_s)} of {r.sent} messages decoded: delay {r.delay_s * 1e9:.0f} ns, "
+        f"scatter {r.scatter_s * 1e9:.0f} ns"
+    )
+
+
+@app.command("study")
+def study_command(
+    runs: Annotated[int, typer.Option(min=1, help="Simulations per case")] = 10,
+    only: Annotated[str, typer.Option(help="Only cases containing this text")] = "",
+) -> None:
+    """Simulated accuracy for different layouts, as a Markdown table. Slow: seconds per run."""
+    from adsb_trust.calib.study import CASES, HEADER, line, run_case
+
+    chosen = {n: b for n, b in CASES.items() if only in n}
+    if not chosen:
+        raise typer.BadParameter(f"no case contains {only!r}")
+    typer.echo(HEADER)
+    for name, build in chosen.items():
+        typer.echo(line(run_case(name, build, range(runs))))

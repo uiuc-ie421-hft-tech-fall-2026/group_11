@@ -66,7 +66,7 @@
 - [x] **CAL-03**: Aircraft that are fully stopped are found automatically and their positions averaged
 - [x] **CAL-04**: Captures from receivers with unrelated clocks are time-aligned from the messages they have in common
 - [x] **CAL-05**: The other antennas' positions relative to one surveyed antenna are solved from parked aircraft, with uncertainties, and weak geometry is reported
-- [ ] **CAL-06**: A study states the accuracy to expect by antenna spacing, timing error and number of gates
+- [x] **CAL-06**: A study states the accuracy to expect by antenna spacing, timing error and number of gates
 
 ## v2 Requirements
 
@@ -134,7 +134,7 @@
 | CAL-03 | Phase 9 | Complete (simulated data) |
 | CAL-04 | Phase 9 | Complete (simulated data) |
 | CAL-05 | Phase 9 | Complete (simulated data) |
-| CAL-06 | Phase 10 | Pending |
+| CAL-06 | Phase 10 | Complete |
 
 **Coverage:**
 - v1 requirements: 37 total

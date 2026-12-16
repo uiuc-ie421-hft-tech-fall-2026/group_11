@@ -3,10 +3,10 @@ gsd_state_version: '1.0'
 status: planning
 progress:
   total_phases: 10
-  completed_phases: 7
-  total_plans: 10
-  completed_plans: 10
-  percent: 70
+  completed_phases: 8
+  total_plans: 11
+  completed_plans: 11
+  percent: 80
 ---
 
 # Project State
@@ -25,9 +25,9 @@ Plan: none in progress (Phases 5 and 6 have roadmap and requirement entries only
 Status: IQ source → readsb → Group 5's globe works end to end on synthetic IQ, with raw IQ saved at the same time. Everything is merged to main (Phase 2 PR #7, Phase 3 PR #8, Group 5 copy PR #9, Group 10 removal PR #10, Phase 4 PR #11 / main f1f8084).
 Last activity: 2026-12-11 — Planning docs brought up to date after Phases 2-4.
 
-Calibration track: Phases 7-10 added 2026-12-15 beside the database work (Phases 7-9 done, in PR review).
+Calibration track: Phases 7-10 added 2026-12-15 beside the database work (Phases 7-10 done, in PR review; needs real captures next).
 
-Progress: [███████░░░] 70%
+Progress: [████████░░] 80%
 
 ## Accumulated Context
 
@@ -45,6 +45,8 @@ Decisions are logged in the PROJECT.md Key Decisions table. Recent ones:
 
 ### Pending Todos
 
+- Calibration, ask the professor: antennas at separate sites or on one roof; shared clock or not; one surveyed position; Beast captures of the same period from each receiver.
+- The CI workflow is disabled on GitHub (seen 2026-12-15, `disabled_manually`); Matthew to decide whether to turn it back on.
 - Ask the professor: the recorded IQ file's format, sample rate, centre frequency and how to transfer it (~7.5 GB); Pluto+ host, port and sample type; antennas per receiver; which project "readsb-dsp" means; his pipeline code.
 - Decide with Matthew before Phase 5's migration is frozen: the rule for "the same transmission heard twice" (bytes plus a time window), the table design, and where the database runs 24/7.
 - Check by hand on a laptop GPU: the globe with about 1000 aircraft (headless CI renders in software).

@@ -34,7 +34,13 @@ def test_arrival_times_match_geometry_and_clocks() -> None:
         SimAntenna("A1", (3000.0, -500.0, 40.0), 100.0, 2.0, receive_prob=1.1),
     )
     cfg = replace(
-        base, antennas=ants, flights=(), seconds=50.0, timing_noise_s=0.0, clock_wander=0.0
+        base,
+        antennas=ants,
+        flights=(),
+        seconds=50.0,
+        timing_noise_s=0.0,
+        path_error_s=0.0,
+        clock_wander=0.0,
     )
     r = simulate(cfg)
     a, b = (BeastReader().feed(r.captures[n]) for n in ("A0", "A1"))
@@ -53,6 +59,7 @@ def test_shared_clock_has_one_rate_and_wander() -> None:
         flights=(),
         seconds=100.0,
         timing_noise_s=0.0,
+        path_error_s=0.0,
         shared_clock=True,
         clock_wander=1e-7,
     )

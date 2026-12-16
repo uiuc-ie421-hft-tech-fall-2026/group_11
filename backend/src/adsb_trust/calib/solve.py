@@ -11,6 +11,9 @@ weighted least squares:
   Without it the error bars would be far too small. All antennas hear the same aircraft, so
   solving them together pins these corrections down; each extra antenna helps the others.
 
+* a fixed delay error per antenna and aircraft: readsb stamps weak signals up to about 150 ns later
+  than strong ones (measured in docs/calibration.md), and reflections near a gate do the same.
+
 Each antenna is first solved alone from several starting points, then all are refined together.
 Outliers such as reflections are down-weighted (Huber), and the timing error is estimated from the
 data. Other positions that fit one antenna's data equally well are reported.
@@ -49,6 +52,7 @@ UP_SIGMA_M = 1000.0  # used when no height is given
 @dataclass(frozen=True)
 class SolveOptions:
     position_sigma_m: float = 10.0  # error of a parked aircraft's reported position
+    path_sigma_s: float = 50e-9  # fixed timing error of one aircraft at one antenna
     clock_wander: float = 1e-9  # random walk of clock rate per root second
     knot_s: float = 10.0
     max_knots: int = 200
@@ -92,7 +96,8 @@ def check_enough(d: Differences) -> None:
 
 
 class _Antenna:
-    """One antenna's data. Its parameters: r (3), clock knots, aircraft corrections (2 each)."""
+    """One antenna's data. Its parameters: r (3), clock knots, delay error per aircraft,
+    then the shared aircraft corrections (2 each)."""
 
     def __init__(
         self, places: Vec, d: Differences, opt: SolveOptions, rows: NDArray[np.int64] | None = None
@@ -108,7 +113,8 @@ class _Antenna:
             if opt.shared_clock
             else np.linspace(d.t.min(), d.t.max() + 1e-6, n + 1)
         )
-        self.own = 3 + len(self.knots)
+        self.paths = 3 + len(self.knots)  # where the delay errors start
+        self.own = self.paths + len(places)
         self.clock = self._clock_rows()
         self.prior, self.prior_y = self._priors()
 
@@ -140,8 +146,10 @@ class _Antenna:
         if len(self.knots) > 2:
             step = self.knots[1] - self.knots[0]
             bend = max(C_M_S * self.opt.clock_wander * step**1.5, 1e-3)
-            for j in range(3, self.own - 2):
+            for j in range(3, self.paths - 2):
                 add({j: 1.0, j + 1: -2.0, j + 2: 1.0}, 0.0, bend)
+        for j in range(self.paths, self.own):
+            add({j: 1.0}, 0.0, max(C_M_S * self.opt.path_sigma_s, 1e-3))
         return np.array(rows), np.array(want)
 
     def _rays(self, x: Vec) -> tuple[Vec, Vec, Vec]:
@@ -153,7 +161,8 @@ class _Antenna:
         return far_r - far_0, to_r / far_r[:, None], q / far_0[:, None]
 
     def residual(self, x: Vec) -> Vec:
-        out: Vec = self.y - self._rays(x)[0][self.who] - self.clock @ x[3 : self.own]
+        path = self._rays(x)[0] + x[self.paths : self.own]
+        out: Vec = self.y - path[self.who] - self.clock @ x[3 : self.paths]
         return out
 
     def cost(self, x: Vec) -> float:
@@ -166,8 +175,9 @@ class _Antenna:
         _, u_r, u_0 = self._rays(x)
         jac = np.zeros((len(self.y), len(x)))
         jac[:, :3] = -u_r[self.who]
-        jac[:, 3 : self.own] = self.clock
+        jac[:, 3 : self.paths] = self.clock
         rows = np.arange(len(self.y))
+        jac[rows, self.paths + self.who] = 1.0
         for axis in (0, 1):
             jac[rows, self.own + 2 * self.who + axis] = (u_r - u_0)[self.who, axis]
         w = np.minimum(1.0, HUBER * self.sigma / np.maximum(np.abs(res), 1e-12)) / self.sigma**2
@@ -178,8 +188,10 @@ class _Antenna:
         return hess, grad
 
     def estimate_sigma(self, x: Vec, floor: float) -> float:
-        res = self.residual(x)
-        return max(float(1.4826 * np.median(np.abs(res - np.median(res)))), floor)
+        """Scatter without outliers. The median alone is coarse: times come in whole ticks."""
+        res = np.abs(self.residual(x))
+        rough = max(float(1.4826 * np.median(res)), floor)
+        return max(float(np.sqrt(np.mean(res[res < 3.5 * rough] ** 2))), floor)
 
 
 class _System:
@@ -200,7 +212,7 @@ class _System:
         x = np.zeros(self.size)
         for a, ix, r in zip(self.antennas, self.index, places, strict=True):
             x[ix[:3]] = r
-            x[ix[3 : a.own]] = np.median(a.residual(x[ix]))
+            x[ix[3 : a.paths]] = np.median(a.residual(x[ix]))
         return x
 
     def r(self, x: Vec, k: int = 0) -> Vec:
