@@ -1,0 +1,11 @@
+# The two-antenna recording (antenna rx1), played at real speed for the globe. See README.md.
+[source]
+kind = "file"
+
+[file]
+path = "../data/iq/rx1_and_rx2.tar.gz"
+member = "20261208T211731.461248969_rx1.dat"   # list the names: tar -tzf FILE
+format = "sc16q11"
+rate = 2400000
+speed = 1.0
+loop = true                    # start again at the end (19.5 minutes), until Ctrl-C

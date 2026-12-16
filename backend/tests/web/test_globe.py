@@ -64,6 +64,19 @@ def test_live_aircraft_replace_random_planes(browser: Any, globe: GlobeServer) -
     assert errors == []
 
 
+def test_following_an_aircraft_stays_outside_it(browser: Any, globe: GlobeServer) -> None:
+    (globe.data_dir / "aircraft.json").write_text(FIXTURE.read_text())
+    page, errors = _open(browser, globe.url)
+    _wait(page, "viewer.entities.getById('de0001') !== undefined")
+    page.evaluate("trackAircraft('de0001')")
+    distance = """Cesium.Cartesian3.distance(viewer.camera.positionWC,
+        viewer.entities.getById('de0001').position.getValue(viewer.clock.currentTime))"""
+    _wait(page, f"{distance} < 10000")  # the camera has arrived
+    page.wait_for_timeout(1000)
+    assert page.evaluate(distance) > 2000  # metres; it used to end up at 0
+    assert errors == []
+
+
 def test_record_mapping(browser: Any, globe: GlobeServer) -> None:
     page, _ = _open(browser, globe.url)
     _wait_status(page, "no aircraft.json yet")
