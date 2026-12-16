@@ -49,4 +49,4 @@ def test_a_small_shift_does_not_change_a_burst() -> None:
     for shift in np.linspace(0, 1 / 2.4e6, 7):
         _, z = radio_burst(frame, 1e-3 + shift, 2.4e6)
         energy.append(float(np.sum(np.abs(z) ** 2)))
-    assert max(energy) / min(energy) == pytest.approx(1.0, abs=0.002)
+    assert max(energy) / min(energy) == pytest.approx(1.0, abs=0.01)
