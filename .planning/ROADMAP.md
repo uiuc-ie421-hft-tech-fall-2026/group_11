@@ -37,7 +37,7 @@ is in the database.
 - [x] **Phase 2: IQ Replay Source** - Play a recorded IQ file at real speed to a pipe or socket so it looks like a live SDR; read a live Pluto+ by config
 - [x] **Phase 3: Decoder and Stream Splitting** - readsb decodes the IQ stream; raw IQ is saved to disk at the same time; optional second decoder merged
 - [x] **Phase 4: Live Globe (Group 5)** - Group 5's globe copied in with credit and fed by the decoder in real time
-- [ ] **Phase 5: Normalized Database** - PostgreSQL schema, migrations, batch loader and example queries
+- [x] **Phase 5: Normalized Database** - PostgreSQL schema, migrations, batch loader and example queries
 - [ ] **Phase 6: Live Database Writer and 24/7 Operation** - Decoder output written to the database in parallel with the globe; reconnects, many receivers, partitions, health
 
 **Calibration drift track** (added 2026-12-15 from the professor's suggestion; goal narrowed by Matthew 2026-12-16; does not need the database):
@@ -156,7 +156,7 @@ is in the database.
   1. With the pipeline running, the globe and `adsbt db write --beast HOST:30005` run at the same time; stopping the database for a minute does not affect the globe, and the writer catches up afterwards from its buffer (or records the gap).
   2. Killing and restarting the writer or readsb leaves no duplicates and a recorded gap at most as long as the outage.
   3. Two receivers (two replayed files under different receiver ids) write into one database at once and their data stays separate and comparable.
-  4. Message tables are partitioned by day and a retention setting removes old partitions in a test.
+  4. Message tables are partitioned by hour and a retention setting removes old partitions in a test.
   5. A status command or page shows messages per second per receiver, decoder up/down, database lag and dropped samples.
   6. A soak test runs the replayed recording in a loop for at least an hour without memory growth or errors.
 **Plans**: TBD
@@ -200,8 +200,8 @@ is in the database.
 | 2. IQ Replay Source | 1/1 | Complete | 2026-12-10 |
 | 3. Decoder and Stream Splitting | 1/1 | Complete | 2026-12-11 |
 | 4. Live Globe (Group 5) | 1/1 | Complete | 2026-12-11 |
-| 5. Normalized Database | 0/TBD | Not started | - |
-| 6. Live Database Writer and 24/7 Operation | 0/TBD | Not started | - |
+| 5. Normalized Database | 1/1 | Complete (CI run pending: CI is switched off) | 2026-12-16 |
+| 6. Live Database Writer and 24/7 Operation | 1/TBD | In progress (soak test and status page left) | - |
 | 7. Surface Positions | 1/1 | Complete | 2026-12-15 |
 | 8. Multi-Stream IQ Input | 1/1 | Complete | 2026-12-16 |
 | 9. Phase, Gain and Time Measurement | 1/1 | Complete | 2026-12-16 |

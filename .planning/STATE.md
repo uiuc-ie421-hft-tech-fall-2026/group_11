@@ -16,12 +16,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-11)
 
 **Core value:** Raw radio samples from a file or a live SDR become aircraft on the 3D globe in real time, and the same decoded messages land in a normalized database that can run 24/7 across several antennas and receivers.
-**Current focus:** Phase 5 - Normalized Database (not started; not planned in detail yet)
+**Current focus:** Phase 6 - Live Database Writer (soak test and status page left)
 
 ## Current Position
 
-Phase: 4 of 6 complete; next Phase 5 (normalized PostgreSQL database)
-Plan: none in progress (Phases 5 and 6 have roadmap and requirement entries only)
+Phase: 5 of 6 complete; Phase 6 in progress
+Plan: 06-01 done (several antennas, hourly partitions, table per message type)
 Status: IQ source → readsb → Group 5's globe works end to end on synthetic IQ, with raw IQ saved at the same time. Everything is merged to main (Phase 2 PR #7, Phase 3 PR #8, Group 5 copy PR #9, Group 10 removal PR #10, Phase 4 PR #11 / main f1f8084).
 Last activity: 2026-12-11 — Planning docs brought up to date after Phases 2-4.
 
@@ -46,7 +46,7 @@ Decisions are logged in the PROJECT.md Key Decisions table. Recent ones:
 ### Pending Todos
 
 - Ask the professor: the recorded IQ file's format, sample rate, centre frequency and how to transfer it (~7.5 GB); Pluto+ host, port and sample type; antennas per receiver; which project "readsb-dsp" means; his pipeline code.
-- Decide with Matthew before Phase 5's migration is frozen: the rule for "the same transmission heard twice" (bytes plus a time window), the table design, and where the database runs 24/7.
+- Ask the professor whether the tables per message type (docs/database.md) are the split he wants, and where the database runs 24/7.
 - Check by hand on a laptop GPU: the globe with about 1000 aircraft (headless CI renders in software).
 - Consider renaming the core package `adsb_trust` (a spoofing-era name) to something like `adsb_pipeline`.
 

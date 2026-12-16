@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from pyModeS.position import airborne_position_pair, surface_position_pair
+from pyModeS.position import airborne_position_pair, resolve_surface_ref, surface_position_pair
 
 PAIR_WINDOW_S = 10.0
 SURFACE_WINDOW_S = 25.0
@@ -59,6 +59,17 @@ class CprPairer:
         if rlat is None or rlon is None:
             return None
         return float(rlat), float(rlon)
+
+
+def parse_surface_ref(value: str) -> tuple[float, float]:
+    """``LAT,LON`` or an ICAO airport code; ValueError if it is neither."""
+    if "," in value:
+        lat, lon = (float(x) for x in value.split(","))
+    else:
+        lat, lon = resolve_surface_ref(value.upper())
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        raise ValueError("out of range")
+    return float(lat), float(lon)
 
 
 class SurfaceCprPairer:

@@ -158,18 +158,12 @@ def convert_sbs(
 def _surface_ref(value: str | None, info: ReceiverInfo) -> tuple[float, float] | None:
     if value is None:
         return None if info.lat is None or info.lon is None else (info.lat, info.lon)
-    from pyModeS.position import resolve_surface_ref
+    from adsb_trust.ingest.cpr_pairing import parse_surface_ref
 
     try:
-        if "," not in value:
-            lat, lon = resolve_surface_ref(value.upper())
-        else:
-            lat, lon = (float(x) for x in value.split(","))
-        if not (-90 <= lat <= 90 and -180 <= lon <= 180):
-            raise ValueError("out of range")
+        return parse_surface_ref(value)
     except ValueError as e:
         raise typer.BadParameter(f"--surface-ref {value!r}: {e}") from e
-    return float(lat), float(lon)
 
 
 @convert_app.command("beast")

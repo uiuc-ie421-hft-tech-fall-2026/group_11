@@ -1,16 +1,36 @@
-"""Bulk COPY-based loader for canonical recordings, Beast captures, and live batches."""
+"""Bulk COPY-based loader for canonical recordings, Beast captures, and live batches.
+
+Each batch is copied into a temporary table, matched with what is stored, and inserted with joins
+that fill in the foreign keys (Professor Lariviere's advice, December 2026).
+
+Every message an antenna hears is kept, also when the aircraft sends the same bytes again. Two
+receptions are the same transmission only if they come from different antennas (or decoders), have
+the same bytes and lie within ``match_window_s``; each one is paired with the nearest in time.
+Loading the same input again adds nothing, because the reception time is already there.
+
+Several writers can load at once. The matching has to see what the others have stored, so that part
+runs one batch at a time behind an advisory lock; copying and decoding run in parallel.
+
+Sources:
+    PostgreSQL documentation: COPY, table partitioning, and advisory locks,
+    https://www.postgresql.org/docs/16/sql-copy.html ,
+    https://www.postgresql.org/docs/16/ddl-partitioning.html ,
+    https://www.postgresql.org/docs/16/explicit-locking.html#ADVISORY-LOCKS
+"""
 
 from __future__ import annotations
 
 import hashlib
 import json
+import time
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from dataclasses import dataclass, fields
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import psycopg
 
+from adsb_trust.db.details import DETAIL_COLS, details
 from adsb_trust.ingest import beast as beast_ingest
 from adsb_trust.recording.jsonl import read_observations
 from adsb_trust.recording.writer import obs_path, read_manifest
@@ -47,6 +67,16 @@ _STAGE_COLS = (
     "nac_v",
     "sil",
     "version",
+    *DETAIL_COLS,
+)
+
+#: Same bytes on two antennas within this time are one transmission. Replies can repeat after a few
+#: milliseconds, so it must stay small; live clocks agree to a few milliseconds.
+DEFAULT_MATCH_WINDOW_S = 0.02
+_RETRY = (
+    psycopg.errors.DeadlockDetected,
+    psycopg.errors.SerializationFailure,
+    psycopg.errors.LockNotAvailable,
 )
 
 
@@ -86,6 +116,11 @@ class LoadStats:
     velocities_inserted: int = 0
     identifications_inserted: int = 0
     integrities_inserted: int = 0
+    other_types_inserted: int = 0
+
+    def add(self, o: LoadStats) -> None:
+        for f in fields(self):
+            setattr(self, f.name, getattr(self, f.name) + getattr(o, f.name))
 
 
 def compute_dedup_key(obs: Observation) -> bytes:
@@ -240,208 +275,301 @@ def _stage_row(seq: int, obs: Observation) -> tuple[object, ...]:
         obs.nac_v,
         obs.sil,
         obs.version,
+        *details(obs.raw, obs.df, obs.tc, obs.crc_ok),
     )
 
 
-def _ensure_batch_partitions(
-    conn: psycopg.Connection[tuple[object, ...]], batch: list[Observation]
-) -> None:
-    days: list[date] = [_ts(o.t).date() for o in batch]
-    min_day = min(days)
-    max_day = max(days)
-    span = (max_day - min_day).days + 1
-    conn.execute("SELECT adsb_ensure_partitions(%s, %s)", (min_day, span))
+def ensure_hours(conn: psycopg.Connection[tuple[object, ...]], times: Iterable[datetime]) -> int:
+    """Create the hourly partitions that hold ``times``; commits one hour at a time."""
+    made = 0
+    for hour in sorted({t.replace(minute=0, second=0, microsecond=0) for t in times}):
+        with conn.transaction():
+            row = conn.execute(
+                "SELECT adsb_ensure_hours(ARRAY[%s::timestamptz])", (hour,)
+            ).fetchone()
+        made += int(str(row[0])) if row is not None else 0
+    return made
+
+
+_STAGE_SQL = """
+    CREATE TEMP TABLE stage_obs (
+        seq INTEGER NOT NULL,
+        t TIMESTAMPTZ NOT NULL,
+        t_recv TIMESTAMPTZ NOT NULL,
+        icao VARCHAR(7) NOT NULL,
+        df SMALLINT,
+        tc SMALLINT,
+        kind TEXT NOT NULL,
+        crc_ok BOOLEAN,
+        raw_bytes BYTEA,
+        dedup_key BYTEA NOT NULL,
+        rssi_dbfs REAL,
+        lat DOUBLE PRECISION,
+        lon DOUBLE PRECISION,
+        alt_baro_ft INTEGER,
+        alt_geom_ft INTEGER,
+        on_ground BOOLEAN,
+        cpr_fmt SMALLINT,
+        cpr_lat INTEGER,
+        cpr_lon INTEGER,
+        gs_kt REAL,
+        track_deg REAL,
+        vrate_fpm INTEGER,
+        callsign VARCHAR(16),
+        squawk VARCHAR(4),
+        category VARCHAR(8),
+        nic SMALLINT,
+        nac_p SMALLINT,
+        nac_v SMALLINT,
+        sil SMALLINT,
+        version SMALLINT,
+        reply_alt_ft INTEGER,
+        reply_squawk VARCHAR(4),
+        flight_status SMALLINT,
+        capability SMALLINT,
+        emergency_state SMALLINT,
+        selected_alt_ft INTEGER,
+        selected_alt_source TEXT,
+        selected_heading_deg REAL
+    ) ON COMMIT DROP
+"""
+
+# Receptions stored by an earlier load of the same input.
+_DROP_LOADED_SQL = """
+    DELETE FROM stage_obs s
+    USING messages m, receptions r
+    WHERE m.dedup_key = s.dedup_key
+      AND m.t BETWEEN s.t - %(window)s AND s.t + %(window)s
+      AND m.t BETWEEN %(lo)s AND %(hi)s
+      AND r.message_id = m.message_id AND r.t = m.t
+      AND r.t BETWEEN %(lo)s AND %(hi)s
+      AND r.antenna_id = %(antenna)s AND r.decoder_id = %(decoder)s
+      AND r.t_recv = s.t_recv
+"""
+
+# Pair each staged row with a stored transmission that this antenna has not reported yet, when each
+# is the other's nearest. Rows without a partner become new transmissions.
+_MATCH_SQL = """
+    CREATE TEMP TABLE stage_matched ON COMMIT DROP AS
+    WITH candidates AS (
+        SELECT s.seq, m.message_id, m.t, abs(EXTRACT(EPOCH FROM (m.t - s.t))) AS gap
+        FROM stage_obs s
+        JOIN messages m
+          ON m.dedup_key = s.dedup_key
+         AND m.t BETWEEN s.t - %(window)s AND s.t + %(window)s
+         AND m.t BETWEEN %(lo)s AND %(hi)s
+        WHERE NOT EXISTS (
+            SELECT 1 FROM receptions r
+            WHERE r.message_id = m.message_id AND r.t = m.t
+              AND r.t BETWEEN %(lo)s AND %(hi)s
+              AND r.antenna_id = %(antenna)s AND r.decoder_id = %(decoder)s
+        )
+    ), ranked AS (
+        SELECT *,
+            row_number() OVER (PARTITION BY seq ORDER BY gap, message_id) AS for_row,
+            row_number() OVER (PARTITION BY message_id ORDER BY gap, seq) AS for_message
+        FROM candidates
+    )
+    SELECT s.*,
+        COALESCE(p.message_id, nextval(pg_get_serial_sequence('messages', 'message_id')))
+            AS message_id,
+        COALESCE(p.t, s.t) AS message_t,
+        p.seq IS NULL AS is_new
+    FROM stage_obs s
+    LEFT JOIN ranked p ON p.seq = s.seq AND p.for_row = 1 AND p.for_message = 1
+"""
+
+# (counter, statement), run in this order. Aircraft are updated in address order.
+_INSERT_SQL: tuple[tuple[str | None, str], ...] = (
+    (
+        None,
+        """
+        INSERT INTO aircraft (icao, first_seen, last_seen)
+        SELECT icao, MIN(t), MAX(t) FROM stage_matched GROUP BY icao ORDER BY icao
+        ON CONFLICT (icao) DO UPDATE SET
+            first_seen = LEAST(aircraft.first_seen, EXCLUDED.first_seen),
+            last_seen = GREATEST(aircraft.last_seen, EXCLUDED.last_seen)
+        """,
+    ),
+    (
+        None,
+        """
+        INSERT INTO callsigns (icao, callsign, first_seen, last_seen)
+        SELECT icao, callsign, MIN(t), MAX(t)
+        FROM stage_matched WHERE callsign IS NOT NULL
+        GROUP BY icao, callsign ORDER BY icao, callsign
+        ON CONFLICT (icao, callsign) DO UPDATE SET
+            first_seen = LEAST(callsigns.first_seen, EXCLUDED.first_seen),
+            last_seen = GREATEST(callsigns.last_seen, EXCLUDED.last_seen)
+        """,
+    ),
+    (
+        "messages_inserted",
+        """
+        INSERT INTO messages (message_id, t, icao, df, tc, kind, crc_ok, raw_bytes, dedup_key)
+        OVERRIDING SYSTEM VALUE
+        SELECT message_id, t, icao, df, tc, kind, crc_ok, raw_bytes, dedup_key
+        FROM stage_matched WHERE is_new
+        """,
+    ),
+    (
+        "receptions_inserted",
+        """
+        INSERT INTO receptions (
+            message_id, t, antenna_id, decoder_id, session_id, t_recv, rssi_dbfs
+        )
+        SELECT message_id, message_t, %(antenna)s, %(decoder)s, %(session)s, t_recv, rssi_dbfs
+        FROM stage_matched
+        """,
+    ),
+    (
+        # also for transmissions already stored: this antenna may know the position when the
+        # first one had only heard half of the even/odd pair
+        "positions_inserted",
+        """
+        INSERT INTO positions (
+            message_id, t, lat, lon, alt_baro_ft, alt_geom_ft,
+            on_ground, cpr_fmt, cpr_lat, cpr_lon
+        )
+        SELECT message_id, message_t, lat, lon, alt_baro_ft, alt_geom_ft,
+            on_ground, cpr_fmt, cpr_lat, cpr_lon
+        FROM stage_matched WHERE lat IS NOT NULL AND lon IS NOT NULL
+        ON CONFLICT (message_id, t) DO NOTHING
+        """,
+    ),
+    (
+        "velocities_inserted",
+        """
+        INSERT INTO velocities (message_id, t, gs_kt, track_deg, vrate_fpm)
+        SELECT message_id, t, gs_kt, track_deg, vrate_fpm
+        FROM stage_matched
+        WHERE is_new AND COALESCE(gs_kt, track_deg, vrate_fpm) IS NOT NULL
+        """,
+    ),
+    (
+        "identifications_inserted",
+        """
+        INSERT INTO identifications (message_id, t, callsign_id, squawk, category)
+        SELECT s.message_id, s.t, c.callsign_id, s.squawk, s.category
+        FROM stage_matched s
+        LEFT JOIN callsigns c ON c.icao = s.icao AND c.callsign = s.callsign
+        WHERE s.is_new AND COALESCE(s.callsign, s.squawk, s.category) IS NOT NULL
+        """,
+    ),
+    (
+        "integrities_inserted",
+        """
+        INSERT INTO integrities (message_id, t, nic, nac_p, nac_v, sil, version)
+        SELECT message_id, t, nic, nac_p, nac_v, sil, version
+        FROM stage_matched
+        WHERE is_new AND COALESCE(nic, nac_p, nac_v, sil, version) IS NOT NULL
+        """,
+    ),
+    (
+        "other_types_inserted",
+        """
+        INSERT INTO altitude_replies (message_id, t, alt_baro_ft, flight_status)
+        SELECT message_id, t, reply_alt_ft, flight_status
+        FROM stage_matched WHERE is_new AND raw_bytes IS NOT NULL AND df IN (0, 4, 16, 20)
+        """,
+    ),
+    (
+        "other_types_inserted",
+        """
+        INSERT INTO identity_replies (message_id, t, squawk, flight_status)
+        SELECT message_id, t, reply_squawk, flight_status
+        FROM stage_matched WHERE is_new AND raw_bytes IS NOT NULL AND df IN (5, 21)
+        """,
+    ),
+    (
+        "other_types_inserted",
+        """
+        INSERT INTO all_call_replies (message_id, t, capability)
+        SELECT message_id, t, capability
+        FROM stage_matched WHERE is_new AND raw_bytes IS NOT NULL AND df = 11
+        """,
+    ),
+    (
+        "other_types_inserted",
+        """
+        INSERT INTO emergency_statuses (message_id, t, emergency_state, squawk)
+        SELECT message_id, t, emergency_state, reply_squawk
+        FROM stage_matched
+        WHERE is_new AND crc_ok AND tc = 28
+          AND COALESCE(emergency_state::text, reply_squawk) IS NOT NULL
+        """,
+    ),
+    (
+        "other_types_inserted",
+        """
+        INSERT INTO target_states (
+            message_id, t, selected_alt_ft, selected_alt_source, selected_heading_deg
+        )
+        SELECT message_id, t, selected_alt_ft, selected_alt_source, selected_heading_deg
+        FROM stage_matched
+        WHERE is_new AND crc_ok AND tc = 29
+          AND COALESCE(selected_alt_ft, selected_heading_deg) IS NOT NULL
+        """,
+    ),
+)
 
 
 def load_batch(
     conn: psycopg.Connection[tuple[object, ...]],
     batch: list[Observation],
     ids: TargetIds,
+    *,
+    match_window_s: float = DEFAULT_MATCH_WINDOW_S,
+    attempts: int = 5,
 ) -> LoadStats:
-    """Load one batch of observations into PostgreSQL using COPY + set-based SQL."""
-    stats = LoadStats(observations_in=len(batch))
+    """Store one batch from one antenna, all or nothing; retried if the server breaks a deadlock."""
     if not batch:
-        return stats
+        return LoadStats()
+    rows: dict[tuple[object, object], tuple[object, ...]] = {}
+    for seq, obs in enumerate(batch):
+        row = _stage_row(seq, obs)
+        rows.setdefault((row[9], row[2]), row)  # same bytes at the same instant: one reception
+    ensure_hours(conn, (_ts(o.t) for o in batch))
+    for attempt in range(1, attempts + 1):
+        try:
+            return _load_once(conn, list(rows.values()), len(batch), ids, match_window_s)
+        except _RETRY:
+            if attempt == attempts:
+                raise
+            time.sleep(0.05 * 2**attempt)
+    raise AssertionError("unreachable")
 
+
+def _load_once(
+    conn: psycopg.Connection[tuple[object, ...]],
+    rows: list[tuple[object, ...]],
+    observations: int,
+    ids: TargetIds,
+    match_window_s: float,
+) -> LoadStats:
+    stats = LoadStats(observations_in=observations)
+    window = timedelta(seconds=match_window_s)
+    times = [r[1] for r in rows]
+    params = {
+        "window": window,
+        "lo": min(times) - window,  # type: ignore[type-var,operator]
+        "hi": max(times) + window,  # type: ignore[type-var,operator]
+        "antenna": ids.antenna_id,
+        "decoder": ids.decoder_id,
+        "session": ids.session_id,
+    }
     with conn.transaction():
-        _ensure_batch_partitions(conn, batch)
-
-        conn.execute(
-            """
-            CREATE TEMP TABLE stage_obs (
-                seq INTEGER NOT NULL,
-                t TIMESTAMPTZ NOT NULL,
-                t_recv TIMESTAMPTZ NOT NULL,
-                icao VARCHAR(7) NOT NULL,
-                df SMALLINT,
-                tc SMALLINT,
-                kind TEXT NOT NULL,
-                crc_ok BOOLEAN,
-                raw_bytes BYTEA,
-                dedup_key BYTEA NOT NULL,
-                rssi_dbfs REAL,
-                lat DOUBLE PRECISION,
-                lon DOUBLE PRECISION,
-                alt_baro_ft INTEGER,
-                alt_geom_ft INTEGER,
-                on_ground BOOLEAN,
-                cpr_fmt SMALLINT,
-                cpr_lat INTEGER,
-                cpr_lon INTEGER,
-                gs_kt REAL,
-                track_deg REAL,
-                vrate_fpm INTEGER,
-                callsign VARCHAR(16),
-                squawk VARCHAR(4),
-                category VARCHAR(8),
-                nic SMALLINT,
-                nac_p SMALLINT,
-                nac_v SMALLINT,
-                sil SMALLINT,
-                version SMALLINT
-            ) ON COMMIT DROP
-            """
-        )
-
-        cols = ", ".join(_STAGE_COLS)
-        with conn.cursor().copy(f"COPY stage_obs ({cols}) FROM STDIN") as copy:
-            for seq, obs in enumerate(batch):
-                copy.write_row(_stage_row(seq, obs))
-
-        conn.execute(
-            """
-            INSERT INTO aircraft (icao, first_seen, last_seen)
-            SELECT icao, MIN(t), MAX(t)
-            FROM stage_obs
-            GROUP BY icao
-            ON CONFLICT (icao) DO UPDATE SET
-                first_seen = LEAST(aircraft.first_seen, EXCLUDED.first_seen),
-                last_seen = GREATEST(aircraft.last_seen, EXCLUDED.last_seen)
-            """
-        )
-
-        conn.execute(
-            """
-            INSERT INTO callsigns (icao, callsign, first_seen, last_seen)
-            SELECT icao, callsign, MIN(t), MAX(t)
-            FROM stage_obs
-            WHERE callsign IS NOT NULL
-            GROUP BY icao, callsign
-            ON CONFLICT (icao, callsign) DO UPDATE SET
-                first_seen = LEAST(callsigns.first_seen, EXCLUDED.first_seen),
-                last_seen = GREATEST(callsigns.last_seen, EXCLUDED.last_seen)
-            """
-        )
-
-        cur = conn.execute(
-            """
-            INSERT INTO messages (t, icao, df, tc, kind, crc_ok, raw_bytes, dedup_key)
-            SELECT DISTINCT ON (s.dedup_key, floor(EXTRACT(EPOCH FROM s.t) / 2)::bigint)
-                s.t, s.icao, s.df, s.tc, s.kind, s.crc_ok, s.raw_bytes, s.dedup_key
-            FROM stage_obs s
-            WHERE NOT EXISTS (
-                SELECT 1
-                FROM messages m
-                WHERE m.dedup_key = s.dedup_key
-                  AND m.t BETWEEN s.t - interval '1 second' AND s.t + interval '1 second'
-            )
-            ORDER BY s.dedup_key, floor(EXTRACT(EPOCH FROM s.t) / 2)::bigint, s.t
-            ON CONFLICT (dedup_key, t) DO NOTHING
-            """
-        )
-        stats.messages_inserted = max(cur.rowcount, 0)
-
-        conn.execute(
-            """
-            CREATE TEMP TABLE stage_matched ON COMMIT DROP AS
-            SELECT DISTINCT ON (s.seq)
-                s.*,
-                m.message_id,
-                m.t AS message_t
-            FROM stage_obs s
-            JOIN messages m
-              ON m.dedup_key = s.dedup_key
-             AND m.t BETWEEN s.t - interval '1 second' AND s.t + interval '1 second'
-            ORDER BY s.seq, abs(EXTRACT(EPOCH FROM (m.t - s.t)))
-            """
-        )
-
-        cur = conn.execute(
-            """
-            INSERT INTO receptions (
-                message_id, t, antenna_id, decoder_id, session_id, t_recv, rssi_dbfs
-            )
-            SELECT
-                sm.message_id, sm.message_t, %s, %s, %s, sm.t_recv, sm.rssi_dbfs
-            FROM stage_matched sm
-            ON CONFLICT (message_id, t, antenna_id, decoder_id) DO NOTHING
-            """,
-            (ids.antenna_id, ids.decoder_id, ids.session_id),
-        )
-        stats.receptions_inserted = max(cur.rowcount, 0)
-
-        cur = conn.execute(
-            """
-            INSERT INTO positions (
-                message_id, t, lat, lon, alt_baro_ft, alt_geom_ft,
-                on_ground, cpr_fmt, cpr_lat, cpr_lon
-            )
-            SELECT DISTINCT ON (sm.message_id, sm.message_t)
-                sm.message_id, sm.message_t, sm.lat, sm.lon, sm.alt_baro_ft,
-                sm.alt_geom_ft, sm.on_ground, sm.cpr_fmt, sm.cpr_lat, sm.cpr_lon
-            FROM stage_matched sm
-            WHERE sm.lat IS NOT NULL AND sm.lon IS NOT NULL
-            ON CONFLICT (message_id, t) DO NOTHING
-            """
-        )
-        stats.positions_inserted = max(cur.rowcount, 0)
-
-        cur = conn.execute(
-            """
-            INSERT INTO velocities (message_id, t, gs_kt, track_deg, vrate_fpm)
-            SELECT DISTINCT ON (sm.message_id, sm.message_t)
-                sm.message_id, sm.message_t, sm.gs_kt, sm.track_deg, sm.vrate_fpm
-            FROM stage_matched sm
-            WHERE sm.gs_kt IS NOT NULL
-               OR sm.track_deg IS NOT NULL
-               OR sm.vrate_fpm IS NOT NULL
-            ON CONFLICT (message_id, t) DO NOTHING
-            """
-        )
-        stats.velocities_inserted = max(cur.rowcount, 0)
-
-        cur = conn.execute(
-            """
-            INSERT INTO identifications (message_id, t, callsign_id, squawk, category)
-            SELECT DISTINCT ON (sm.message_id, sm.message_t)
-                sm.message_id, sm.message_t, c.callsign_id, sm.squawk, sm.category
-            FROM stage_matched sm
-            LEFT JOIN callsigns c
-              ON c.icao = sm.icao AND c.callsign = sm.callsign
-            WHERE c.callsign_id IS NOT NULL
-               OR sm.squawk IS NOT NULL
-               OR sm.category IS NOT NULL
-            ON CONFLICT (message_id, t) DO NOTHING
-            """
-        )
-        stats.identifications_inserted = max(cur.rowcount, 0)
-
-        cur = conn.execute(
-            """
-            INSERT INTO integrities (message_id, t, nic, nac_p, nac_v, sil, version)
-            SELECT DISTINCT ON (sm.message_id, sm.message_t)
-                sm.message_id, sm.message_t, sm.nic, sm.nac_p, sm.nac_v, sm.sil, sm.version
-            FROM stage_matched sm
-            WHERE sm.nic IS NOT NULL
-               OR sm.nac_p IS NOT NULL
-               OR sm.nac_v IS NOT NULL
-               OR sm.sil IS NOT NULL
-               OR sm.version IS NOT NULL
-            ON CONFLICT (message_id, t) DO NOTHING
-            """
-        )
-        stats.integrities_inserted = max(cur.rowcount, 0)
-
+        conn.execute(_STAGE_SQL)
+        with conn.cursor().copy(f"COPY stage_obs ({', '.join(_STAGE_COLS)}) FROM STDIN") as copy:
+            for row in rows:
+                copy.write_row(row)
+        conn.execute("SELECT pg_advisory_xact_lock(hashtext('adsb_match'))")
+        conn.execute(_DROP_LOADED_SQL, params)
+        conn.execute(_MATCH_SQL, params)
+        for counter, sql in _INSERT_SQL:
+            cur = conn.execute(sql, params if "%(" in sql else None)
+            if counter is not None:
+                setattr(stats, counter, getattr(stats, counter) + max(cur.rowcount, 0))
     return stats
 
 
@@ -452,20 +580,14 @@ def load_observations(
     *,
     batch_size: int = 2000,
     manifest_json: dict[str, object] | None = None,
+    match_window_s: float = DEFAULT_MATCH_WINDOW_S,
 ) -> LoadStats:
     """Load an iterable of observations in batches into PostgreSQL."""
     with conn.transaction():
         ids = ensure_target_ids(conn, target, manifest_json=manifest_json)
     total = LoadStats()
     for batch in _chunked(observations, batch_size):
-        part = load_batch(conn, batch, ids)
-        total.observations_in += part.observations_in
-        total.messages_inserted += part.messages_inserted
-        total.receptions_inserted += part.receptions_inserted
-        total.positions_inserted += part.positions_inserted
-        total.velocities_inserted += part.velocities_inserted
-        total.identifications_inserted += part.identifications_inserted
-        total.integrities_inserted += part.integrities_inserted
+        total.add(load_batch(conn, batch, ids, match_window_s=match_window_s))
     return total
 
 
@@ -512,9 +634,12 @@ def load_beast_file(
     clock_hz: float = beast_ingest.DEFAULT_CLOCK_HZ,
     t0: float | None = None,
     batch_size: int = 2000,
+    surface_ref: tuple[float, float] | None = None,
 ) -> LoadStats:
     """Decode and load a raw Beast binary capture file."""
-    result = beast_ingest.convert([beast_file.read_bytes()], clock_hz=clock_hz, t0=t0)
+    result = beast_ingest.convert(
+        [beast_file.read_bytes()], clock_hz=clock_hz, t0=t0, surface_ref=surface_ref
+    )
     resolved_target = LoadTarget(
         site_name=target.site_name,
         receiver_name=target.receiver_name,

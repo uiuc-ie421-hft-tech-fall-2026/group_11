@@ -50,11 +50,14 @@ def test_live_writer_spools_when_db_down_and_drains_on_recovery(
     written_batches: list[int] = []
     monkeypatch.setattr(writer, "_ensure_db", lambda: (object(), object()))
 
-    def fake_load_batch(_conn: object, batch: list[Observation], _ids: object) -> loader.LoadStats:
+    def fake_load_batch(
+        _conn: object, batch: list[Observation], _ids: object, **_kw: object
+    ) -> loader.LoadStats:
         written_batches.append(len(batch))
         return loader.LoadStats(observations_in=len(batch), messages_inserted=len(batch))
 
     monkeypatch.setattr(live_writer, "load_batch", fake_load_batch)
+    monkeypatch.setattr(live_writer, "ensure_hours", lambda _conn, _times: 0)
     writer._drain_spool()
     assert written_batches == [1]
     assert list(spool.glob("spool-*.jsonl")) == []
@@ -92,10 +95,11 @@ def test_live_writer_reads_beast_stream_and_flushes(
     )
     writer = live_writer.LiveBeastWriter(cfg)
     monkeypatch.setattr(writer, "_ensure_db", lambda: (object(), object()))
+    monkeypatch.setattr(live_writer, "ensure_hours", lambda _conn, _times: 0)
     monkeypatch.setattr(
         live_writer,
         "load_batch",
-        lambda _c, batch, _i: loader.LoadStats(observations_in=len(batch)),
+        lambda _c, batch, _i, **_kw: loader.LoadStats(observations_in=len(batch)),
     )
 
     health = writer.run(duration_s=0.25)

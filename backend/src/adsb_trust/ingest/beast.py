@@ -93,6 +93,35 @@ class _Clock:
         return round(total / self.hz, 9)
 
 
+class _LiveClock:
+    """Wall-clock time of each frame, from the receiver's counter.
+
+    The time a chunk arrives is late by a varying network delay, and the same for all frames in it.
+    The smallest delay of the last 30 to 60 seconds says how the counter relates to the wall clock,
+    and the counter then gives each frame its own time. Several antennas agree to a few
+    milliseconds this way, if their computers' clocks do.
+    """
+
+    HALF_WINDOW_S = 30.0
+    JUMP_S = 5.0  # more than this: the decoder or its counter restarted
+
+    def __init__(self) -> None:
+        self._best: float | None = None
+        self._recent = math.inf
+        self._since = 0.0
+
+    def at(self, counter_s: float, now: float) -> float:
+        offset = now - counter_s
+        if self._best is None or abs(offset - self._best) > self.JUMP_S:
+            self._best, self._recent, self._since = offset, offset, now
+        elif now - self._since > self.HALF_WINDOW_S:
+            self._best, self._recent, self._since = min(self._recent, offset), offset, now
+        else:
+            self._recent = min(self._recent, offset)
+            self._best = min(self._best, offset)
+        return round(counter_s + self._best, 6)
+
+
 def _decoded_fields(d: dict[str, Any]) -> dict[str, Any]:
     vrate = d.get("vertical_rate")
     gs = d.get("groundspeed")
@@ -139,6 +168,7 @@ class BeastDecoder:
         self.surface = SurfaceCprPairer(surface_ref) if surface_ref is not None else None
         self.t0 = t0 or 0.0
         self.use_wall_clock = use_wall_clock
+        self.live = _LiveClock()
         self.skipped: dict[str, int] = {
             "heartbeats": 0,
             "mode_ac": 0,
@@ -162,8 +192,12 @@ class BeastDecoder:
             if frame.type == 0x34:
                 self.skipped["status_frames"] += 1
                 continue
-            now = time.time() if self.use_wall_clock else None
-            t = now if now is not None else self.clock.seconds(frame.mlat) + self.t0
+            if not self.use_wall_clock:
+                t = self.clock.seconds(frame.mlat) + self.t0
+            elif frame.mlat == 0:  # a frame without a timestamp
+                t = time.time()
+            else:
+                t = self.live.at(self.clock.seconds(frame.mlat), time.time())
             raw = frame.payload.hex()
             d = pyModeS.decode(raw)
             icao_raw = d.get("icao")
@@ -201,7 +235,6 @@ class BeastDecoder:
                     v=OBS_SCHEMA_VERSION,
                     id=0,
                     t=t,
-                    t_recv=now,
                     src="beast",
                     icao=icao_raw.lower(),
                     kind=kind,

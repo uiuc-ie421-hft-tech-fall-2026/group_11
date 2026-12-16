@@ -44,19 +44,19 @@
 
 ### Database
 
-- [ ] **DB-01**: A normalized PostgreSQL schema stores each fact once: sites, receivers, antennas, decoders (name, version, options), capture sessions, IQ files, aircraft, aircraft types, callsigns, and messages, with positions, velocities, identification and integrity fields in their own tables keyed to the message
-- [ ] **DB-02**: The same transmitted message heard by several antennas or receivers is stored once, with one reception row per antenna (time and signal level), so multi-antenna data can be compared (design approved by Matthew, 2026-12-10)
-- [ ] **DB-03**: Schema changes are versioned migrations, and the schema is documented with a diagram and plain-language table descriptions
-- [ ] **DB-04**: A batch loader writes a canonical recording (Phase 1 format) or a Beast capture into the database, and loading the same input twice does not create duplicates
-- [ ] **DB-05**: A live writer reads the decoder's Beast stream and writes to the database while the globe displays the same data, and a slow or stopped database never slows or stops the display
-- [ ] **DB-06**: Example queries answer real questions (aircraft seen per hour per antenna, an aircraft's track over a time range, message rate and signal level per receiver), and each has a test on a small fixture
+- [x] **DB-01**: A normalized PostgreSQL schema stores each fact once: sites, receivers, antennas, decoders (name, version, options), capture sessions, IQ files, aircraft, aircraft types, callsigns, and messages, with positions, velocities, identification and integrity fields in their own tables keyed to the message
+- [x] **DB-02**: The same transmitted message heard by several antennas or receivers is stored once, with one reception row per antenna (time and signal level), so multi-antenna data can be compared (design approved by Matthew, 2026-12-10)
+- [x] **DB-03**: Schema changes are versioned migrations, and the schema is documented with a diagram and plain-language table descriptions
+- [x] **DB-04**: A batch loader writes a canonical recording (Phase 1 format) or a Beast capture into the database, and loading the same input twice does not create duplicates
+- [x] **DB-05**: A live writer reads the decoder's Beast stream and writes to the database while the globe displays the same data, and a slow or stopped database never slows or stops the display
+- [x] **DB-06**: Example queries answer real questions (aircraft seen per hour per antenna, an aircraft's track over a time range, message rate and signal level per receiver), and each has a test on a small fixture
 - [ ] **DB-07**: Database tests run in CI against a real PostgreSQL server
 
 ### Running 24/7
 
 - [ ] **OPS-01**: The live pipeline reconnects by itself when the SDR, decoder or database drops, and nothing already written is lost or duplicated on restart
-- [ ] **OPS-02**: Several receivers and antennas feed one database at the same time, each tagged by its own ids
-- [ ] **OPS-03**: Message tables are partitioned by time and a retention setting drops or archives old partitions, so storage stays bounded
+- [x] **OPS-02**: Several receivers and antennas feed one database at the same time, each tagged by its own ids
+- [x] **OPS-03**: Message tables are partitioned by time and a retention setting drops or archives old partitions, so storage stays bounded
 - [ ] **OPS-04**: The pipeline reports its health (messages per second per receiver, decoder up or down, database lag, dropped samples) in a form the team can watch
 
 ### Calibration Drift (professor's suggestion 2026-12-15, goal set by Matthew 2026-12-16)
@@ -119,16 +119,16 @@
 | VIZ-03 | Phase 4 | Complete |
 | VIZ-04 | Phase 4 | Complete |
 | VIZ-05 | Phase 4 | Complete |
-| DB-01 | Phase 5 | Pending |
-| DB-02 | Phase 5 | Pending |
-| DB-03 | Phase 5 | Pending |
-| DB-04 | Phase 5 | Pending |
-| DB-06 | Phase 5 | Pending |
+| DB-01 | Phase 5 | Complete |
+| DB-02 | Phase 5 | Complete |
+| DB-03 | Phase 5 | Complete |
+| DB-04 | Phase 5 | Complete |
+| DB-06 | Phase 5 | Complete |
 | DB-07 | Phase 5 | Pending |
-| DB-05 | Phase 6 | Pending |
+| DB-05 | Phase 6 | Complete |
 | OPS-01 | Phase 6 | Pending |
-| OPS-02 | Phase 6 | Pending |
-| OPS-03 | Phase 6 | Pending |
+| OPS-02 | Phase 6 | Complete |
+| OPS-03 | Phase 6 | Complete |
 | OPS-04 | Phase 6 | Pending |
 | CAL-01 | Phase 7 | Complete |
 | CAL-02 | Phase 8 | Complete |

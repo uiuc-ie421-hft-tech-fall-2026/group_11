@@ -9,11 +9,19 @@ import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import psycopg
 
-from adsb_trust.db.loader import LoadTarget, TargetIds, ensure_target_ids, load_batch
+from adsb_trust.db.loader import (
+    DEFAULT_MATCH_WINDOW_S,
+    LoadTarget,
+    TargetIds,
+    ensure_hours,
+    ensure_target_ids,
+    load_batch,
+)
 from adsb_trust.db.migrate import resolve_dsn
 from adsb_trust.ingest.beast import DEFAULT_CLOCK_HZ, BeastDecoder
 from adsb_trust.recording.jsonl import encode_lines, read_observations
@@ -35,6 +43,9 @@ class LiveWriterConfig:
     reconnect_base_s: float = 0.5
     reconnect_max_s: float = 15.0
     clock_hz: float = DEFAULT_CLOCK_HZ
+    surface_ref: tuple[float, float] | None = None  # within 45 NM of aircraft on the ground
+    match_window_s: float = DEFAULT_MATCH_WINDOW_S
+    hours_ahead: int = 2  # partitions made before they are needed
 
 
 @dataclass
@@ -60,6 +71,7 @@ class LiveBeastWriter:
         self._spool_lock = threading.Lock()
         self._conn: psycopg.Connection[tuple[object, ...]] | None = None
         self._ids: TargetIds | None = None
+        self._ahead: datetime | None = None  # hour for which partitions were last made
 
     def stop(self) -> None:
         self._stop.set()
@@ -93,6 +105,15 @@ class LiveBeastWriter:
         assert self._ids is not None
         return self._conn, self._ids
 
+    def _load(self, batch: list[Observation]) -> int:
+        conn, ids = self._ensure_db()
+        hour = datetime.now(UTC).replace(minute=0, second=0, microsecond=0)
+        if self._ahead != hour:
+            ensure_hours(conn, [hour + timedelta(hours=h) for h in range(self.cfg.hours_ahead + 1)])
+            self._ahead = hour
+        stats = load_batch(conn, batch, ids, match_window_s=self.cfg.match_window_s)
+        return stats.observations_in
+
     def _close_db(self) -> None:
         if self._conn is not None:
             try:
@@ -105,9 +126,7 @@ class LiveBeastWriter:
     def _write_with_retry(self, batch: list[Observation]) -> bool:
         t0 = time.monotonic()
         try:
-            conn, ids = self._ensure_db()
-            stats = load_batch(conn, batch, ids)
-            self.health.msgs_written += stats.observations_in
+            self.health.msgs_written += self._load(batch)
             self.health.batches_written += 1
             self.health.last_flush_lag_ms = round((time.monotonic() - t0) * 1000.0, 2)
             return True
@@ -128,9 +147,7 @@ class LiveBeastWriter:
                 path.unlink(missing_ok=True)
                 continue
             try:
-                conn, ids = self._ensure_db()
-                stats = load_batch(conn, batch, ids)
-                self.health.msgs_written += stats.observations_in
+                self.health.msgs_written += self._load(batch)
                 self.health.batches_written += 1
                 path.unlink(missing_ok=True)
             except Exception:
@@ -139,7 +156,9 @@ class LiveBeastWriter:
                 return
 
     def _reader_loop(self) -> None:
-        decoder = BeastDecoder(clock_hz=self.cfg.clock_hz, use_wall_clock=True)
+        decoder = BeastDecoder(
+            clock_hz=self.cfg.clock_hz, use_wall_clock=True, surface_ref=self.cfg.surface_ref
+        )
         pending: list[Observation] = []
         last_flush = time.monotonic()
         backoff = self.cfg.reconnect_base_s
