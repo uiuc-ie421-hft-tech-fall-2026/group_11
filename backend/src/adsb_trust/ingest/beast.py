@@ -19,6 +19,7 @@ Sources:
 from __future__ import annotations
 
 import math
+import time
 from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any
@@ -121,6 +122,100 @@ def frames_from_bytes(chunks: Iterable[bytes]) -> tuple[list[BeastFrame], BeastR
     return frames, reader
 
 
+class BeastDecoder:
+    """Incremental Beast frame-to-Observation decoder for batch and live TCP streams."""
+
+    def __init__(
+        self,
+        *,
+        clock_hz: float = DEFAULT_CLOCK_HZ,
+        t0: float | None = None,
+        surface_ref: tuple[float, float] | None = None,
+        use_wall_clock: bool = False,
+    ) -> None:
+        self.reader = BeastReader()
+        self.clock = _Clock(clock_hz)
+        self.pairer = CprPairer()
+        self.surface = SurfaceCprPairer(surface_ref) if surface_ref is not None else None
+        self.t0 = t0 or 0.0
+        self.use_wall_clock = use_wall_clock
+        self.skipped: dict[str, int] = {
+            "heartbeats": 0,
+            "mode_ac": 0,
+            "status_frames": 0,
+            "bad_crc": 0,
+            "dropped_bytes": 0,
+            "no_icao": 0,
+        }
+
+    def feed(self, chunk: bytes) -> list[Observation]:
+        frames = self.reader.feed(chunk)
+        self.skipped["dropped_bytes"] = self.reader.dropped_bytes
+        out: list[Observation] = []
+        for frame in frames:
+            if frame.is_heartbeat:
+                self.skipped["heartbeats"] += 1
+                continue
+            if frame.type == 0x31:
+                self.skipped["mode_ac"] += 1
+                continue
+            if frame.type == 0x34:
+                self.skipped["status_frames"] += 1
+                continue
+            now = time.time() if self.use_wall_clock else None
+            t = now if now is not None else self.clock.seconds(frame.mlat) + self.t0
+            raw = frame.payload.hex()
+            d = pyModeS.decode(raw)
+            icao_raw = d.get("icao")
+            if not isinstance(icao_raw, str):
+                self.skipped["no_icao"] += 1
+                continue
+            crc_ok = bool(d.get("crc_valid", False))
+            if not crc_ok:
+                self.skipped["bad_crc"] += 1
+            df, tc = as_int(d.get("df")), as_int(d.get("typecode"))
+            kind = kind_for(df, tc, crc_ok)
+            fields: dict[str, Any] = {}
+            if crc_ok:
+                fields = _decoded_fields(d)
+                if tc is not None and 5 <= tc <= 8:
+                    fields["on_ground"] = True
+                if (
+                    kind == "position"
+                    and fields["cpr_fmt"] is not None
+                    and tc is not None
+                    and tc < 19
+                ):
+                    icao = icao_raw.lower()
+                    cpr = fields["cpr_fmt"], fields["cpr_lat"], fields["cpr_lon"]
+                    if tc >= 9:
+                        pos = self.pairer.add(icao, t, *cpr)
+                    elif self.surface is not None:
+                        pos = self.surface.add(icao, t, *cpr, gs_kt=fields["gs_kt"])
+                    else:
+                        pos = None
+                    if pos is not None:
+                        fields["lat"], fields["lon"] = round(pos[0], 6), round(pos[1], 6)
+            out.append(
+                Observation(
+                    v=OBS_SCHEMA_VERSION,
+                    id=0,
+                    t=t,
+                    t_recv=now,
+                    src="beast",
+                    icao=icao_raw.lower(),
+                    kind=kind,
+                    raw=raw,
+                    df=df,
+                    tc=tc,
+                    crc_ok=crc_ok,
+                    rssi_dbfs=signal_to_dbfs(frame.signal),
+                    **fields,
+                )
+            )
+        return out
+
+
 def convert(
     chunks: Iterable[bytes],
     *,
@@ -128,71 +223,13 @@ def convert(
     t0: float | None = None,
     surface_ref: tuple[float, float] | None = None,
 ) -> BeastResult:
-    frames, reader = frames_from_bytes(chunks)
-    clock = _Clock(clock_hz)
-    pairer = CprPairer()
-    surface = SurfaceCprPairer(surface_ref) if surface_ref is not None else None
-    skipped = {
-        "heartbeats": 0,
-        "mode_ac": 0,
-        "status_frames": 0,
-        "bad_crc": 0,
-        "dropped_bytes": reader.dropped_bytes,
-        "no_icao": 0,
-    }
+    dec = BeastDecoder(
+        clock_hz=clock_hz,
+        t0=t0,
+        surface_ref=surface_ref,
+        use_wall_clock=False,
+    )
     out: list[Observation] = []
-    for frame in frames:
-        if frame.is_heartbeat:
-            skipped["heartbeats"] += 1
-            continue
-        if frame.type == 0x31:
-            skipped["mode_ac"] += 1
-            continue
-        if frame.type == 0x34:
-            skipped["status_frames"] += 1
-            continue
-        t = clock.seconds(frame.mlat) + (t0 or 0.0)
-        raw = frame.payload.hex()
-        d = pyModeS.decode(raw)
-        icao_raw = d.get("icao")
-        if not isinstance(icao_raw, str):
-            skipped["no_icao"] += 1
-            continue
-        crc_ok = bool(d.get("crc_valid", False))
-        if not crc_ok:
-            skipped["bad_crc"] += 1
-        df, tc = as_int(d.get("df")), as_int(d.get("typecode"))
-        kind = kind_for(df, tc, crc_ok)
-        fields: dict[str, Any] = {}
-        if crc_ok:
-            fields = _decoded_fields(d)
-            if tc is not None and 5 <= tc <= 8:
-                fields["on_ground"] = True
-            if kind == "position" and fields["cpr_fmt"] is not None and tc is not None and tc < 19:
-                icao = icao_raw.lower()
-                cpr = fields["cpr_fmt"], fields["cpr_lat"], fields["cpr_lon"]
-                if tc >= 9:
-                    pos = pairer.add(icao, t, *cpr)
-                elif surface is not None:
-                    pos = surface.add(icao, t, *cpr, gs_kt=fields["gs_kt"])
-                else:
-                    pos = None
-                if pos is not None:
-                    fields["lat"], fields["lon"] = round(pos[0], 6), round(pos[1], 6)
-        out.append(
-            Observation(
-                v=OBS_SCHEMA_VERSION,
-                id=0,
-                t=t,
-                src="beast",
-                icao=icao_raw.lower(),
-                kind=kind,
-                raw=raw,
-                df=df,
-                tc=tc,
-                crc_ok=crc_ok,
-                rssi_dbfs=signal_to_dbfs(frame.signal),
-                **fields,
-            )
-        )
-    return BeastResult(finalize(out), skipped)
+    for chunk in chunks:
+        out.extend(dec.feed(chunk))
+    return BeastResult(finalize(out), dec.skipped)

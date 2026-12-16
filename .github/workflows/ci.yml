@@ -8,6 +8,20 @@ jobs:
   backend:
     name: Core pipeline (backend/)
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: adsb
+          POSTGRES_PASSWORD: adsb
+          POSTGRES_DB: adsb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: backend
@@ -58,6 +72,8 @@ jobs:
       - name: Schemas up to date
         run: uv run adsbt schema check
       - name: Unit and pipeline tests with coverage
+        env:
+          ADSB_TEST_DSN: postgresql://adsb:adsb@localhost:5432/adsb
         run: |
           command -v readsb dump1090-fa mbuffer
           uv run pytest -q --cov --cov-report=term-missing
