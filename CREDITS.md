@@ -78,7 +78,8 @@ Full list with dates and how far each was checked: `.planning/research/PIPELINE.
 | mbuffer, Thomas Maier-Komor (https://man.archlinux.org/man/mbuffer.1.en), GPL-3.0 | Buffers and splits the IQ stream to the raw-IQ file and the decoder(s) (professor's suggestion; `adsb_trust/pipeline/commands.py`). |
 | OpenStreetMap standard tiles (https://tile.openstreetmap.org, https://operations.osmfoundation.org/policies/tiles/), map data (c) OpenStreetMap contributors, ODbL | Street map on the globe when there is no Cesium Ion token; credit shown on the map. |
 | tar1090-db, csv branch, wiedehopf (https://github.com/wiedehopf/tar1090-db/tree/csv), built from the Mictronics aircraft database (https://www.mictronics.de/aircraft-database/) | readsb `--db-file`: registration and type in aircraft.json. Fetched by `scripts/fetch-aircraft-db.sh`, not committed (no license stated). The test fixture `backend/tests/pipeline/fixtures/aircraft-mini.csv.gz` holds 42 rows from it (commit 33dd01d, 2026-12-07): the two aircraft in the synthetic IQ plus 40 rows because readsb ignores database files under 1000 bytes. |
-| PostgreSQL (https://www.postgresql.org) | Planned database engine. |
+| PostgreSQL (https://www.postgresql.org) | Database engine. |
+| psycopg 3 (https://www.psycopg.org, LGPL-3.0) | PostgreSQL driver for Python. |
 | E. F. Codd, "Further Normalization of the Data Base Relational Model", IBM RJ909, 1971 | What "normalized" means in the database design. |
 
 ## Software

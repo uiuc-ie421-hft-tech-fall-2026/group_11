@@ -10,6 +10,8 @@ from pathlib import Path
 
 import psycopg
 
+from adsb_trust.db.loader import ensure_hours
+
 DEFAULT_DSN = "postgresql://adsb:adsb@localhost:5432/adsb"
 MIGRATIONS_DIR = Path(__file__).resolve().parent / "migrations"
 
@@ -83,22 +85,29 @@ def migration_status(
 
 
 def ensure_partitions(
-    dsn: str | None = None,
-    *,
-    start_day: date | None = None,
-    days: int = 7,
+    dsn: str | None = None, *, start: datetime | None = None, hours: int = 24
 ) -> int:
-    """Create daily partitions for ``days`` starting at ``start_day`` (default: today UTC)."""
-    day = start_day or datetime.now(UTC).date()
+    """Create hourly partitions for ``hours`` hours from ``start`` (default: now)."""
+    first = start or datetime.now(UTC)
     with psycopg.connect(resolve_dsn(dsn)) as conn:
-        row = conn.execute("SELECT adsb_ensure_partitions(%s, %s)", (day, days)).fetchone()
-        conn.commit()
-    return int(row[0]) if row is not None else 0
+        return ensure_hours(conn, (first + timedelta(hours=h) for h in range(hours)))
 
 
-_PART_RE = re.compile(
-    r"^(messages|receptions|positions|velocities|identifications|integrities)_(\d{4}_\d{2}_\d{2})$"
+# Tables that point at messages come first: PostgreSQL refuses to drop what is still referred to.
+EVENT_TABLES = (
+    "receptions",
+    "positions",
+    "velocities",
+    "identifications",
+    "integrities",
+    "altitude_replies",
+    "identity_replies",
+    "all_call_replies",
+    "emergency_statuses",
+    "target_states",
+    "messages",
 )
+_PART_RE = re.compile(rf"^({'|'.join(EVENT_TABLES)})_(\d{{4}}_\d{{2}}_\d{{2}})(_\d{{2}})?$")
 
 
 def prune_partitions(
@@ -107,11 +116,11 @@ def prune_partitions(
     keep_days: int,
     today: date | None = None,
 ) -> list[str]:
-    """Drop daily partitions strictly older than ``today - keep_days`` and return their names."""
+    """Drop partitions of days before ``today - keep_days`` (UTC) and return their names."""
     if keep_days < 1:
         raise ValueError("keep_days must be >= 1")
     cutoff = (today or datetime.now(UTC).date()) - timedelta(days=keep_days)
-    dropped: list[str] = []
+    old: list[tuple[str, int, str, str]] = []
     with psycopg.connect(resolve_dsn(dsn)) as conn:
         rows = conn.execute(
             """
@@ -119,18 +128,19 @@ def prune_partitions(
             FROM pg_inherits i
             JOIN pg_class c ON c.oid = i.inhrelid
             JOIN pg_namespace n ON n.oid = c.relnamespace
-            WHERE n.nspname = current_schema()
+            WHERE n.nspname = current_schema() AND c.relkind = 'r'
             ORDER BY c.relname
             """
         ).fetchall()
-        with conn.transaction():
-            for (relname,) in rows:
-                name = str(relname)
-                m = _PART_RE.match(name)
-                if not m:
-                    continue
-                part_date = date.fromisoformat(m.group(2).replace("_", "-"))
-                if part_date < cutoff:
-                    conn.execute(f'DROP TABLE IF EXISTS "{name}"')
-                    dropped.append(name)
-    return dropped
+        conn.commit()
+        for (relname,) in rows:
+            m = _PART_RE.match(str(relname))
+            if m and date.fromisoformat(m.group(2).replace("_", "-")) < cutoff:
+                # day by day, and within a day everything that points at messages first
+                order = EVENT_TABLES.index(m.group(1))
+                old.append((m.group(2), order, m.group(1), str(relname)))
+        for _, _, parent, name in sorted(old):  # one at a time, so writers are not held up for long
+            with conn.transaction():
+                conn.execute(f'ALTER TABLE "{parent}" DETACH PARTITION "{name}"')
+                conn.execute(f'DROP TABLE "{name}"')
+    return [name for *_, name in sorted(old)]

@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
+from urllib.parse import quote
 
 import psycopg
 import typer
 
 from adsb_trust.db.live_writer import LiveBeastWriter, LiveWriterConfig
-from adsb_trust.db.loader import LoadTarget, load_beast_file, load_recording
+from adsb_trust.db.loader import DEFAULT_MATCH_WINDOW_S, LoadTarget, load_beast_file, load_recording
 from adsb_trust.db.migrate import (
     ensure_partitions,
     migrate,
@@ -18,6 +19,7 @@ from adsb_trust.db.migrate import (
     prune_partitions,
     resolve_dsn,
 )
+from adsb_trust.ingest.cpr_pairing import parse_surface_ref
 
 app = typer.Typer(help="Normalized PostgreSQL database tools (migrations, load, write, prune).")
 
@@ -29,6 +31,25 @@ SiteOpt = Annotated[str, typer.Option("--site", help="Site name")]
 ReceiverOpt = Annotated[str, typer.Option("--receiver", help="Receiver name")]
 AntennaOpt = Annotated[str, typer.Option("--antenna", help="Antenna name")]
 DecoderOpt = Annotated[str, typer.Option("--decoder", help="Decoder name")]
+SurfaceOpt = Annotated[
+    str | None,
+    typer.Option(
+        help="Point within 45 NM of aircraft on the ground, LAT,LON or an ICAO airport code; "
+        "without it they are stored without a position"
+    ),
+]
+
+
+def _surface(value: str | None) -> tuple[float, float] | None:
+    try:
+        return None if value is None else parse_surface_ref(value)
+    except ValueError as e:
+        raise typer.BadParameter(f"--surface-ref {value!r}: {e}") from e
+
+
+def _spool_name(target: LoadTarget) -> str:
+    names = (target.site_name, target.receiver_name, target.antenna_name, target.decoder_name)
+    return "_".join(quote(n, safe="") for n in names)
 
 
 @app.command("migrate")
@@ -64,14 +85,16 @@ def status_cmd(dsn: DsnOpt = None) -> None:
 def ensure_partitions_cmd(
     dsn: DsnOpt = None,
     start: Annotated[
-        str | None, typer.Option("--start", help="Start UTC date YYYY-MM-DD (default: today)")
+        str | None, typer.Option("--start", help="UTC, e.g. 2026-12-11T15:00 (default: now)")
     ] = None,
-    days: Annotated[int, typer.Option(help="Number of daily partitions to ensure")] = 7,
+    hours: Annotated[int, typer.Option(min=1, help="Number of hours to cover")] = 24,
 ) -> None:
-    """Pre-create daily partitions for all event tables."""
-    start_day = date.fromisoformat(start) if start is not None else None
+    """Create hourly partitions ahead of time (loading also creates the ones it needs)."""
+    first = datetime.fromisoformat(start) if start is not None else None
+    if first is not None and first.tzinfo is None:
+        first = first.replace(tzinfo=UTC)
     try:
-        created = ensure_partitions(resolve_dsn(dsn), start_day=start_day, days=days)
+        created = ensure_partitions(resolve_dsn(dsn), start=first, hours=hours)
     except psycopg.OperationalError as e:
         typer.echo(f"error: could not connect to PostgreSQL ({e})", err=True)
         raise typer.Exit(2) from e
@@ -85,7 +108,7 @@ def prune_cmd(
     ],
     dsn: DsnOpt = None,
 ) -> None:
-    """Drop daily partitions older than ``--keep-days`` days."""
+    """Drop partitions older than ``--keep-days`` days."""
     try:
         dropped = prune_partitions(resolve_dsn(dsn), keep_days=keep_days)
     except (ValueError, psycopg.OperationalError) as e:
@@ -108,8 +131,10 @@ def load_cmd(
     decoder: DecoderOpt = "readsb",
     t0: Annotated[float | None, typer.Option(help="Epoch seconds of first Beast frame")] = None,
     batch_size: Annotated[int, typer.Option(help="Rows per COPY batch")] = 2000,
+    surface_ref: SurfaceOpt = None,
 ) -> None:
     """Bulk-load a canonical recording or Beast capture into PostgreSQL via COPY."""
+    ref = _surface(surface_ref)
     target = LoadTarget(
         site_name=site,
         receiver_name=receiver,
@@ -119,7 +144,9 @@ def load_cmd(
     try:
         with psycopg.connect(resolve_dsn(dsn)) as conn:
             if beast or path.is_file():
-                stats = load_beast_file(conn, path, target, t0=t0, batch_size=batch_size)
+                stats = load_beast_file(
+                    conn, path, target, t0=t0, batch_size=batch_size, surface_ref=ref
+                )
             else:
                 stats = load_recording(conn, path, target, batch_size=batch_size)
     except psycopg.OperationalError as e:
@@ -144,31 +171,41 @@ def write_cmd(
     batch_size: Annotated[int, typer.Option(help="Max messages per COPY batch")] = 500,
     flush_interval: Annotated[float, typer.Option(help="Max seconds between flushes")] = 0.5,
     spool_dir: Annotated[
-        Path | None, typer.Option("--spool-dir", help="Disk spool dir if DB is down")
+        Path | None,
+        typer.Option("--spool-dir", help="Where batches wait on disk if the database is down"),
     ] = Path("data/db-spool"),
     duration: Annotated[
         float | None, typer.Option(help="Stop after N seconds (default: run until Ctrl-C)")
     ] = None,
+    surface_ref: SurfaceOpt = None,
+    match_window_ms: Annotated[
+        float,
+        typer.Option(min=0, help="Same bytes on two antennas this close are one transmission"),
+    ] = 1000 * DEFAULT_MATCH_WINDOW_S,
 ) -> None:
     """Stream decoded Beast frames into PostgreSQL continuously in micro-batches."""
     host, _, port_str = beast.rpartition(":")
     if not host or not port_str.isdigit():
         typer.echo(f"error: --beast must be HOST:PORT, got {beast!r}", err=True)
         raise typer.Exit(2)
+    target = LoadTarget(
+        site_name=site,
+        receiver_name=receiver,
+        antenna_name=antenna,
+        decoder_name=decoder,
+        source_kind="beast-live",
+    )
     cfg = LiveWriterConfig(
         host=host,
         port=int(port_str),
         dsn=dsn,
-        target=LoadTarget(
-            site_name=site,
-            receiver_name=receiver,
-            antenna_name=antenna,
-            decoder_name=decoder,
-            source_kind="beast-live",
-        ),
+        target=target,
         batch_size=batch_size,
         flush_interval_s=flush_interval,
-        spool_dir=spool_dir,
+        # one folder per writer, so none loads another antenna's batches as its own
+        spool_dir=None if spool_dir is None else spool_dir / _spool_name(target),
+        surface_ref=_surface(surface_ref),
+        match_window_s=match_window_ms / 1000,
     )
     writer = LiveBeastWriter(cfg)
     typer.echo(

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 from contextlib import nullcontext
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -50,12 +50,15 @@ class _FakeConn:
             return _FakeResult([(v,) for v in sorted(self.applied)])
         if "INSERT INTO schema_migrations" in sql and params:
             self.applied.add(str(params[0]))
-        if "SELECT adsb_ensure_partitions" in sql:
+        if "SELECT adsb_ensure_hours" in sql:
             return _FakeResult([(self.scalar,)])
         if "FROM pg_inherits" in sql:
             return _FakeResult(
                 [
                     ("messages_2026_12_01",),
+                    ("messages_2026_12_08_23",),
+                    ("messages_2026_12_09_00",),
+                    ("receptions_2026_12_08_23",),
                     ("messages_2026_12_15",),
                     ("unrelated_table",),
                 ]
@@ -73,7 +76,10 @@ def test_resolve_dsn(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_initial_migration_present_and_has_expected_tables() -> None:
     migrations = db_migrate.list_migrations()
-    assert [m.version for m in migrations] == ["001_initial"]
+    assert [m.version for m in migrations] == [
+        "001_initial",
+        "002_hourly_and_message_types",
+    ]
     sql = migrations[0].path.read_text("utf-8")
     for table in (
         "sites",
@@ -102,29 +108,28 @@ def test_migrate_and_status_with_fake_conn(monkeypatch: pytest.MonkeyPatch) -> N
     monkeypatch.setattr(psycopg, "connect", lambda dsn: conn)
 
     applied = db_migrate.migrate("postgresql://fake")
-    assert applied == ["001_initial"]
+    assert applied == ["001_initial", "002_hourly_and_message_types"]
     assert "001_initial" in conn.applied
 
     # Second run is a no-op
     assert db_migrate.migrate("postgresql://fake") == []
 
     status = db_migrate.migration_status("postgresql://fake")
-    assert status == [("001_initial", True)]
+    assert status == [("001_initial", True), ("002_hourly_and_message_types", True)]
 
 
 def test_ensure_partitions_with_fake_conn(monkeypatch: pytest.MonkeyPatch) -> None:
     conn = _FakeConn(scalar=18)
     monkeypatch.setattr(psycopg, "connect", lambda dsn: conn)
 
-    created = db_migrate.ensure_partitions(
-        "postgresql://fake", start_day=date(2026, 12, 11), days=3
-    )
-    assert created == 18
-    assert conn.committed
-    assert any(
-        "adsb_ensure_partitions" in sql and params == (date(2026, 12, 11), 3)
-        for sql, params in conn.executed
-    )
+    start = datetime(2026, 12, 11, 22, 30, tzinfo=UTC)
+    assert db_migrate.ensure_partitions("postgresql://fake", start=start, hours=3) == 3 * 18
+    hours = [params[0] for sql, params in conn.executed if "adsb_ensure_hours" in sql]
+    assert [h.isoformat()[:13] for h in hours] == [
+        "2026-12-11T22",
+        "2026-12-11T23",
+        "2026-12-12T00",
+    ]
 
 
 def test_cli_db_commands(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -134,7 +139,7 @@ def test_cli_db_commands(monkeypatch: pytest.MonkeyPatch) -> None:
 
     res = runner.invoke(app, ["db", "migrate"])
     assert res.exit_code == 0
-    assert "applied migrations: 001_initial" in res.stdout
+    assert "applied migrations: 001_initial, 002_hourly_and_message_types" in res.stdout
 
     res2 = runner.invoke(app, ["db", "migrate"])
     assert res2.exit_code == 0
@@ -144,14 +149,18 @@ def test_cli_db_commands(monkeypatch: pytest.MonkeyPatch) -> None:
     assert res3.exit_code == 0
     assert "001_initial: applied" in res3.stdout
 
-    res4 = runner.invoke(app, ["db", "ensure-partitions", "--start", "2026-12-11", "--days", "1"])
+    res4 = runner.invoke(app, ["db", "ensure-partitions", "--start", "2026-12-11", "--hours", "1"])
     assert res4.exit_code == 0
     assert "created 6 new partition(s)" in res4.stdout
 
     dropped = db_migrate.prune_partitions(
         "postgresql://fake", keep_days=7, today=date(2026, 12, 16)
     )
-    assert dropped == ["messages_2026_12_01"]
+    assert dropped == [
+        "messages_2026_12_01",
+        "receptions_2026_12_08_23",
+        "messages_2026_12_08_23",
+    ]
 
     res5 = runner.invoke(app, ["db", "prune", "--keep-days", "0"])
     assert res5.exit_code == 2
@@ -181,4 +190,4 @@ def test_live_postgres_migration() -> None:
     assert db_migrate.migrate(dsn) == []
     status = dict(db_migrate.migration_status(dsn))
     assert status["001_initial"] is True
-    assert db_migrate.ensure_partitions(dsn, days=2) >= 0
+    assert db_migrate.ensure_partitions(dsn, hours=2) >= 0

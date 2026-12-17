@@ -33,8 +33,8 @@ The project started as a spoofing-detection test suite. That work is parked, int
 | 2. IQ replay source | Play a recorded IQ file at real speed to a pipe or socket; live Pluto+ by config | **Done** |
 | 3. Decoder and stream splitting | readsb decodes the IQ stream; raw IQ saved to disk at the same time (pipes, FIFOs, mbuffer) | **Done** |
 | 4. Live globe (Group 5) | Group 5's globe copied in with credit, showing decoded aircraft in real time | **Done** |
-| 5. Normalized database | PostgreSQL schema, migrations, batch loader, example queries | Planned |
-| 6. Live database writer, 24/7 | Database writes in parallel with the globe; reconnects, many receivers, partitions, health | Planned |
+| 5. Normalized database | PostgreSQL schema, migrations, batch loader, example queries ([docs/database.md](docs/database.md)) | Done |
+| 6. Live database writer, 24/7 | Database writes in parallel with the globe; reconnects, many receivers, hourly partitions, health | Works; long-run test and status page to do |
 
 Plan: [`.planning/ROADMAP.md`](.planning/ROADMAP.md),
 [`.planning/REQUIREMENTS.md`](.planning/REQUIREMENTS.md),
@@ -193,11 +193,24 @@ Ion token it uses OpenStreetMap (offline: the coarse map bundled with Cesium); p
 http://localhost:8001/?demo=random. The synthetic IQ file is about 2.9 GB. What we changed in
 Group 5's app and why: [`web/README.md`](web/README.md).
 
-### 5. Run the tests
+### 5. Write it to the database
+
+With the pipeline running and Docker started:
+
+```bash
+docker compose up -d                              # PostgreSQL 16
+uv run --project backend adsbt db migrate
+uv run --project backend adsbt db write --beast 127.0.0.1:30005 --antenna ant1 --surface-ref KORD
+```
+
+Run one `db write` per antenna. Tables, partitions and the rule for matching one message across
+antennas: [`docs/database.md`](docs/database.md).
+
+### 6. Run the tests
 
 ```bash
 cd backend
-uv run pytest -q --cov                   # 253 tests, 97% line coverage (CI gate: 90%), about 1.5 min
+uv run pytest -q --cov                   # 277 tests, 96% line coverage (CI gate: 90%), about 1.5 min
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src
 uv run lint-imports                      # layer rules
@@ -208,8 +221,9 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs all of the abov
 push, with readsb, dump1090-fa and mbuffer installed, so the end-to-end decoder tests run there
 too (locally they are skipped when the programs are missing). The globe tests open the page in
 headless Chromium and need `npm ci` in `web/` first.
+The database tests need a server: `export ADSB_TEST_DSN=postgresql://adsb:adsb@localhost:5432/adsb`.
 
-### 6. The parked spoofing suite
+### 7. The parked spoofing suite
 
 The spoof simulator, the five cited attacks, the answer key and the leakage probe still work and
 are tested, but they are not in CI. How to run them: [`SpoofingTestSuite/README.md`](SpoofingTestSuite/README.md).
@@ -218,7 +232,7 @@ are tested, but they are not in CI. How to run them: [`SpoofingTestSuite/README.
 
 | Path | What it is |
 |------|------------|
-| `backend/` | Python package `adsb_trust` and the `adsbt` command line (common format, converters, IQ source; database loader to come) |
+| `backend/` | Python package `adsb_trust` and the `adsbt` command line (common format, converters, IQ source, database) |
 | `configs/` | Receiver location, IQ source (`iq-source.toml`), pipeline (`pipeline.toml`), the two-antenna recording (`recording.toml`), drift (`drift.toml`) |
 | `docs/` | IQ source, pipeline, drift, recording format, JSON Schemas |
 | `scripts/` | Build readsb and dump1090-fa at pinned commits; fetch the aircraft database |
