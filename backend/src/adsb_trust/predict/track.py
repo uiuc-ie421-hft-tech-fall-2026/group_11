@@ -4,13 +4,20 @@ ADS-B sends position and velocity in separate messages. They are kept apart here
 order, and every lookup takes the newest one *at or before* a time: a method must never see a
 message from after the moment it predicts from.
 
+Target state messages (what the autopilot is set to) are kept the same way.
+
 A track is split into segments where the next position is more than ``max_gap_s`` later, or
 further away than ``max_speed_kt`` allows: a replayed recording that starts again, or a bad
 position. Nothing is predicted or interpolated across a split.
 
 Sources:
     Separate airborne position and velocity messages (type codes 9-18 and 19): J. Sun, "The 1090
-    Megahertz Riddle", 2nd ed., TU Delft OPEN Publishing, 2021. The split limits
+    Megahertz Riddle", 2nd ed., TU Delft OPEN Publishing, 2021; target state (type code 29,
+    selected altitude in 32 ft steps, altimeter setting): same book, and RTCA DO-260B, 2009. The
+    pressure altitude of a pressure level: the ICAO standard atmosphere, h = 145366.45 (1 -
+    (p / 1013.25)^0.190284) ft (ICAO Doc 7488/3, 1993; the U.S. National Weather Service uses
+    the same formula). Rounding the selected altitude to 100 ft is our assumption (autopilot
+    panels set hundreds of feet). The split limits
     (60 s, 1200 kt) are our own, the same as the globe's trails (web/public/history.js).
 """
 
@@ -48,6 +55,34 @@ class Vel:
     vrate_fpm: float | None = None
 
 
+@dataclass(frozen=True, slots=True)
+class Target:
+    """A target state message: the autopilot's selected altitude, already converted to the
+    pressure altitude ADS-B reports (see ``level_ft``), and selected heading."""
+
+    t: float
+    alt_ft: float | None = None
+    heading_deg: float | None = None
+
+
+STANDARD_HPA = 1013.25
+
+
+def pressure_alt_ft(hpa: float) -> float:
+    """Pressure altitude of a pressure level in the ICAO standard atmosphere, feet."""
+    return 145_366.45 * (1.0 - math.pow(hpa / STANDARD_HPA, 0.190284))
+
+
+def level_ft(selected_ft: float, baro_hpa: float | None) -> float:
+    """The pressure altitude at which an aircraft levels off at ``selected_ft`` with the
+    altimeter set to ``baro_hpa`` (1013.25 above the transition altitude, local QNH below).
+    The selected altitude is rounded to 100 ft first: it is sent in 32 ft steps."""
+    level = round(selected_ft / 100.0) * 100.0
+    if baro_hpa is None or baro_hpa <= 0:
+        return level
+    return level + pressure_alt_ft(baro_hpa)
+
+
 @dataclass
 class Segment:
     """Part of one aircraft's track without a gap or a jump."""
@@ -55,12 +90,15 @@ class Segment:
     icao: str
     fixes: list[Fix]
     vels: list[Vel] = field(default_factory=list)
+    targets: list[Target] = field(default_factory=list)
     _fix_t: list[float] = field(init=False, repr=False)
     _vel_t: list[float] = field(init=False, repr=False)
+    _tgt_t: list[float] = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
         self._fix_t = [f.t for f in self.fixes]
         self._vel_t = [v.t for v in self.vels]
+        self._tgt_t = [g.t for g in self.targets]
 
     @property
     def start(self) -> float:
@@ -96,6 +134,13 @@ class Segment:
             i -= 1
         return None
 
+    def last_target(self, t: float, max_age_s: float) -> Target | None:
+        """The newest target state at or before ``t``, at most ``max_age_s`` old."""
+        i = bisect.bisect_right(self._tgt_t, t) - 1
+        if i < 0 or t - self.targets[i].t > max_age_s:
+            return None
+        return self.targets[i]
+
     def recent_vels(self, t: float, window_s: float) -> list[Vel]:
         """Velocity messages with speed and track in ``[t - window_s, t]``, oldest first."""
         hi = self.vel_index(t) + 1
@@ -122,31 +167,44 @@ class Segment:
         return Fix(t, a.lat + w * (b.lat - a.lat), a.lon + w * dlon, alt, a.ground)
 
 
+def _slope(ts: Sequence[float], ys: Sequence[float]) -> float:
+    mt = sum(ts) / len(ts)
+    my = sum(ys) / len(ys)
+    sxx = sum((x - mt) ** 2 for x in ts)
+    return sum((x - mt) * (y - my) for x, y in zip(ts, ys, strict=True)) / sxx
+
+
 def turn_rate(vels: Sequence[Vel], min_span_s: float = 4.0) -> float | None:
     """Turn rate in degrees per second: least-squares slope of the track over time, with the
     track unwrapped across north. None with fewer than 3 messages or under ``min_span_s``."""
     if len(vels) < 3 or vels[-1].t - vels[0].t < min_span_s:
         return None
-    ts = [v.t for v in vels]
     track = [float(vels[0].track_deg or 0.0)]
     for prev, cur in zip(vels, vels[1:], strict=False):
         step = (float(cur.track_deg or 0.0) - float(prev.track_deg or 0.0) + 180.0) % 360.0 - 180.0
         track.append(track[-1] + step)
-    mt = sum(ts) / len(ts)
-    my = sum(track) / len(track)
-    sxx = sum((x - mt) ** 2 for x in ts)
-    return sum((x - mt) * (y - my) for x, y in zip(ts, track, strict=True)) / sxx
+    return _slope([v.t for v in vels], track)
+
+
+def acceleration(vels: Sequence[Vel], min_span_s: float = 4.0) -> float | None:
+    """Change of ground speed in knots per second: least-squares slope over the messages, same
+    conditions as ``turn_rate``."""
+    if len(vels) < 3 or vels[-1].t - vels[0].t < min_span_s:
+        return None
+    return _slope([v.t for v in vels], [float(v.gs_kt or 0.0) for v in vels])
 
 
 def split(
     icao: str,
     fixes: Iterable[Fix],
     vels: Iterable[Vel],
+    targets: Iterable[Target] = (),
     *,
     max_gap_s: float = 60.0,
     max_speed_kt: float = 1200.0,
 ) -> list[Segment]:
-    """Split one aircraft's positions into segments; each gets the velocities in its time span."""
+    """Split one aircraft's positions into segments; each gets the velocities and targets in its
+    time span."""
     groups: list[list[Fix]] = []
     for f in sorted(fixes, key=lambda f: f.t):
         if groups:
@@ -160,11 +218,13 @@ def split(
         groups.append([f])
     vs = sorted(vels, key=lambda v: v.t)
     vt = [v.t for v in vs]
+    gs = sorted(targets, key=lambda g: g.t)
+    gt = [g.t for g in gs]
     out = []
     for g in groups:
         if len(g) < 2:
             continue
-        lo = bisect.bisect_left(vt, g[0].t)
-        hi = bisect.bisect_right(vt, g[-1].t)
-        out.append(Segment(icao, g, vs[lo:hi]))
+        lo, hi = bisect.bisect_left(vt, g[0].t), bisect.bisect_right(vt, g[-1].t)
+        tlo, thi = bisect.bisect_left(gt, g[0].t), bisect.bisect_right(gt, g[-1].t)
+        out.append(Segment(icao, g, vs[lo:hi], gs[tlo:thi]))
     return out

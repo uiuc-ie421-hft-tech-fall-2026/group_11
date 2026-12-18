@@ -65,7 +65,7 @@ def eval_command(
     every: Annotated[float, typer.Option(min=1, help="Seconds between anchor times")] = 10.0,
     methods: Annotated[
         str, typer.Option(help="Comma separated (default: all)")
-    ] = "last_position,dead_reckoning,turn_rate,turn_decay,kalman",
+    ] = "last_position,dead_reckoning,turn_rate,turn_decay,intent,kalman",
     phases: Annotated[bool, typer.Option(help="Also break the table down by flight phase")] = True,
     out: Annotated[Path | None, typer.Option(help="Folder for report.json and report.md")] = None,
 ) -> None:

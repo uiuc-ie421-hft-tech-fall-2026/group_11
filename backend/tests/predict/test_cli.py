@@ -12,7 +12,9 @@ from typer.testing import CliRunner
 
 from adsb_trust.cli import app
 from adsb_trust.db import loader, migrate
-from adsb_trust.predict.data import load_segments
+from adsb_trust.predict import data
+from adsb_trust.predict.data import load_segments, target
+from adsb_trust.predict.track import level_ft
 from adsb_trust.schema.observation import Observation
 
 from .helpers import T0, fly
@@ -38,6 +40,13 @@ def observations() -> list[Observation]:
                     track_deg=v.track_deg, vrate_fpm=round(v.vrate_fpm or 0),
                 )
             )  # fmt: skip
+    # the type code 29 example from Sun, "The 1090 Megahertz Riddle" (selected 16992 ft)
+    obs.append(
+        Observation(
+            v=1, id=0, t=T0 + 10, src="beast", icao="a05629", kind="status", df=17, tc=29,
+            crc_ok=True, raw="8da05629ea21485cbf3f8cadaeeb",
+        )
+    )  # fmt: skip
     obs.sort(key=lambda o: o.t)
     return obs
 
@@ -101,6 +110,18 @@ def test_positions_and_velocities_stay_apart(dsn: str) -> None:
     assert [s.icao for s in segs] == ["de0001", "de0002"]
     assert len(segs[0].fixes) == 120 and len(segs[0].vels) == 119  # [T0, T0 + 60)
     assert segs[0].vels[0].t == pytest.approx(T0 + 0.25, abs=1e-3)
+    assert segs[0].targets == []  # synthetic observations carry no raw message
+    with psycopg.connect(dsn) as conn:
+        rows = list(
+            conn.execute(
+                data._TARGETS_SQL,
+                {
+                    "since": datetime.fromtimestamp(T0, UTC),
+                    "until": datetime.fromtimestamp(T0 + 60, UTC),
+                },
+            )
+        )
+    assert [(r[0], r[2]) for r in rows] == [("a05629", 16992)]  # read, but it has no positions
 
 
 def test_empty_database(scratch_dsn: str) -> None:
@@ -135,3 +156,17 @@ def test_database_down() -> None:
 def test_help() -> None:
     res = runner.invoke(app, ["predict"])
     assert "eval" in res.output
+
+
+def test_target_from_the_raw_message() -> None:
+    # the type code 29 example in Sun, "The 1090 Megahertz Riddle": 16992 ft, 1012.8 hPa
+    raw = bytes.fromhex("8DA05629EA21485CBF3F8CADAEEB")
+    tgt = target(T0, 16992, 66.8, raw)
+    assert tgt.alt_ft == pytest.approx(level_ft(16992, 1012.8))
+    assert tgt.alt_ft == pytest.approx(17_000 + 12.4, abs=0.5)
+    assert tgt.heading_deg == pytest.approx(66.8)
+    assert target(T0, 16992, None, None).alt_ft == 17_000  # no raw message: no correction
+    assert target(T0, 0, None, raw).alt_ft is None  # 0: no selected altitude sent
+    assert target(T0, None, 10.0, raw).alt_ft is None
+    position = bytes.fromhex("8D40621D58C382D690C8AC2863A7")  # no altimeter setting in it
+    assert target(T0, 5000, None, position).alt_ft == 5000

@@ -12,6 +12,9 @@ test cuts the track off at the anchor and checks that no answer changes.
   (constant turn rate and velocity).
 - ``turn_decay``: the turn rate fades out with a time constant, since real turns end; small
   rates are treated as noise.
+- ``intent``: ``turn_decay`` plus what the autopilot is set to: climbs and descents stop at the
+  selected altitude, a turn already going on stops at the selected heading, and the speed follows
+  its recent trend (each part can be switched off).
 - ``kalman``: a constant-velocity Kalman filter over positions and velocities, one per axis (east,
   north, up), run forward through the track. It also gives a 1-sigma spread per axis, so the report
   can say how often the truth was inside its 95 % ellipse.
@@ -39,7 +42,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from adsb_trust.predict.geo import to_geo, to_local
-from adsb_trust.predict.track import KT, Fix, Segment, Vel, turn_rate
+from adsb_trust.predict.track import KT, Fix, Segment, Vel, acceleration, turn_rate
 
 
 @dataclass(frozen=True, slots=True)
@@ -224,6 +227,102 @@ class TurnDecay:
         return out
 
 
+class Intent:
+    """See the module docstring. A selected heading only ends a turn that is already going on
+    towards it (the aircraft do not send whether the autopilot follows it), and the drift between
+    heading and track is not known, so the turn may stop a few degrees early or late."""
+
+    name = "intent"
+
+    def __init__(
+        self,
+        limits: Limits | None = None,
+        *,
+        altitude: bool = True,
+        heading: bool = True,
+        speed: bool = True,
+        decay_s: float = 5.0,
+        deadband_deg_s: float = 0.5,
+        accel_decay_s: float = 10.0,
+        max_accel_kt_s: float = 3.0,
+        max_target_age_s: float = 10.0,
+        step_s: float = 0.5,
+    ) -> None:
+        self.limits = limits or Limits()
+        self.altitude, self.heading, self.speed = altitude, heading, speed
+        self.decay_s, self.deadband = decay_s, deadband_deg_s
+        self.accel_decay_s, self.max_accel = accel_decay_s, max_accel_kt_s
+        self.max_target_age_s, self.step_s = max_target_age_s, step_s
+
+    def _turn_end(self, theta0_deg: float, rate: float, target: float | None) -> float | None:
+        """Seconds until a turn at ``rate`` reaches the selected heading, if it lies ahead."""
+        if not self.heading or target is None or rate == 0.0:
+            return None
+        left = (target - theta0_deg + 180.0) % 360.0 - 180.0  # (-180, 180]
+        if left * rate <= 0:
+            return None
+        return left / rate
+
+    def _alt(self, fix: Fix, vel: Vel, level: float | None, dt: float) -> float | None:
+        alt = _climb(fix, vel, dt)
+        if alt is None or fix.alt_ft is None or level is None or not self.altitude:
+            return alt
+        rate = vel.vrate_fpm or 0.0
+        if rate > 0 and level > fix.alt_ft:
+            return min(alt, level)
+        if rate < 0 and level < fix.alt_ft:
+            return max(alt, level)
+        return alt
+
+    def predict(self, seg: Segment, anchors: Sequence[float], horizons: Sequence[float]) -> Grid:
+        lim = self.limits
+        out: Grid = []
+        for a in anchors:
+            fix = seg.last_fix(a, lim.max_fix_age_s)
+            vel = seg.last_vel(a, lim.max_vel_age_s)
+            if fix is None or vel is None:
+                out.append([None] * len(horizons))
+                continue
+            recent = seg.recent_vels(a, lim.turn_window_s)
+            target = seg.last_target(a, self.max_target_age_s)
+            rate = turn_rate(recent) or 0.0
+            rate = max(-lim.max_turn_deg_s, min(lim.max_turn_deg_s, rate))
+            if abs(rate) < self.deadband:
+                rate = 0.0
+            accel = (acceleration(recent) or 0.0) if self.speed else 0.0
+            accel = max(-self.max_accel, min(self.max_accel, accel)) * KT  # m/s^2
+            theta0_deg = float(vel.track_deg or 0.0) + rate * (fix.t - vel.t)
+            turn_end = self._turn_end(
+                theta0_deg, rate, None if target is None else target.heading_deg
+            )
+            theta0, omega = math.radians(theta0_deg), math.radians(rate)
+            v0 = float(vel.gs_kt or 0.0) * KT + accel * (fix.t - vel.t)
+            tau, tau_v = self.decay_s, self.accel_decay_s
+
+            moved: dict[float, tuple[float, float]] = {}
+            s = east = north = 0.0
+            for goal in sorted({a + h - fix.t for h in horizons}):
+                while s < goal:
+                    ds = min(self.step_s, goal - s)
+                    mid = s + ds / 2
+                    if turn_end is not None:
+                        theta = theta0 + omega * min(mid, turn_end)
+                    else:
+                        theta = theta0 + omega * tau * (1.0 - math.exp(-mid / tau))
+                    speed = max(0.0, v0 + accel * tau_v * (1.0 - math.exp(-mid / tau_v)))
+                    east += speed * math.sin(theta) * ds
+                    north += speed * math.cos(theta) * ds
+                    s += ds
+                moved[goal] = (east, north)
+            level = None if target is None else target.alt_ft
+            row: list[Prediction | None] = []
+            for h in horizons:
+                dt = a + h - fix.t
+                row.append(_move(fix, *moved[dt], self._alt(fix, vel, level, dt)))
+            out.append(row)
+        return out
+
+
 @dataclass
 class _Axis:
     """A 2-state (position, rate) Kalman filter along one axis."""
@@ -365,8 +464,8 @@ class Kalman:
         return out
 
 
-METHODS: dict[str, type[LastPosition | DeadReckoning | TurnRate | TurnDecay | Kalman]] = {
-    m.name: m for m in (LastPosition, DeadReckoning, TurnRate, TurnDecay, Kalman)
+METHODS: dict[str, type[LastPosition | DeadReckoning | TurnRate | TurnDecay | Intent | Kalman]] = {
+    m.name: m for m in (LastPosition, DeadReckoning, TurnRate, TurnDecay, Intent, Kalman)
 }
 
 __all__ = ["METHODS", "Grid", "Kalman", "KalmanNoise", "Limits", "Method", "Prediction"]

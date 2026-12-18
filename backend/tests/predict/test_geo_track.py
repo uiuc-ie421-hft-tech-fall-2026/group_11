@@ -9,7 +9,17 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from adsb_trust.predict.geo import radii, to_geo, to_local
-from adsb_trust.predict.track import Fix, Segment, Vel, split, turn_rate
+from adsb_trust.predict.track import (
+    Fix,
+    Segment,
+    Target,
+    Vel,
+    acceleration,
+    level_ft,
+    pressure_alt_ft,
+    split,
+    turn_rate,
+)
 
 from .helpers import T0, fly
 
@@ -102,8 +112,27 @@ def test_split_at_gaps_and_jumps() -> None:
     shifted = [Fix(f.t + 100, f.lat, f.lon) for f in later]  # back at the start, 111 km away
     jump = [Fix(f.t + 60.5, f.lat + 1.0, f.lon) for f in later[:10]]  # 111 km in 0.5 s
     lone = [Fix(T0 + 500, 41.0, -87.0)]
-    segs = split("de0001", fixes + shifted + jump + lone, vels)
+    tgts = [Target(T0 + 1, 5000.0), Target(T0 + 61, 6000.0), Target(T0 + 120, 7000.0)]
+    segs = split("de0001", fixes + shifted + jump + lone, vels, tgts)
     assert [len(s.fixes) for s in segs] == [121, 10, 121]
     assert len(segs[0].vels) == 120 and segs[1].vels == []
+    assert segs[0].targets == tgts[:1] and segs[1].targets == tgts[1:2]
+    assert segs[2].targets == tgts[2:]
     assert all(s.icao == "de0001" for s in segs)
     assert len(split("de0001", fixes, vels, max_gap_s=0.1)) == 0  # every position alone
+
+
+def test_level_in_pressure_altitude() -> None:
+    assert pressure_alt_ft(1013.25) == 0.0
+    # about 27-30 ft per hPa near sea level
+    assert pressure_alt_ft(1020.0) == pytest.approx(-184, abs=1)
+    assert pressure_alt_ft(1000.0) == pytest.approx(364, abs=1)
+    assert level_ft(6016, 1020.0) == pytest.approx(6000 - 184, abs=1)  # 32 ft steps rounded
+    assert level_ft(11008, None) == 11_000
+    assert level_ft(36000, 0.0) == 36_000
+
+
+def test_acceleration() -> None:
+    vels = [Vel(T0 + i, 200.0 + 0.5 * i, 90.0) for i in range(10)]
+    assert acceleration(vels) == pytest.approx(0.5)
+    assert acceleration(vels[:2]) is None
