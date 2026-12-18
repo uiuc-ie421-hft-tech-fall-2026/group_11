@@ -37,6 +37,7 @@ The project started as a spoofing-detection test suite. That work is parked, int
 | 6. Live database writer, 24/7 | Database writes in parallel with the globe; reconnects, many receivers, hourly partitions, health | Works; long-run test and status page to do |
 | 11. Database API | Read-only API for the globe: trails, aircraft details, tracks, health ([docs/api.md](docs/api.md)) | Done |
 | 12. Trails and click panel | Trails behind every aircraft; one click shows its history from the database | Done |
+| 15. Position prediction | Score predictors on stored tracks; dead reckoning, turns, Kalman ([docs/prediction.md](docs/prediction.md)) | Scorer and methods done; autopilot intent and globe to do |
 
 Plan: [`.planning/ROADMAP.md`](.planning/ROADMAP.md),
 [`.planning/REQUIREMENTS.md`](.planning/REQUIREMENTS.md),
@@ -251,7 +252,7 @@ are tested, but they are not in CI. How to run them: [`SpoofingTestSuite/README.
 |------|------------|
 | `backend/` | Python package `adsb_trust` and the `adsbt` command line (common format, converters, IQ source, database, database API) |
 | `configs/` | Receiver location, IQ source (`iq-source.toml`), pipeline (`pipeline.toml`), the two-antenna recording (`recording.toml`, `recording-rx2.toml`), drift (`drift.toml`) |
-| `docs/` | IQ source, pipeline, drift, database, database API, recording format, JSON Schemas |
+| `docs/` | IQ source, pipeline, drift, database, database API, prediction, recording format, JSON Schemas |
 | `scripts/` | Build readsb and dump1090-fa at pinned commits; fetch the aircraft database; database soak test |
 | `web/` | Group 5's Cesium globe and Express server, fed by readsb (Phase 4) |
 | `fixtures/` | Small committed inputs: Group 10's `test.txt` (MIT, in `fixtures/hesperus/`) and its converted form, hand-made Beast/SBS captures |

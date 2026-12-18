@@ -16,14 +16,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-11)
 
 **Core value:** Raw radio samples from a file or a live SDR become aircraft on the 3D globe in real time, and the same decoded messages land in a normalized database that can run 24/7 across several antennas and receivers.
-**Current focus:** Phase 6 soak test (PR feat/db-ops-health); Phases 11-12 (database API, trails and click panel) done on feat/db-api-trails
+**Current focus:** Phase 15 position prediction (feat/position-prediction: scorer and four methods done; intent and globe left). Phase 6 soak test still to rerun before its PR.
 
 ## Current Position
 
 Phase: 5 of 6 complete; Phase 6 in progress
 Plan: 06-01 done (several antennas, hourly partitions, table per message type)
 Status: IQ source → readsb → Group 5's globe works end to end on synthetic IQ, with raw IQ saved at the same time. Everything is merged to main (Phase 2 PR #7, Phase 3 PR #8, Group 5 copy PR #9, Group 10 removal PR #10, Phase 4 PR #11 / main f1f8084).
-Last activity: 2026-12-17 — Phase 6 plan 06-02 (gaps, health, restarts); Phases 11-12 added and done (the globe reads the database).
+Last activity: 2026-12-18 — Phase 15 plans 15-01 and 15-02 (scorer, dead reckoning, turn rate, Kalman); Phases 11-12 committed.
 
 Calibration track: Phases 7-10 added 2026-12-15 beside the database work (all four done, in PR review).
 
