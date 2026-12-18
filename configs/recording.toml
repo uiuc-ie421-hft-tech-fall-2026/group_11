@@ -1,13 +1,18 @@
 # Like pipeline.toml, but replays the two-antenna recording and does not save the IQ again
-# (so mbuffer is not needed).
+# (so mbuffer is not needed). Antenna rx1; configs/recording-rx2.toml runs rx2 beside it.
 [iq]
 source = "recording-source.toml"
 
 [[decoder]]
 kind = "readsb"
 
+[location]                      # where the recording was made (O'Hare, as in drift.toml):
+lat = 41.98                     # readsb needs it to place aircraft on the ground
+lon = -87.90
+
 [output]
 json_dir = "../data/live/json"
+db_file = "../data/aircraft-db/aircraft.csv.gz"   # scripts/fetch-aircraft-db.sh (optional)
 
 [split]
 enabled = false

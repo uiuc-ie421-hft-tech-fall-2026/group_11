@@ -1,0 +1,26 @@
+# The second antenna (rx2) of the two-antenna recording, beside configs/recording.toml (rx1), so
+# both can be written to the database at once:
+#   adsbt pipeline up configs/recording.toml
+#   adsbt pipeline up configs/recording-rx2.toml
+#   adsbt db write --beast 127.0.0.1:30005 --site ohare --receiver pluto1 --antenna rx1 --surface-ref KORD
+#   adsbt db write --beast 127.0.0.1:31005 --site ohare --receiver pluto1 --antenna rx2 --surface-ref KORD
+# Other ports and its own aircraft.json folder; the globe shows rx1.
+[iq]
+source = "recording-source-rx2.toml"
+
+[[decoder]]
+kind = "readsb"
+
+[location]
+lat = 41.98
+lon = -87.90
+
+[output]
+beast_port = 31005
+sbs_port = 31003
+raw_port = 31002
+json_dir = "../data/live/json-rx2"
+db_file = "../data/aircraft-db/aircraft.csv.gz"
+
+[split]
+enabled = false

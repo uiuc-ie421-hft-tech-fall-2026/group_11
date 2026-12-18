@@ -49,3 +49,15 @@ def test_errors(tmp_path: Path, text: str, msg: str) -> None:
     p.write_text(text)
     with pytest.raises(ValueError, match=msg):
         load_pipeline(p)
+
+
+def test_location(tmp_path: Path) -> None:
+    rx1 = load_pipeline(REPO / "configs" / "recording.toml")
+    rx2 = load_pipeline(REPO / "configs" / "recording-rx2.toml")
+    assert (rx1.output.lat, rx1.output.lon) == (41.98, -87.90) == (rx2.output.lat, rx2.output.lon)
+    assert rx2.output.beast_port == 31005 and rx2.output.json_dir == REPO / "data/live/json-rx2"
+    assert rx2.source == REPO / "configs" / "recording-source-rx2.toml"
+    p = tmp_path / "p.toml"
+    p.write_text('[iq]\nsource = "s.toml"\n[location]\nlat = 41.98\n')
+    with pytest.raises(ValueError, match="both lat and lon"):
+        load_pipeline(p)

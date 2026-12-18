@@ -79,7 +79,11 @@ def test_initial_migration_present_and_has_expected_tables() -> None:
     assert [m.version for m in migrations] == [
         "001_initial",
         "002_hourly_and_message_types",
+        "003_feed_health",
     ]
+    health_sql = migrations[2].path.read_text("utf-8")
+    assert "CREATE TABLE IF NOT EXISTS writer_status" in health_sql
+    assert "CREATE TABLE IF NOT EXISTS feed_gaps" in health_sql
     sql = migrations[0].path.read_text("utf-8")
     for table in (
         "sites",
@@ -108,14 +112,18 @@ def test_migrate_and_status_with_fake_conn(monkeypatch: pytest.MonkeyPatch) -> N
     monkeypatch.setattr(psycopg, "connect", lambda dsn: conn)
 
     applied = db_migrate.migrate("postgresql://fake")
-    assert applied == ["001_initial", "002_hourly_and_message_types"]
+    assert applied == ["001_initial", "002_hourly_and_message_types", "003_feed_health"]
     assert "001_initial" in conn.applied
 
     # Second run is a no-op
     assert db_migrate.migrate("postgresql://fake") == []
 
     status = db_migrate.migration_status("postgresql://fake")
-    assert status == [("001_initial", True), ("002_hourly_and_message_types", True)]
+    assert status == [
+        ("001_initial", True),
+        ("002_hourly_and_message_types", True),
+        ("003_feed_health", True),
+    ]
 
 
 def test_ensure_partitions_with_fake_conn(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -139,7 +147,10 @@ def test_cli_db_commands(monkeypatch: pytest.MonkeyPatch) -> None:
 
     res = runner.invoke(app, ["db", "migrate"])
     assert res.exit_code == 0
-    assert "applied migrations: 001_initial, 002_hourly_and_message_types" in res.stdout
+    assert (
+        "applied migrations: 001_initial, 002_hourly_and_message_types, 003_feed_health"
+        in res.stdout
+    )
 
     res2 = runner.invoke(app, ["db", "migrate"])
     assert res2.exit_code == 0

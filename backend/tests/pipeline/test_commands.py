@@ -103,3 +103,11 @@ def test_merged_plan(tmp_path: Path) -> None:
     sh = plan.shell().splitlines()
     assert sh[0].startswith("mkfifo") and sh[1].endswith(" &") and sh[3].endswith(" &")
     assert sh[-1].count(" | ") == 1
+
+
+def test_location_goes_to_the_serving_decoder_and_merger() -> None:
+    out = OutputConfig(lat=41.98, lon=-87.9)
+    argv = decoder_argv(DecoderConfig(), "sc16q11", "-", P, out)
+    assert argv[-4:] == ["--lat", "41.98", "--lon", "-87.9"]
+    assert "--lat" not in decoder_argv(DecoderConfig(), "sc16q11", "-", P, None)
+    assert "--lat" in merger_argv(out, [4000])

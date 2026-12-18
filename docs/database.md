@@ -25,6 +25,8 @@ erDiagram
     antennas ||--o{ receptions : receives
     decoders ||--o{ receptions : decodes
     capture_sessions ||--o{ receptions : during
+    capture_sessions ||--o| writer_status : reports
+    antennas ||--o{ feed_gaps : missed
 
     messages ||--o| positions : has
     messages ||--o| velocities : has
@@ -53,6 +55,8 @@ erDiagram
 | `aircraft_types` | ICAO type designators (`B77W`, `F70`, etc.), manufacturer, model, wake category. |
 | `aircraft` | One row per 24-bit ICAO address (`icao`, `registration`, `icao_type`, `first_seen`, `last_seen`). |
 | `callsigns` | Callsigns used by an aircraft over time (`icao`, `callsign`, `first_seen`, `last_seen`). |
+| `writer_status` | One row per live writer run, refreshed about once a second: feed up, `covered_until`, counts, queue, spool, errors. |
+| `feed_gaps` | A span in which one antenna and decoder's frames were not received (`gap_start`, `gap_end`, `reason`: `feed` or `writer`). |
 
 ### Partitioned Event Tables (Hourly on `t`)
 
@@ -141,5 +145,50 @@ Speed on a laptop (PostgreSQL 17, batches of 500): about 16,000 messages/s from 
 27,000-30,000 messages/s in total from four or eight. Eight antennas at 2,000 messages/s need 16,000.
 The recording's 798,533 receptions take 436 MB, about 550 bytes each, so eight antennas at
 2,000 messages/s would fill roughly 750 GB a day. Choose `--keep-days` to suit the disk.
+
+### Restarts, Gaps and Health
+
+Restarting or killing a writer, readsb or PostgreSQL loses nothing that is stored, and stores
+nothing twice:
+
+- **Database down:** batches go to the writer's spool folder and are loaded when it is back. The
+  globe is not affected; it reads readsb, not the database.
+- **Writer stopped** (Ctrl-C or `kill`): it stores what it holds, or spools it if that takes longer
+  than 30 s. Killed with `kill -9`, what it held in memory (under a second) is lost, and counted in
+  the gap below.
+- **Spool loaded twice** (a writer killed between storing a batch and deleting its file): loading
+  the same reception again adds nothing.
+- **readsb restarted:** the writer reconnects with a new Beast decoder, because readsb's counter
+  starts again.
+
+What was missed is in `feed_gaps`. Each writer knows up to when everything it received is stored or
+spooled (`writer_status.covered_until`). A gap runs from there until the feed is back: when the
+connection to readsb was lost (`feed`), and when a writer starts, from where the last run of the
+same antenna and decoder got to (`writer`). A quiet sky is not a gap: the writer stays connected.
+Times are to within about a second (how often `covered_until` is saved).
+
+```bash
+uv run --project backend adsbt db health --json-dir data/live/json            # once
+uv run --project backend adsbt db health --json-dir data/live/json --watch 2  # refresh until Ctrl-C
+```
+
+```
+receiver/antenna       decoder      state    feed    msg/s  lag s queue spool errors     gaps 24h
+pluto1/rx1             readsb       running  up      501.9    1.5     0     0      0  1 (128.7 s)
+pluto1/rx2             readsb       running  up      338.2    0.6     0     0      0  1 (190.9 s)
+readsb, last minute: processed=143982592, dropped=0, lost=0
+```
+
+(The recording on 2026-12-17; the gaps are the minutes between two runs, when no writer ran.)
+`state` is `running`, `stopped`, or `silent` (no status for 5 s: killed, or cut off from the
+database). `lag` is how far `covered_until` is behind. `--json` prints the same as JSON; readsb's
+samples come from its `stats.json`.
+
+### Soak Test
+
+`scripts/soak.sh [SECONDS] [OUT_DIR]` runs both antennas of the recording with two writers (an hour
+by default), samples each writer's memory and `db health` every minute, and checks for receptions
+stored twice. With `FAULTS=1` it also stops PostgreSQL for a minute, kills one writer with `kill -9`
+and restarts one readsb. rx2 has to be unpacked first (`configs/recording-source-rx2.toml`).
 
 Example analytical queries (`aircraft_per_hour_per_antenna`, `aircraft_track`, `receiver_message_stats`) live in `adsb_trust.db.queries`.
