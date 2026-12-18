@@ -227,6 +227,15 @@ class LiveBeastWriter:
         stats = load_batch(conn, batch, ids, match_window_s=self.cfg.match_window_s)
         return stats.observations_in
 
+    def _db_failed(self, exc: Exception) -> None:
+        """Count a failed database call and start over with a new connection. If our site,
+        antenna or session rows are gone (deleted or truncated while we ran), also forget their
+        ids, so they are made again with a new capture session instead of failing forever."""
+        self.health.db_errors += 1
+        if isinstance(exc, psycopg.errors.ForeignKeyViolation):
+            self._ids = None
+        self._close_db()
+
     def _close_db(self) -> None:
         if self._conn is not None:
             try:
@@ -242,9 +251,8 @@ class LiveBeastWriter:
             self.health.batches_written += 1
             self.health.last_flush_lag_ms = round((time.monotonic() - t0) * 1000.0, 2)
             return True
-        except Exception:
-            self.health.db_errors += 1
-            self._close_db()
+        except Exception as e:
+            self._db_failed(e)
             self._spool_batch(batch)
             return False
 
@@ -269,9 +277,8 @@ class LiveBeastWriter:
                 self.health.msgs_written += self._load(batch)
                 self.health.batches_written += 1
                 path.unlink(missing_ok=True)
-            except Exception:
-                self.health.db_errors += 1
-                self._close_db()
+            except Exception as e:
+                self._db_failed(e)
                 return
 
     def _check_restart_gap(self) -> None:
@@ -335,9 +342,8 @@ class LiveBeastWriter:
         try:
             self._check_restart_gap()
             self._write_status()
-        except Exception:
-            self.health.db_errors += 1
-            self._close_db()
+        except Exception as e:
+            self._db_failed(e)
             self._last_status = time.monotonic()  # try again at the next interval
 
     # threads -----------------------------------------------------------------------------
@@ -437,8 +443,8 @@ class LiveBeastWriter:
         try:
             self._check_restart_gap()
             self._write_status(stopped=True)
-        except Exception:
-            self.health.db_errors += 1
+        except Exception as e:
+            self._db_failed(e)
             self._spool_gaps()
         self._close_db()
 

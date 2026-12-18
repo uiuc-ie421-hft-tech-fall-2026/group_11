@@ -183,3 +183,32 @@ def test_running_and_silent_writers(dsn: str) -> None:
     assert "default/rx2" in res.stdout and "running" in res.stdout
     res = CliRunner().invoke(app, ["db", "health", "--dsn", dsn, "--json"])
     assert '"antenna": "rx2"' in res.stdout
+
+
+def test_writer_recovers_when_its_rows_are_deleted(
+    dsn: str, fixtures_dir: Path, tmp_path: Path
+) -> None:
+    """Someone empties the tables while a writer runs (on 2026-12-17 a test did): the writer makes
+    its site, antenna and session again instead of spooling forever."""
+    data = (fixtures_dir / "captures" / "sample.beast").read_bytes()
+    feed = FlakyDecoder(data, up_s=1.0, down_s=0.5)
+    feed.thread.start()
+    writer = writer_for(dsn, feed.port, tmp_path / "spool")
+
+    def wipe() -> None:
+        time.sleep(0.6)  # after the first frames are stored, before the decoder comes back
+        with psycopg.connect(dsn, autocommit=True) as conn:
+            conn.execute("TRUNCATE sites, decoders, aircraft CASCADE")
+
+    threading.Thread(target=wipe, daemon=True).start()
+    h = writer.run(duration_s=3.5)
+    feed.thread.join(timeout=5)
+
+    assert h.db_errors >= 1
+    assert list((tmp_path / "spool").glob("spool-*.jsonl")) == []  # all stored in the end
+    ((antennas, sessions, receptions),) = query(
+        dsn,
+        """SELECT (SELECT count(*) FROM antennas WHERE name = 'rx1'),
+                  (SELECT count(*) FROM writer_status), (SELECT count(*) FROM receptions)""",
+    )
+    assert antennas == 1 and sessions == 1 and receptions > 0

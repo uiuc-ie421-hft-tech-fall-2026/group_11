@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import os
 from contextlib import nullcontext
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -191,12 +190,8 @@ def test_cli_db_handles_connection_error(monkeypatch: pytest.MonkeyPatch) -> Non
         assert "could not connect to PostgreSQL" in res.stderr
 
 
-@pytest.mark.skipif(
-    "ADSB_TEST_DSN" not in os.environ,
-    reason="set ADSB_TEST_DSN to run live PostgreSQL migration test",
-)
-def test_live_postgres_migration() -> None:
-    dsn = os.environ["ADSB_TEST_DSN"]
+def test_live_postgres_migration(scratch_dsn: str) -> None:
+    dsn = scratch_dsn
     db_migrate.migrate(dsn)
     assert db_migrate.migrate(dsn) == []
     status = dict(db_migrate.migration_status(dsn))
