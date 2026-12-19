@@ -177,7 +177,7 @@ def test_queries_with_fake_conn() -> None:
             if "aircraft_count" in sql:
                 return _FakeCursor([(t0, "r1", "ant1", 5)])
             if "FROM positions" in sql:
-                return _FakeCursor([(t0, 41.8, -87.6, 30000, 450.0, 90.0)])
+                return _FakeCursor([(t0, 41.8, -87.6, 30000, False, 450.0, 90.0, 0)])
             return _FakeCursor([("r1", 100, -14.234, -22.0, -5.0)])
 
     hourly = queries.aircraft_per_hour_per_antenna(_QueryConn(), t0, t1)  # type: ignore[arg-type]

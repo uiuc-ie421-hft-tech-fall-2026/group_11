@@ -7,6 +7,8 @@ from datetime import datetime
 
 import psycopg
 
+from adsb_trust.db.history import track_rows
+
 
 @dataclass(frozen=True)
 class AntennaHourlyCount:
@@ -75,34 +77,18 @@ def aircraft_track(
     start: datetime,
     end: datetime,
 ) -> list[TrackPoint]:
-    """Ordered position points (with nearest-in-message velocity if present) for an aircraft."""
-    rows = conn.execute(
-        """
-        SELECT
-            p.t,
-            p.lat,
-            p.lon,
-            p.alt_baro_ft,
-            v.gs_kt,
-            v.track_deg
-        FROM positions p
-        JOIN messages m ON m.message_id = p.message_id AND m.t = p.t
-        LEFT JOIN velocities v ON v.message_id = p.message_id AND v.t = p.t
-        WHERE m.icao = %s AND p.t >= %s AND p.t < %s
-        ORDER BY p.t ASC
-        """,
-        (icao.lower(), start, end),
-    ).fetchall()
+    """Ordered position points for an aircraft; speed and track from its nearest velocity message
+    (ADS-B never sends them in the position message itself)."""
     return [
         TrackPoint(
-            t=row[0],  # type: ignore[arg-type]
-            lat=float(str(row[1])),
-            lon=float(str(row[2])),
-            alt_baro_ft=int(str(row[3])) if row[3] is not None else None,
-            gs_kt=float(str(row[4])) if row[4] is not None else None,
-            track_deg=float(str(row[5])) if row[5] is not None else None,
+            t=t,
+            lat=float(lat),
+            lon=float(lon),
+            alt_baro_ft=int(alt) if alt is not None else None,
+            gs_kt=float(gs) if gs is not None else None,
+            track_deg=float(trk) if trk is not None else None,
         )
-        for row in rows
+        for t, lat, lon, alt, _ground, gs, trk, _vr in track_rows(conn, icao, start, end)
     ]
 
 

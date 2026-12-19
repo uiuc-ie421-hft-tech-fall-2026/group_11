@@ -29,6 +29,23 @@ second. `--traffic` makes six made-up aircraft (callsigns `SYN001` to `SYN006`) 
 Chicago, so there is something to watch before the professor's recording arrives. Group 5's
 original random-planes demo is at `http://localhost:8001/?demo=random`.
 
+### Trails and the click panel (Phases 11 and 12)
+
+With the database filled by `adsbt db write` (see `docs/database.md`), start the database API in a
+third terminal:
+
+```bash
+uv run --project backend adsbt db import-aircraft-db   # once: registration and type (scripts/fetch-aircraft-db.sh)
+uv run --project backend adsbt api serve               # http://127.0.0.1:8002/api/ ; server.js passes /api/* to it
+```
+
+Each aircraft then gets a cyan trail of its last 5 minutes (2, 5 or 15 under "Show trails" in the
+settings panel), and one click on an aircraft opens a panel with its registration, type, operator,
+callsigns, latest state, messages and signal strength per antenna, integrity, and its altitude over
+the last 30 minutes. Its trail turns yellow. A double click still follows it. Without the API the
+globe works as before and the bottom line says the API is not running (another address:
+`API_URL=...` for `server.js`).
+
 Without a Cesium Ion token the page uses OpenStreetMap tiles (offline: the low-resolution Natural
 Earth II imagery that ships with Cesium) and hides the search box. With a token in `web/.env` (`CESIUM_ION_TOKEN=...`) it
 uses Cesium's default imagery as before.
@@ -47,6 +64,9 @@ uses Cesium's default imagery as before.
 | Bug: "Max Horizontal Sep (NM)" was read but never used. Now pairs farther apart are skipped; default 10 NM (the value Group 5 had before they changed it to 2000). | `public/atc_collision_tracker.js`, `public/index.html` | VIZ-04 |
 | Bug: the grid that limits which pairs are compared only paired aircraft in the same 20 NM cell, so two aircraft a few NM apart across a cell edge were never checked. Neighbouring cells are now compared too. | `public/atc_collision_tracker.js` | Found by our browser test |
 | Aircraft of a type outside Group 5's lists ("Unknown") were never collision-checked because the type filter had no option for them. Added "Other / unknown". | `public/atc_collision_tracker.js`, `public/index.html` | Most real types are not in the lists |
+| Trails of the last 2, 5 or 15 minutes behind every aircraft, cut where a point jumps further than an aircraft can fly (a replayed recording that starts again, or a bad position). | `public/history.js` (new), `public/index.html`, `public/config-fetch.js` | Phase 12 (VIZ-06) |
+| One click on an aircraft, its cone or its trail opens a history panel from the database (Cesium's own, empty info box is hidden). Text that came over the air is shown as text, never as HTML. | `public/history.js`, `public/index.html` | Phase 12 (VIZ-07) |
+| `/api/*` is passed to the database API (`adsbt api serve`), GET only. | `server.js` | Phase 11 (API-03) |
 | The spoofing warning printed `${ac.flight}` literally (plain quotes instead of a template string). | `public/atc_collision_tracker.js` | Small fix |
 
 Not changed, but worth knowing: Group 5's `cpa()` treats pairs whose tracks differ by more than
