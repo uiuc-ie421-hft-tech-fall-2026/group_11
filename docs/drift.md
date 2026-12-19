@@ -33,9 +33,15 @@ Results on our own recording are in `report.md`.
 | Live over the network | `kind = "tcp"` in the source file |
 | Both inputs of one Pluto+ | `kind = "pluto"`, `channels = 2`, and two streams with `channel = 0` and `1` (not yet tried on hardware) |
 
-All streams must be 2.4 MS/s and start at the same sample (`offset_samples` skips ahead if one does
-not). Streams are compared only within one `sync_group`: they must share a clock and an oscillator,
-otherwise their phase differs by an arbitrary, changing amount.
+All streams must be 2.4 MS/s. Streams of one `sync_group` share a clock and an oscillator and must
+start at the same sample (`offset_samples` skips ahead if one does not).
+
+Streams on another receiver get their own `sync_group`. They are compared only with
+`align = "arrival_time"` under `[drift]`: each other receiver's first stream is decoded too, and
+messages both receivers heard give its start offset and clock rate. `drift run` prints what it found
+(`clock box2: +1500.002 us, +20.0003 ppm ...`). Phase across receivers is only meaningful if they
+share an oscillator reference, and a steady time drift on another receiver is taken for its clock.
+Details: [`clock-sync.md`](clock-sync.md).
 
 ## Try it without a radio
 
@@ -56,8 +62,9 @@ test what happens with several boxes:
 | `--ppm 20` | ...whose sample clock runs 20 parts per million fast |
 | `--lo 0.5` | ...and that tunes 0.5 Hz above 1090 MHz, so its phase keeps turning |
 
-With any of the last three the antenna gets `sync_group = "box2"` in `drift.toml`, and `drift run`
-refuses it until clock sync between receivers exists. `truth.json` lists every antenna's clock.
+With any of the last three the antenna gets `sync_group = "box2"` in `drift.toml`, together with
+`align = "arrival_time"` so that `drift run` lines its clock up ([`clock-sync.md`](clock-sync.md)).
+`truth.json` lists every antenna's clock.
 In Python, `SimConfig(clocks=(...))` takes one `SimClock` per antenna.
 
 ## How drift is worked out

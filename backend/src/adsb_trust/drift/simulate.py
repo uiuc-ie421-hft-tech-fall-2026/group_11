@@ -219,6 +219,8 @@ def write_sim(cfg: SimConfig, out: Path, rate: float = 2.4e6) -> list[Path]:
     ]
     lines += ["", "[location]", f"lat = {ORD[0]}", f"lon = {ORD[1]}"]
     lines += ["", "[drift]", "window_s = 10", "baseline_s = 10", "min_stop_s = 5"]
+    if any(c.box != PERFECT.box for c in clocks):
+        lines.append('align = "arrival_time"  # another receiver: line its clock up')
     for folder, clock in zip(folders, clocks, strict=True):
         lines += ["", "[[stream]]", f'name = "{folder.name}"', f'source = "{folder.name}.toml"']
         if clock.box != PERFECT.box:

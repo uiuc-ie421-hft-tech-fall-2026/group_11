@@ -3,6 +3,10 @@
 What changed in the drift simulator (`adsbt drift sim`), why it was needed, and how it was
 checked. Usage of the new options is also in [`drift.md`](drift.md).
 
+> **Update:** clock sync now exists ([`clock-sync.md`](clock-sync.md)). A simulated second receiver
+> gets `align = "arrival_time"` in its `drift.toml` and is compared instead of refused; without that
+> setting it is still refused. The rest of this page describes the simulator change as it was made.
+
 ## Why
 
 The next calibration task is **clock sync**: comparing antennas that sit on *different* receivers
@@ -91,7 +95,7 @@ fails on `main` too and is not touched here.
 uv run --project backend adsbt drift sim data/drift/cable --seconds 50 --cable 25
 uv run --project backend adsbt drift run data/drift/cable/drift.toml
 
-# second receiver: refused until clock sync exists
+# second receiver: lined up by clock sync (refused if you remove align = "arrival_time")
 uv run --project backend adsbt drift sim data/drift/box2 --seconds 5 --ppm 20 --start-offset 1.5
 uv run --project backend adsbt drift run data/drift/box2/drift.toml
 ```

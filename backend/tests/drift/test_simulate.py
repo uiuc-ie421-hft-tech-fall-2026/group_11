@@ -135,5 +135,10 @@ def test_sim_cli_puts_a_second_box_in_its_own_sync_group(tmp_path: Path) -> None
     clocks = json.loads((tmp_path / "truth.json").read_text())["config"]["clocks"]
     assert clocks[1] | {"box": "box2"} == clocks[1] and clocks[1]["rate_ppm"] == 10.0
     assert clocks[1]["start_offset_s"] == pytest.approx(0.002)
+    cfg = load_config(tmp_path / "drift.toml")  # clock sync is turned on for the second box
+    assert cfg.settings.align == "arrival_time"
+    assert [s.sync_group for s in cfg.streams] == ["main", "box2"]
+    text = (tmp_path / "drift.toml").read_text().replace('align = "arrival_time"', "")
+    (tmp_path / "drift.toml").write_text(text)
     with pytest.raises(DriftConfigError, match="do not share a clock"):
-        load_config(tmp_path / "drift.toml")  # until clock sync exists
+        load_config(tmp_path / "drift.toml")  # without it, still refused

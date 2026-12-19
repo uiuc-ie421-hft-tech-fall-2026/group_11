@@ -11,12 +11,25 @@ from typing import TYPE_CHECKING, Annotated
 import typer
 
 if TYPE_CHECKING:
+    from adsb_trust.drift.measure import MeasureStats
     from adsb_trust.drift.track import Report
 
 app = typer.Typer(help="Calibration drift between IQ streams.", no_args_is_help=True)
 
 
 HEADER = f"{'window (s)':>13} {'stream':<8}{'phase':>9}{'gain':>10}{'time':>10}  planes  notes"
+
+
+def _clocks(stats: MeasureStats) -> None:
+    """What clock sync found for each other receiver."""
+    for group, f in sorted(stats.clocks.items()):
+        typer.echo(
+            f"clock {group}: {f.offset_us:+.3f} us, {f.ppm:+.4f} ppm "
+            f"({f.pairs} shared messages over {f.span_s:.0f} s, {f.rms_ns:.0f} ns rms)",
+            err=True,
+        )
+    if stats.unaligned:
+        typer.echo(f"{stats.unaligned} messages came before a clock was known", err=True)
 
 
 def _line(r: Report) -> str:
@@ -64,7 +77,7 @@ def sim_command(
     """Write IQ from several made-up antennas, the last of which drifts by a known amount.
 
     With --start-offset, --ppm or --lo the last antenna is on a second receiver (sync_group
-    "box2"), which `drift run` does not compare yet: that needs clock sync.
+    "box2"), and drift.toml turns on clock sync (align = "arrival_time") to compare it.
     """
     from adsb_trust.drift.config import AddedDrift
     from adsb_trust.drift.simulate import NO_DRIFT, PERFECT, SimClock, SimConfig, write_sim
@@ -115,6 +128,7 @@ def measure_command(
         f"ground, {len(stops)} stops; {stats.too_late} came too late",
         err=True,
     )
+    _clocks(stats)
 
 
 @app.command("run")
@@ -169,3 +183,4 @@ def run_command(
         typer.echo(f"error: {e}", err=True)
         raise typer.Exit(2) from e
     typer.echo(f"{stats.seconds:.1f} s read, {stats.messages} messages", err=True)
+    _clocks(stats)

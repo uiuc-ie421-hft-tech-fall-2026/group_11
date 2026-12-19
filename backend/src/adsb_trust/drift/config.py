@@ -10,6 +10,8 @@ from dataclasses import dataclass, field, fields
 from pathlib import Path
 from typing import Any
 
+ALIGN_METHODS = ("", "arrival_time")
+
 
 class DriftConfigError(ValueError):
     """The config file is wrong; the message says where."""
@@ -48,6 +50,13 @@ class DriftSettings:
     alert_phase_deg: float = 15.0
     alert_gain_db: float = 1.0
     alert_time_ns: float = 50.0
+    # streams in other sync groups: "" = refused, "arrival_time" = lined up from shared messages
+    align: str = ""
+    align_search_s: float = 1.0  # how far apart the receivers' files may start
+    align_max_ppm: float = 100.0  # most a sample clock can be off
+    align_tolerance_us: float = 20.0
+    align_min_pairs: int = 10  # shared messages needed before another box is measured
+    align_span_s: float = 120.0  # only the newest pairs are fitted, to follow a slow change
 
 
 @dataclass(frozen=True)
@@ -131,12 +140,16 @@ def load_config(path: Path) -> DriftConfig:
     settings = _build(DriftSettings, data.get("drift", {}), "[drift]")
     if settings.window_s <= 0 or settings.min_planes < 1 or settings.min_messages < 1:
         raise DriftConfigError("[drift]: window_s, min_planes and min_messages must be positive")
+    if settings.align not in ALIGN_METHODS:
+        raise DriftConfigError(
+            f"[drift]: align must be one of {', '.join(repr(a) for a in ALIGN_METHODS)}"
+        )
     group = {s.name: s.sync_group for s in streams}
     for s in streams:
-        if s.sync_group != group[reference]:
+        if s.sync_group != group[reference] and not settings.align:
             raise DriftConfigError(
                 f"stream {s.name} is in another sync_group than {reference}: receivers that do "
-                "not share a clock cannot be compared yet"
+                'not share a clock cannot be compared unless [drift] align = "arrival_time"'
             )
     return DriftConfig(
         reference,
