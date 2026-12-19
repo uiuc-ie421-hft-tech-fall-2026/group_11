@@ -46,6 +46,20 @@ uv run --project backend adsbt drift sim data/drift/demo --phase 30 --gain 0.5 -
 This writes IQ from two made-up antennas that hear the same parked aircraft. The second one drifts
 by 30 degrees, 0.5 dB and 20 ns per minute (`truth.json`).
 
+The last antenna can also have its own cable or sit on a second receiver with its own clock, to
+test what happens with several boxes:
+
+| Option | Meaning |
+|--------|---------|
+| `--cable 25` | 25 ns more cable on the last antenna (same receiver): a fixed delay and phase, not drift |
+| `--start-offset 1.5` | the last antenna is on a second receiver that started 1.5 ms later |
+| `--ppm 20` | ...whose sample clock runs 20 parts per million fast |
+| `--lo 0.5` | ...and that tunes 0.5 Hz above 1090 MHz, so its phase keeps turning |
+
+With any of the last three the antenna gets `sync_group = "box2"` in `drift.toml`, and `drift run`
+refuses it until clock sync between receivers exists. `truth.json` lists every antenna's clock.
+In Python, `SimConfig(clocks=(...))` takes one `SimClock` per antenna.
+
 ## How drift is worked out
 
 An aircraft at the gate does not move, so its phase, gain and time difference between two antennas
