@@ -66,6 +66,7 @@ uses Cesium's default imagery as before.
 | Aircraft of a type outside Group 5's lists ("Unknown") were never collision-checked because the type filter had no option for them. Added "Other / unknown". | `public/atc_collision_tracker.js`, `public/index.html` | Most real types are not in the lists |
 | Trails of the last 2, 5 or 15 minutes behind every aircraft, cut where a point jumps further than an aircraft can fly (a replayed recording that starts again, or a bad position). | `public/history.js` (new), `public/index.html`, `public/config-fetch.js` | Phase 12 (VIZ-06) |
 | One click on an aircraft, its cone or its trail opens a history panel from the database (Cesium's own, empty info box is hidden). Text that came over the air is shown as text, never as HTML. | `public/history.js`, `public/index.html` | Phase 12 (VIZ-07) |
+| While the panel is open, the clicked aircraft's predicted path for the next 2 minutes is drawn as an orange dashed line with points at +30, +60 and +120 s, and the panel shows the predicted positions, their typical error and the autopilot's selected altitude and heading. The collision cones are unchanged. | `public/history.js` | Phase 15 (PRED-04) |
 | `/api/*` is passed to the database API (`adsbt api serve`), GET only. | `server.js` | Phase 11 (API-03) |
 | The spoofing warning printed `${ac.flight}` literally (plain quotes instead of a template string). | `public/atc_collision_tracker.js` | Small fix |
 

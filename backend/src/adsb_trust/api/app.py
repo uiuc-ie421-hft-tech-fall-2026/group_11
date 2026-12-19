@@ -8,6 +8,7 @@ reception, so trails also work on a recording loaded long ago with ``adsbt db lo
     GET /api/trails?minutes=5&step=5          recent positions of every aircraft
     GET /api/aircraft/{icao}?hours=24         what the click panel shows
     GET /api/track/{icao}?minutes=60&step=0   one aircraft's path, with speed and track
+    GET /api/predict/{icao}?horizon=120&step=5  predicted path (``predict.forecast``)
     GET /api/health                           live writers (``adsbt db health``)
 
 Sources:
@@ -31,6 +32,11 @@ from fastapi.responses import JSONResponse
 
 from adsb_trust.db import health, history
 from adsb_trust.db.migrate import resolve_dsn
+from adsb_trust.predict.data import load_segments
+from adsb_trust.predict.forecast import forecast
+
+# history the prediction needs: the turn and speed trends look back 20 s, targets 10 s
+PREDICT_LOOKBACK = timedelta(seconds=60)
 
 ICAO_RE = re.compile(r"^[0-9a-fA-F]{6}$")
 READ_ONLY = "-c default_transaction_read_only=on"
@@ -132,6 +138,25 @@ def create_app(dsn: str | None = None) -> FastAPI:
         stop = end + timedelta(microseconds=1)
         points = history.track(c, icao, end - timedelta(minutes=minutes), stop, step)
         return {"icao": icao, "until": end.timestamp(), "points": points}
+
+    @app.get("/api/predict/{icao}")
+    def get_predict(
+        icao: str,
+        c: Conn,
+        horizon: Annotated[int, Query(ge=10, le=300)] = 120,
+        step: Annotated[int, Query(ge=1, le=60)] = 5,
+        until: Annotated[float | None, Query()] = None,
+    ) -> dict[str, Any]:
+        icao = check_icao(icao)
+        end = resolve_until(c, until)
+        segs = (
+            []
+            if end is None
+            else load_segments(c, end - PREDICT_LOOKBACK, end + timedelta(microseconds=1), icao)
+        )
+        if end is None or not segs:
+            raise HTTPException(404, f"no positions from {icao} in the last minute")
+        return forecast(segs[-1], end.timestamp(), horizon, step)
 
     @app.get("/api/health")
     def get_health(c: Conn) -> dict[str, Any]:

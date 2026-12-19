@@ -280,6 +280,81 @@ def test_click_panel(browser: Any, globe_with_api: Any) -> None:
     assert errors == []
 
 
+PREDICT = {
+    "icao": "de0001",
+    "t": NOW,
+    "method": "intent",
+    "from": {"t": NOW, "lat": 41.949385, "lon": -87.890497, "alt_ft": 6150, "ground": False},
+    "points": [
+        {"h": h, "t": NOW + h, "lat": 41.949385 + 0.0004 * h, "lon": -87.890497 + 0.0005 * h,
+         "alt_ft": min(6150 + 25 * h, 8000), **({"typical_error_m": e} if e else {})}
+        for h, e in ((10, 8.0), (20, None), (30, 34.0), (60, 103.0), (90, None), (120, 329.0))
+    ],
+    "autopilot": {"selected_alt_ft": 8000.0, "selected_heading_deg": 44.6},
+}  # fmt: skip
+
+
+def test_predicted_path(browser: Any, globe_with_api: Any) -> None:
+    globe, api = globe_with_api
+    _history_api(api)
+    api.routes["/api/predict/de0001"] = (200, PREDICT)
+    (globe.data_dir / "aircraft.json").write_text(FIXTURE.read_text())
+    page, errors = _open(browser, globe.url)
+    _wait_status(page, "Live: 4 aircraft")
+    _wait(page, "typeof drawPrediction === 'function'")
+    picks = page.evaluate(
+        "['de0001_predict', 'de0001_predict_60'].map(id => hexFromPick({id: {id}}))"
+    )
+    assert picks == ["de0001", "de0001"]
+
+    page.evaluate("openPanel('de0001')")
+    _wait(page, "viewer.entities.getById('de0001_predict') !== undefined")
+    count = "viewer.entities.getById('de0001_predict').polyline.positions.getValue().length"
+    assert page.evaluate(count) == 7  # the newest position and six predicted points
+    marks = (
+        "[30, 60, 120, 10].map(h => viewer.entities.getById('de0001_predict_' + h) !== undefined)"
+    )
+    assert page.evaluate(marks) == [True, True, True, False]
+    text = page.text_content("#aircraftPanel")
+    for expected in (
+        "Prediction (method: intent)", "In 60 s", "7,650 ft (typically ±103 m)", "In 120 s",
+        "±329 m", "Autopilot altitude", "Autopilot heading", "45°",
+    ):  # fmt: skip
+        assert expected in text, expected
+    assert "In 30 s" not in text
+    assert any(r.startswith("/api/predict/de0001?horizon=120&step=5") for r in api.requests)
+
+    page.click("#aircraftPanelClose")
+    _wait(page, "viewer.entities.getById('de0001_predict') === undefined")
+    assert page.evaluate("viewer.entities.getById('de0001_predict_60') === undefined")
+    assert errors == []
+
+
+def test_prediction_helpers(browser: Any, globe_with_api: Any) -> None:
+    globe, _api = globe_with_api
+    (globe.data_dir / "aircraft.json").write_text(FIXTURE.read_text())
+    page, errors = _open(browser, globe.url)
+    _wait(page, "typeof predictionRows === 'function'")
+    rows = page.evaluate("predictionRows({points: [], reason: 'no position in the last 5 s'})")
+    assert rows == [["Prediction", "none: no position in the last 5 s"]]
+    assert page.evaluate("predictionRows(null)") == []
+    taxi = {
+        "from": {"lat": 41.98, "lon": -87.9, "ground": True},
+        "points": [{"h": 5, "lat": 41.9801, "lon": -87.9}, {"h": 60, "lat": 41.981, "lon": -87.9}],
+    }
+    assert page.evaluate("p => predictionDegreesHeights(p)", taxi) == [
+        -87.9, 41.98, 0, -87.9, 41.9801, 0, -87.9, 41.981, 0,
+    ]  # fmt: skip
+    no_alt = {"from": {"lat": 41.0, "lon": -87.0, "alt_ft": 1000},
+              "points": [{"h": 5, "lat": 41.1, "lon": -87.0}]}  # fmt: skip
+    assert page.evaluate("p => predictionDegreesHeights(p)", no_alt)[-1] == 304.8
+    assert page.evaluate("predictionDegreesHeights({points: []})") == []
+    assert page.evaluate("predictionRows({points: [{h: 60, lat: 41, lon: -87}]})") == [
+        ["In 60 s", "41.0000, -87.0000"]
+    ]
+    assert errors == []
+
+
 def test_history_without_the_api(browser: Any, globe: GlobeServer) -> None:
     (globe.data_dir / "aircraft.json").write_text(FIXTURE.read_text())
     page, errors = _open(browser, globe.url)
