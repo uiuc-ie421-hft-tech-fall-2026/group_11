@@ -61,6 +61,7 @@ class Message:
     icao: str
     payload: bytes
     differences: dict[str, Difference] = field(default_factory=dict)
+    level_db: float | None = None  # mean power on the reference stream, dB full scale
 
 
 @dataclass
@@ -224,7 +225,9 @@ def messages(
                     if d is not None:
                         found[s.name] = d
                 st.measured += 1
-                yield Message(t, icao, h.payload, found)
+                power = float(np.vdot(x, x).real) / len(x)
+                level = 10 * math.log10(power) if power > 0 else None
+                yield Message(t, icao, h.payload, found, level)
 
         try:
             for chunk in streams.chunks(CHUNK):

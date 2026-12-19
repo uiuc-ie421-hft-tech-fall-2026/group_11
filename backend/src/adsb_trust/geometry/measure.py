@@ -41,6 +41,8 @@ def rows(item: Located) -> list[dict[str, Any]]:
     tc = type_code(m.payload)
     if tc is not None:
         base["tc"] = tc
+    if m.level_db is not None:
+        base["level_db"] = round(m.level_db, 2)
     if fix is not None:
         base |= {"lat": round(fix.lat, 6), "lon": round(fix.lon, 6)}
         if fix.alt_ft is not None:

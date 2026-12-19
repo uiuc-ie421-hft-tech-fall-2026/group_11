@@ -13,6 +13,7 @@ from adsb_trust import __version__
 from adsb_trust.api.cli import app as api_app
 from adsb_trust.config import load_receiver_config
 from adsb_trust.db.cli import app as db_app
+from adsb_trust.direction.cli import app as direction_app
 from adsb_trust.drift.cli import app as drift_app
 from adsb_trust.geometry.cli import app as geometry_app
 from adsb_trust.iq.cli import app as iq_app
@@ -32,6 +33,7 @@ app.add_typer(pipeline_app, name="pipeline")
 app.add_typer(drift_app, name="drift")
 app.add_typer(predict_app, name="predict")
 app.add_typer(geometry_app, name="geometry")
+app.add_typer(direction_app, name="direction")
 app.add_typer(convert_app, name="convert")
 app.add_typer(schema_app, name="schema")
 

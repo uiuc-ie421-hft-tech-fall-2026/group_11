@@ -21,6 +21,7 @@ aircraft, not only parked ones. Each row also has where the aircraft was:
 | `t` | Seconds since the first sample |
 | `icao`, `tc` | Aircraft address; ADS-B type code (left out for DF11 squitters) |
 | `stream` | The stream compared with the reference |
+| `level_db` | Mean power of the message on the reference stream, dB full scale |
 | `phase_deg`, `gain_db`, `time_ns`, `coherence` | As in `drift measure` |
 | `lat`, `lon`, `alt_ft`, `ground` | The aircraft's position at that moment, as it reports it |
 | `position` | `own`: decoded from this message; `interpolated`: between the positions before and after |

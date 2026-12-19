@@ -79,8 +79,8 @@
 - [x] **GEO-01**: Phase, gain and time difference between antennas are measured for every decoded message, not only parked aircraft, and stored with the aircraft's claimed position at that time
 - [x] **GEO-02**: The baseline between two antennas (length and direction) and their fixed phase offset are fitted from aircraft by robust weighted least squares, and the fit is checked on a simulator with known geometry and on aircraft left out of the fit
 - [ ] **GEO-03**: The clock offset and rate between separate receivers are estimated from the arrival times of the same messages, with tests for any number of receivers (simulated until a second unit exists)
-- [ ] **SIG-01**: Each aircraft gets a score of how well the measured phase matches the phase expected from its claimed position, with the chance that a wrong direction matches by luck stated
-- [ ] **SIG-02**: Signal strength against distance is checked per antenna, with the path-loss fit made from the data
+- [x] **SIG-01**: Each aircraft gets a score of how well the measured phase matches the phase expected from its claimed position, with the chance that a wrong direction matches by luck stated
+- [x] **SIG-02**: Signal strength against distance is checked per antenna, with the path-loss fit made from the data
 - [ ] **SIG-03**: The checks run on the live feed, are stored in the database, and are shown on the globe and in the click panel
 - [ ] **SPF-01**: Fake aircraft are injected into the recorded IQ in software, as radio bursts from a chosen transmitter location with the right phase and delay at each antenna, with an answer key (no transmission)
 - [ ] **SPF-02**: A detector combines signal checks (phase, strength), motion checks (forecast without broadcast intent, and whether the aircraft follows its own autopilot settings) and content checks (registry, duplicate addresses, integrity values)
@@ -176,8 +176,8 @@
 | GEO-01 | Phase 16 | Complete |
 | GEO-02 | Phase 16 | Complete |
 | GEO-03 | Phase 16 | Pending |
-| SIG-01 | Phase 17 | Pending |
-| SIG-02 | Phase 17 | Pending |
+| SIG-01 | Phase 17 | Complete |
+| SIG-02 | Phase 17 | Complete |
 | SIG-03 | Phase 17 | Pending |
 | SPF-01 | Phase 18 | Pending |
 | SPF-02 | Phase 18 | Pending |

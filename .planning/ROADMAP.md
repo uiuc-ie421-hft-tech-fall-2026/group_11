@@ -230,7 +230,8 @@ in, and show that on the globe.
 **In plain words**: A spoofer controls what a message says, not where its radio wave comes from.
 **Depends on**: Phase 16
 **Requirements**: SIG-01, SIG-02, SIG-03
-**Plans**: 17-01 per-aircraft consistency score, 17-02 live in the database and on the globe
+**Plans**: 17-01 per-aircraft consistency score (complete, 2026-12-19), 17-02 live in the database and on
+the globe
 
 ### Phase 18: Spoofing Detector and Live Demo
 **Goal**: Catch injected fake aircraft on the live globe, with reasons, and measure how often the
@@ -258,7 +259,7 @@ detector is right.
 | 12. Trails and Click Panel | 1/1 | Complete | 2026-12-17 |
 | 15. Position Prediction | 4/4 | Complete | 2026-12-18 |
 | 16. Antenna Geometry and Self-Calibration | 2/3 | In progress | - |
-| 17. Signal Direction Check | 0/2 | Planned | - |
+| 17. Signal Direction Check | 1/2 | In progress | - |
 | 18. Spoofing Detector and Live Demo | 0/3 | Planned | - |
 
 Parked (not in this roadmap): the spoofing test suite, whose Phase 2 (spoof injection and answer
