@@ -150,3 +150,141 @@ def test_random_demo_still_available(browser: Any, globe: GlobeServer) -> None:
     page, errors = _open(browser, globe.url + "?demo=random")
     _wait(page, "typeof aircraftStates !== 'undefined' && aircraftStates.length === 50")
     assert errors == []
+
+
+# --- Phase 12: trails and the click panel (history.js), against a fake database API ----------
+
+NOW = 1796949245.0
+TRAILS = {
+    "until": NOW,
+    "trails": [
+        {  # flying towards its live position
+            "icao": "de0001",
+            "points": [
+                {"t": NOW - 20, "lat": 41.93, "lon": -87.92, "alt_ft": 5500},
+                {"t": NOW - 10, "lat": 41.94, "lon": -87.905, "alt_ft": 5800},
+                {"t": NOW, "lat": 41.949385, "lon": -87.890497, "alt_ft": 6150},
+            ],
+        },
+        {  # a replay that started again: only the part after the jump is drawn
+            "icao": "de0002",
+            "points": [
+                {"t": NOW - 30, "lat": 42.9, "lon": -88.9, "alt_ft": 30000},
+                {"t": NOW - 10, "lat": 41.70, "lon": -87.42, "alt_ft": 10800},
+                {"t": NOW, "lat": 41.704559, "lon": -87.410597, "alt_ft": 10900},
+            ],
+        },
+        {  # not on the globe now: no trail
+            "icao": "de0009",
+            "points": [
+                {"t": NOW - 10, "lat": 41.5, "lon": -87.5, "alt_ft": 3000},
+                {"t": NOW, "lat": 41.51, "lon": -87.5, "alt_ft": 3000},
+            ],
+        },
+    ],
+}
+DETAIL = {
+    "icao": "de0001",
+    "registration": "SYN-001",
+    "icao_type": "B738",
+    "model": "BOEING 737-800",
+    "first_seen": NOW - 600,
+    "last_seen": NOW,
+    "callsigns": [
+        {"callsign": "SYN001", "first_seen": NOW - 600, "last_seen": NOW},
+        # came over the air: must show as text, never become HTML
+        {"callsign": "<img src=x onerror=window.pwned=1>", "first_seen": NOW, "last_seen": NOW},
+    ],
+    "latest": {
+        "position": {"t": NOW, "lat": 41.949385, "lon": -87.890497, "alt_ft": 6150},
+        "velocity": {"t": NOW, "gs_kt": 210.0, "track_deg": 45.0, "vrate_fpm": 1500},
+        "integrity": {"t": NOW, "nac_p": 9, "sil": 3},
+    },
+    "antennas": [
+        {"site": "ohare", "receiver": "pluto1", "antenna": "rx1", "receptions": 1234,
+         "avg_rssi_dbfs": -21.5, "last_t": NOW},
+        {"site": "ohare", "receiver": "pluto1", "antenna": "rx2", "receptions": 1100,
+         "last_t": NOW},
+    ],
+    "messages": 1300,
+}  # fmt: skip
+TRACK = {"icao": "de0001", "points": [p for p in TRAILS["trails"][0]["points"]]}  # type: ignore[index]
+
+
+def _history_api(api: Any) -> None:
+    api.routes["/api/trails"] = (200, TRAILS)
+    api.routes["/api/aircraft/de0001"] = (200, DETAIL)
+    api.routes["/api/track/de0001"] = (200, TRACK)
+
+
+def test_trails_drawn_for_aircraft_on_the_globe(browser: Any, globe_with_api: Any) -> None:
+    globe, api = globe_with_api
+    _history_api(api)
+    (globe.data_dir / "aircraft.json").write_text(FIXTURE.read_text())
+    page, errors = _open(browser, globe.url)
+    _wait_status(page, "Live: 4 aircraft")
+    _wait(page, "document.getElementById('historyStatus').textContent === 'History: 2 trails'")
+    assert page.evaluate("viewer.entities.getById('de0009_trail') === undefined")
+    count = "id => viewer.entities.getById(id).polyline.positions.getValue().length"
+    assert page.evaluate(count, "de0001_trail") == 3
+    assert page.evaluate(count, "de0002_trail") == 2  # cut at the jump
+    assert any(r.startswith("/api/trails?minutes=5&step=5") for r in api.requests)
+
+    page.evaluate("document.getElementById('trailMinutes').value = '15'")
+    page.dispatch_event("#trailMinutes", "change")
+    _wait(page, "true")
+    page.wait_for_timeout(500)
+    assert any(r.startswith("/api/trails?minutes=15") for r in api.requests)
+
+    page.uncheck("#trailToggle")
+    _wait(page, "viewer.entities.getById('de0001_trail') === undefined")
+    assert errors == []
+
+
+def test_click_panel(browser: Any, globe_with_api: Any) -> None:
+    globe, api = globe_with_api
+    _history_api(api)
+    (globe.data_dir / "aircraft.json").write_text(FIXTURE.read_text())
+    page, errors = _open(browser, globe.url)
+    _wait_status(page, "Live: 4 aircraft")
+    _wait(page, "typeof hexFromPick === 'function'")
+    # what a click on the aircraft, its cone or its trail picks
+    picks = page.evaluate(
+        "['de0001', 'de0001_cone', 'de0001_trail', 'de0009', 'other'].map("
+        "id => hexFromPick({id: {id}}))"
+    )
+    assert picks == ["de0001", "de0001", "de0001", None, None]
+
+    page.evaluate("openPanel('de0001')")
+    _wait(page, "document.getElementById('aircraftPanelBody').textContent.includes('SYN-001')")
+    text = page.text_content("#aircraftPanel")
+    assert page.text_content("#aircraftPanelTitle") == "SYN001"
+    for expected in (
+        "B738 (BOEING 737-800)", "6,150 ft", "210 kt", "45°", "1500 ft/min",
+        "pluto1/rx1", "1,234 msgs · -21.5 dBFS", "pluto1/rx2", "1,100 msgs", "NACp",
+    ):  # fmt: skip
+        assert expected in text, expected
+    assert "<img src=x" in text  # shown as text
+    assert page.evaluate("document.querySelector('#aircraftPanel img') === null")
+    assert page.evaluate("window.pwned === undefined")
+    assert page.evaluate("document.querySelectorAll('#altitudeChart polyline').length") == 1
+    # the selected aircraft's trail is highlighted
+    _wait(page, "viewer.entities.getById('de0001_trail') !== undefined")
+    assert page.evaluate("viewer.entities.getById('de0001_trail').polyline.width.getValue()") == 4
+
+    page.click("#aircraftPanelClose")
+    assert page.evaluate("getComputedStyle(document.getElementById('aircraftPanel')).display") == (
+        "none"
+    )
+    assert page.evaluate("viewer.entities.getById('de0001_trail').polyline.width.getValue()") == 2
+    assert errors == []
+
+
+def test_history_without_the_api(browser: Any, globe: GlobeServer) -> None:
+    (globe.data_dir / "aircraft.json").write_text(FIXTURE.read_text())
+    page, errors = _open(browser, globe.url)
+    _wait_status(page, "Live: 4 aircraft")  # the live globe works as before
+    _wait(page, "document.getElementById('historyStatus').textContent.includes('not running')")
+    page.evaluate("openPanel('de0001')")
+    _wait(page, "document.getElementById('aircraftPanelBody').textContent.includes('No history')")
+    assert errors == []

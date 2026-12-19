@@ -79,6 +79,7 @@ def test_initial_migration_present_and_has_expected_tables() -> None:
         "001_initial",
         "002_hourly_and_message_types",
         "003_feed_health",
+        "004_aircraft_registry",
     ]
     health_sql = migrations[2].path.read_text("utf-8")
     assert "CREATE TABLE IF NOT EXISTS writer_status" in health_sql
@@ -111,7 +112,12 @@ def test_migrate_and_status_with_fake_conn(monkeypatch: pytest.MonkeyPatch) -> N
     monkeypatch.setattr(psycopg, "connect", lambda dsn: conn)
 
     applied = db_migrate.migrate("postgresql://fake")
-    assert applied == ["001_initial", "002_hourly_and_message_types", "003_feed_health"]
+    assert applied == [
+        "001_initial",
+        "002_hourly_and_message_types",
+        "003_feed_health",
+        "004_aircraft_registry",
+    ]
     assert "001_initial" in conn.applied
 
     # Second run is a no-op
@@ -122,6 +128,7 @@ def test_migrate_and_status_with_fake_conn(monkeypatch: pytest.MonkeyPatch) -> N
         ("001_initial", True),
         ("002_hourly_and_message_types", True),
         ("003_feed_health", True),
+        ("004_aircraft_registry", True),
     ]
 
 

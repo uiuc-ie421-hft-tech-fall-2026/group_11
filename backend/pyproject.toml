@@ -11,6 +11,8 @@ dependencies = [
     "typer==0.29.3",
     "numpy==2.5.5",
     "psycopg[binary]>=3.2,<4",
+    "fastapi==0.168.3",
+    "uvicorn==0.58.0",
 ]
 
 [project.scripts]
@@ -25,6 +27,8 @@ dev = [
     "ruff==0.17.7",
     "import-linter==2.17",
     "playwright==1.66.0",  # headless browser test of the globe (tests/web)
+    # FastAPI TestClient (tests/api)
+    "httpx2==2.18.1",  # FastAPI TestClient (tests/api)
 ]
 
 [build-system]

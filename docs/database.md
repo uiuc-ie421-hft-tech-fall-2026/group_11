@@ -56,6 +56,7 @@ erDiagram
 | `aircraft` | One row per 24-bit ICAO address (`icao`, `registration`, `icao_type`, `first_seen`, `last_seen`). |
 | `callsigns` | Callsigns used by an aircraft over time (`icao`, `callsign`, `first_seen`, `last_seen`). |
 | `writer_status` | One row per live writer run, refreshed about once a second: feed up, `covered_until`, counts, queue, spool, errors. |
+| `aircraft_registry` | Registration, type, description, year and operator of about 650,000 aircraft from tar1090-db (`adsbt db import-aircraft-db`); reference data, apart from `aircraft`. |
 | `feed_gaps` | A span in which one antenna and decoder's frames were not received (`gap_start`, `gap_end`, `reason`: `feed` or `writer`). |
 
 ### Partitioned Event Tables (Hourly on `t`)
@@ -190,5 +191,10 @@ samples come from its `stats.json`.
 by default), samples each writer's memory and `db health` every minute, and checks for receptions
 stored twice. With `FAULTS=1` it also stops PostgreSQL for a minute, kills one writer with `kill -9`
 and restarts one readsb. rx2 has to be unpacked first (`configs/recording-source-rx2.toml`).
+
+### Reading It Back
+
+The globe's trails and click panel read the database through a read-only API (`adsbt api serve`):
+[`docs/api.md`](api.md).
 
 Example analytical queries (`aircraft_per_hour_per_antenna`, `aircraft_track`, `receiver_message_stats`) live in `adsb_trust.db.queries`.

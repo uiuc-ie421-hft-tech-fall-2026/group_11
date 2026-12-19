@@ -91,12 +91,16 @@ Full list with dates and how far each was checked: `.planning/research/PIPELINE.
 | NumPy 2.5.5 (https://numpy.org) | BSD-3-Clause | IQ sample conversion, levels and synthetic IQ (`adsb_trust/iq/`); in the parked spoofing suite, seeded random numbers for the simulator and injector (sources.toml S13). |
 | scikit-learn 1.10.0 (https://scikit-learn.org) | BSD-3-Clause | Parked spoofing suite: leakage probe (gradient boosting, GroupKFold, AUROC). Pedregosa et al., JMLR 12, 2011 (S15). |
 | Typer 0.29.3 (https://typer.tiangolo.com) | MIT | `adsbt` command line. |
+| FastAPI 0.168.3 (https://fastapi.tiangolo.com), on Starlette (https://www.starlette.io, BSD-3-Clause) | MIT | Read-only database API for the globe (`adsb_trust/api/`, Phase 11). |
+| Uvicorn 0.58.0 (https://www.uvicorn.org) | BSD-3-Clause | Runs the database API (`adsbt api serve`). |
+| httpx2 2.18.1 (https://github.com/pydantic/httpx2) | BSD-3-Clause | Test client for the database API (`backend/tests/api/`; Starlette's test client asks for it). |
 | pytest, Hypothesis, mypy, ruff, import-linter, pytest-cov, uv, hatchling | various OSS | Testing, type checking, linting, packaging. |
 | Playwright for Python 1.66.0 (https://playwright.dev/python/) | Apache-2.0 | Headless browser test of the globe (`backend/tests/web/`). |
 | CesiumJS 1.129 (https://cesium.com/platform/cesiumjs/), Express 5, dotenv | Apache-2.0, MIT, BSD-2-Clause | Group 5's choices for the globe (`web/package.json`); not changed by us. |
 | Natural Earth II imagery bundled with CesiumJS (https://www.naturalearthdata.com/) | public domain | Offline base map when there is no Cesium Ion token. |
 
-Versions were checked on PyPI on 2026-12-10 (`.planning/research/STACK.md`).
+Versions were checked on PyPI on 2026-12-10 (`.planning/research/STACK.md`); FastAPI, Uvicorn and
+httpx2 on 2026-12-17 (licenses from the installed package metadata).
 
 ## Parked spoofing suite sources (old Phase 2: spoof injection and answer key)
 
