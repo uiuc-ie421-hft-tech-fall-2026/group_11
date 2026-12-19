@@ -87,7 +87,7 @@ clock box2: +1500.002 us, +20.0003 ppm (633 shared messages over 40 s, 42 ns rms
 
 ## What it can and cannot tell you
 
-| Across receivers | Measured? | Why |
+| Across receivers | Measured | Why |
 |---|---|---|
 | **Gain** drift | Yes | not affected by the clock |
 | **Phase** drift | Yes, **if** the receivers share an oscillator reference (a 10 MHz / GPSDO cable) | with their own oscillators, two boxes keep turning in phase relative to each other (`--lo` in the simulator); that turn shows up as phase drift |
@@ -96,9 +96,25 @@ clock box2: +1500.002 us, +20.0003 ppm (633 shared messages over 40 s, 42 ns rms
 
 Within one receiver nothing changed: time, phase and gain drift are measured as before.
 
-So the question for the professor, "do the Pluto boxes share a 10 MHz reference?", decides whether
-phase can be compared across boxes. Without a shared reference, the next step would be to fit and
-remove the steady phase turn that all parked aircraft share before the tracker sees it.
+Whether phase can be compared across boxes therefore rests on the first assumption below.
+
+## Assumptions (for now)
+
+These are what the code and the numbers above take to be true until the hardware says otherwise:
+
+1. **Receivers share a 10 MHz reference** (a GPSDO or a common clock cable). One crystal drives
+   both a box's sample clock and its local oscillator (the tuner), so with a shared reference the
+   boxes stay locked: the phase between them is constant and the baseline takes it in. Phase drift
+   across receivers is reported on this basis. If each box has its own crystal, a box 20 ppm off is
+   also tuned about 21.8 kHz off (1090 MHz × 20 ppm), its phase spins relative to the other box,
+   and phase across receivers is not valid until that steady turn is removed first. Gain and the
+   clock line do not depend on this.
+2. **Sample clocks are within ±100 ppm, and the files start within 1 s of each other**
+   (`align_max_ppm`, `align_search_s`). The Pluto crystal is rated about ±25 ppm.
+3. **Receiver gain is fixed** (manual). Automatic gain looks like gain drift.
+4. **IQ is sc16q11 at 2.4 MS/s, centred on 1090 MHz**, as for the existing recording.
+5. **The clock changes slowly**, over minutes (warming up), not within seconds: the fit follows the
+   newest 120 s of pairs (`align_span_s`).
 
 ## Results (simulated, readsb 3.16.22)
 
@@ -171,7 +187,7 @@ On Windows, without readsb, the three end-to-end tests are skipped and the rest 
 
 ## Next
 
-- Ask whether the boxes share a 10 MHz reference. If they do not, remove the shared phase turn of
-  the parked aircraft before the tracker, so phase can be compared across boxes.
+- If assumption 1 turns out not to hold, remove the shared phase turn of the parked aircraft before
+  the tracker, so phase can be compared across boxes.
 - Try it on a real two-box recording when there is one.
 - Multi-receiver tests for the tracker with 4+ streams (`multi-receiver-tests`).
