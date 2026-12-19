@@ -213,6 +213,33 @@ is in the database.
 **Requirements**: PRED-01, PRED-02, PRED-03, PRED-04
 **Plans**: 15-01 (complete, 2026-12-18), 15-02 (complete, 2026-12-18), 15-03 (complete, 2026-12-18), 15-04 (complete, 2026-12-18)
 
+### Phase 16: Antenna Geometry and Self-Calibration
+**Goal**: Know, from the data alone, how the antennas sit relative to each other and to the sky:
+the baseline between rx1 and rx2, the fixed phase offset of their cables, and (with several
+receivers) each receiver's clock offset.
+**In plain words**: Before we can tell where a signal comes from, we have to measure our own
+antennas, using aircraft as the reference (Professor Lariviere, 2026-12-16).
+**Depends on**: Phase 9 (phase, gain, time per message), Phase 5 (database)
+**Requirements**: GEO-01, GEO-02, GEO-03
+**Plans**: 16-01 measure every message (complete, 2026-12-19), 16-02 fit the antenna geometry,
+16-03 clock sync across receivers
+
+### Phase 17: Signal Direction Check
+**Goal**: For every aircraft, say whether its signals arrive from the direction it claims to be
+in, and show that on the globe.
+**In plain words**: A spoofer controls what a message says, not where its radio wave comes from.
+**Depends on**: Phase 16
+**Requirements**: SIG-01, SIG-02, SIG-03
+**Plans**: 17-01 per-aircraft consistency score, 17-02 live in the database and on the globe
+
+### Phase 18: Spoofing Detector and Live Demo
+**Goal**: Catch injected fake aircraft on the live globe, with reasons, and measure how often the
+detector is right.
+**In plain words**: Fake a ghost aircraft in software, and watch the globe turn it red.
+**Depends on**: Phase 17, Phase 15 (forecast), parked suite (attack types and answer key)
+**Requirements**: SPF-01, SPF-02, SPF-03, SPF-04
+**Plans**: 18-01 inject spoofs into the IQ, 18-02 combined detector and scoring, 18-03 live demo
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
@@ -230,6 +257,9 @@ is in the database.
 | 11. Database API | 1/1 | Complete | 2026-12-17 |
 | 12. Trails and Click Panel | 1/1 | Complete | 2026-12-17 |
 | 15. Position Prediction | 4/4 | Complete | 2026-12-18 |
+| 16. Antenna Geometry and Self-Calibration | 1/3 | In progress | - |
+| 17. Signal Direction Check | 0/2 | Planned | - |
+| 18. Spoofing Detector and Live Demo | 0/3 | Planned | - |
 
 Parked (not in this roadmap): the spoofing test suite, whose Phase 2 (spoof injection and answer
 key) was completed on 2026-12-10 and lives in `SpoofingTestSuite/`.

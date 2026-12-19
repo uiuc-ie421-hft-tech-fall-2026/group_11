@@ -163,12 +163,16 @@ class _Recent:
 
 
 def messages(
-    cfg: DriftConfig, stats: MeasureStats | None = None, speed: float | None = None
+    cfg: DriftConfig,
+    stats: MeasureStats | None = None,
+    speed: float | None = None,
+    everything: bool = False,
 ) -> Iterator[Message]:
     """Every intact message of aircraft on the ground, in order, measured on every stream.
 
     Also yields an aircraft's first airborne position after it was on the ground (not measured),
-    so that a take-off ends its stop.
+    so that a take-off ends its stop. With ``everything``, every intact DF11 and DF17 message is
+    measured, airborne or not (for the antenna geometry, Phase 16).
     """
     st = stats if stats is not None else MeasureStats()
     names = [s.name for s in cfg.streams]
@@ -194,15 +198,16 @@ def messages(
                     continue
                 t = h.sample / RATE_HZ
                 tc = type_code(h.payload)
-                if tc is not None and (9 <= tc <= 18 or 20 <= tc <= 22):
-                    if icao in grounded:
-                        grounded.remove(icao)
-                        yield Message(t, icao, h.payload)
-                    continue
-                if tc is not None and 5 <= tc <= 8:
-                    grounded.add(icao)
-                if icao not in grounded:
-                    continue
+                if not everything:
+                    if tc is not None and (9 <= tc <= 18 or 20 <= tc <= 22):
+                        if icao in grounded:
+                            grounded.remove(icao)
+                            yield Message(t, icao, h.payload)
+                        continue
+                    if tc is not None and 5 <= tc <= 8:
+                        grounded.add(icao)
+                    if icao not in grounded:
+                        continue
                 x = recent.cut(ref, start, n)
                 if x is None:
                     st.too_late += 1

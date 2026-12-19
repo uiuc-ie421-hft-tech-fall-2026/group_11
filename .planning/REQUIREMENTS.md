@@ -74,6 +74,19 @@
 - [x] **PRED-03**: The selected altitude and heading broadcast by the autopilot are used to predict level-offs and the end of turns
 - [x] **PRED-04**: The globe shows the predicted path of the clicked aircraft from the API
 
+### Where the Signal Comes From and Spoofing (Phases 16-18, planned 2026-12-19)
+
+- [x] **GEO-01**: Phase, gain and time difference between antennas are measured for every decoded message, not only parked aircraft, and stored with the aircraft's claimed position at that time
+- [ ] **GEO-02**: The baseline between two antennas (length and direction) and their fixed phase offset are fitted from aircraft by robust weighted least squares, and the fit is checked on a simulator with known geometry and on aircraft left out of the fit
+- [ ] **GEO-03**: The clock offset and rate between separate receivers are estimated from the arrival times of the same messages, with tests for any number of receivers (simulated until a second unit exists)
+- [ ] **SIG-01**: Each aircraft gets a score of how well the measured phase matches the phase expected from its claimed position, with the chance that a wrong direction matches by luck stated
+- [ ] **SIG-02**: Signal strength against distance is checked per antenna, with the path-loss fit made from the data
+- [ ] **SIG-03**: The checks run on the live feed, are stored in the database, and are shown on the globe and in the click panel
+- [ ] **SPF-01**: Fake aircraft are injected into the recorded IQ in software, as radio bursts from a chosen transmitter location with the right phase and delay at each antenna, with an answer key (no transmission)
+- [ ] **SPF-02**: A detector combines signal checks (phase, strength), motion checks (forecast without broadcast intent, and whether the aircraft follows its own autopilot settings) and content checks (registry, duplicate addresses, integrity values)
+- [ ] **SPF-03**: Each check and the combination are scored on the answer key: attacks caught, false alarms per hour on clean traffic, time to detect; chosen on a development set, reported on a test set
+- [ ] **SPF-04**: A live demo replays the recording with injected spoofs, and the globe marks them with the reasons
+
 ### Calibration Drift (professor's suggestion 2026-12-15, goal set by Matthew 2026-12-16)
 
 - [x] **CAL-01**: Aircraft on the ground are decoded to a position (surface CPR), given a reference point within 45 NM
@@ -160,6 +173,16 @@
 | PRED-02 | Phase 15 | Complete |
 | PRED-03 | Phase 15 | Complete |
 | PRED-04 | Phase 15 | Complete |
+| GEO-01 | Phase 16 | Complete |
+| GEO-02 | Phase 16 | Pending |
+| GEO-03 | Phase 16 | Pending |
+| SIG-01 | Phase 17 | Pending |
+| SIG-02 | Phase 17 | Pending |
+| SIG-03 | Phase 17 | Pending |
+| SPF-01 | Phase 18 | Pending |
+| SPF-02 | Phase 18 | Pending |
+| SPF-03 | Phase 18 | Pending |
+| SPF-04 | Phase 18 | Pending |
 
 **Coverage:**
 - v1 requirements: 37 total

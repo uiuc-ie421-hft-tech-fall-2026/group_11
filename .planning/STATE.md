@@ -16,14 +16,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-11)
 
 **Core value:** Raw radio samples from a file or a live SDR become aircraft on the 3D globe in real time, and the same decoded messages land in a normalized database that can run 24/7 across several antennas and receivers.
-**Current focus:** Phase 15 done on feat/position-prediction (scorer, methods, autopilot intent, predicted path on the globe). Phase 6 soak test still to rerun before its PR; then PRs for Phases 6, 11-12 and 15.
+**Current focus:** Phase 16 (antenna geometry), plan 16-01 done: every message measured with its aircraft's position. Phases 16-18 planned 2026-12-19 (geometry, signal direction, spoofing detector). Phase 15 done on feat/position-prediction. Phase 6 soak test still to rerun before its PR; then PRs for Phases 6, 11-12 and 15.
 
 ## Current Position
 
 Phase: 5 of 6 complete; Phase 6 in progress
 Plan: 06-01 done (several antennas, hourly partitions, table per message type)
 Status: IQ source → readsb → Group 5's globe works end to end on synthetic IQ, with raw IQ saved at the same time. Everything is merged to main (Phase 2 PR #7, Phase 3 PR #8, Group 5 copy PR #9, Group 10 removal PR #10, Phase 4 PR #11 / main f1f8084).
-Last activity: 2026-12-18 — Phase 15 complete (plans 15-01 to 15-04); Phases 11-12 committed.
+Last activity: 2026-12-19 — Phases 16-18 planned; plan 16-01 (measure every message) done. 2026-12-18: Phase 15 complete.
 
 Calibration track: Phases 7-10 added 2026-12-15 beside the database work (all four done, in PR review).
 

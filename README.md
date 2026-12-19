@@ -38,6 +38,9 @@ The project started as a spoofing-detection test suite. That work is parked, int
 | 11. Database API | Read-only API for the globe: trails, aircraft details, tracks, health ([docs/api.md](docs/api.md)) | Done |
 | 12. Trails and click panel | Trails behind every aircraft; one click shows its history from the database | Done |
 | 15. Position prediction | Score predictors on stored tracks; dead reckoning, turns, Kalman ([docs/prediction.md](docs/prediction.md)) | Done (predicted path of the clicked aircraft on the globe) |
+| 16. Antenna geometry | Measure every message on both antennas with the aircraft's position; fit the antennas from aircraft ([docs/geometry.md](docs/geometry.md)) | In progress (16-01 done) |
+| 17. Signal direction | Does each signal come from where its aircraft claims? On the globe | Planned |
+| 18. Spoofing detector | Fake aircraft added to the IQ in software, caught live with reasons | Planned |
 
 Plan: [`.planning/ROADMAP.md`](.planning/ROADMAP.md),
 [`.planning/REQUIREMENTS.md`](.planning/REQUIREMENTS.md),
