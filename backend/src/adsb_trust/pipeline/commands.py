@@ -23,10 +23,11 @@ Sources:
     readsb (wiedehopf) 3.16.22, ``readsb --help`` (--device-type ifile, --ifile, --iformat,
     --net, --net-bind-address, --net-bo-port, --net-sbs-port, --net-ro-port, --write-json,
     --write-json-every, --db-file, --net-verbatim, --net-connector IP,PORT,beast_in,
-    --net-connector-delay),
+    --net-connector-delay; --lat, --lon read 2026-12-17),
     https://github.com/wiedehopf/readsb , read 2026-12-11;
     FlightAware dump1090-fa (master 465e063), ``dump1090 --help`` (--ifile, --iformat, --net,
-    --net-*-port, --write-json), https://github.com/flightaware/dump1090 , read 2026-12-11;
+    --net-*-port, --write-json; --lat, --lon read 2026-12-17),
+    https://github.com/flightaware/dump1090 , read 2026-12-11;
     mbuffer R20230301 ``mbuffer -h`` (-m buffer memory, -o may be given several times, -f
     overwrite, -q quiet, -v 1 errors only), T. Maier-Komor,
     https://man.archlinux.org/man/mbuffer.1.en .
@@ -94,6 +95,8 @@ def _output_options(kind: str, out: OutputConfig) -> list[str]:
         argv += ["--db-file", str(out.db_file)]
     if out.verbatim:
         argv.append("--net-verbatim")
+    if out.lat is not None and out.lon is not None:
+        argv += ["--lat", f"{out.lat:g}", "--lon", f"{out.lon:g}"]
     return argv
 
 
