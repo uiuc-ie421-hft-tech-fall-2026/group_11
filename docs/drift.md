@@ -80,6 +80,8 @@ in the JSON says when.
 - The result says that two antennas changed relative to each other, not which one.
 
 To add a method, see the top of `backend/src/adsb_trust/drift/track.py`, then set `method`.
+`method = "solve_offsets"` reports each antenna's own time and phase offset instead of drift, from
+the antennas' positions and the parked aircraft's: [`offset-solver.md`](offset-solver.md).
 
 ## Measure only
 

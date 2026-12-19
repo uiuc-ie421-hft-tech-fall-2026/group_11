@@ -34,6 +34,7 @@ class StreamConfig:
     sync_group: str = "main"  # streams that share one clock and oscillator
     offset_samples: int = 0  # skip this many samples first, to line the stream up
     test_drift: AddedDrift | None = None
+    position: tuple[float, float, float] | None = None  # antenna: lat, lon (deg), height (m)
 
 
 @dataclass(frozen=True)
@@ -57,6 +58,9 @@ class DriftSettings:
     align_tolerance_us: float = 20.0
     align_min_pairs: int = 10  # shared messages needed before another box is measured
     align_span_s: float = 120.0  # only the newest pairs are fitted, to follow a slow change
+    # method "solve_offsets": every stream needs a position
+    ground_alt_m: float = 0.0  # height of the aircraft on the ground (the airport), metres
+    offset_outlier_ns: float = 30.0  # an aircraft this far from the others in time is left out
 
 
 @dataclass(frozen=True)
@@ -102,6 +106,7 @@ def _stream(table: dict[str, Any], folder: Path) -> StreamConfig:
     t = dict(table)
     name = t.get("name", "?")
     test = t.pop("test_drift", None)
+    position = _position(t.pop("position", None), name)
     try:
         source = folder / t.pop("source")
     except KeyError as e:
@@ -113,8 +118,22 @@ def _stream(table: dict[str, Any], folder: Path) -> StreamConfig:
         raise DriftConfigError(f"stream {name}: channel and offset_samples must not be negative")
     drift = None if test is None else _build(AddedDrift, test, f"stream {name} test_drift")
     return StreamConfig(
-        made.name, source, made.channel, made.sync_group, made.offset_samples, drift
+        made.name, source, made.channel, made.sync_group, made.offset_samples, drift, position
     )
+
+
+def _position(value: Any, name: str) -> tuple[float, float, float] | None:
+    if value is None:
+        return None
+    numbers = isinstance(value, list) and all(
+        isinstance(v, int | float) and not isinstance(v, bool) for v in value
+    )
+    if not numbers or len(value) != 3:
+        raise DriftConfigError(f"stream {name}: position must be [lat, lon, height_m]")
+    lat, lon, alt = (float(v) for v in value)
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        raise DriftConfigError(f"stream {name}: position latitude or longitude out of range")
+    return lat, lon, alt
 
 
 @dataclass(frozen=True)
@@ -140,6 +159,11 @@ def load_config(path: Path) -> DriftConfig:
     settings = _build(DriftSettings, data.get("drift", {}), "[drift]")
     if settings.window_s <= 0 or settings.min_planes < 1 or settings.min_messages < 1:
         raise DriftConfigError("[drift]: window_s, min_planes and min_messages must be positive")
+    if settings.method == "solve_offsets" and any(s.position is None for s in streams):
+        missing = ", ".join(s.name for s in streams if s.position is None)
+        raise DriftConfigError(
+            f'method "solve_offsets" needs a position for every stream: {missing}'
+        )
     if settings.align not in ALIGN_METHODS:
         raise DriftConfigError(
             f"[drift]: align must be one of {', '.join(repr(a) for a in ALIGN_METHODS)}"
