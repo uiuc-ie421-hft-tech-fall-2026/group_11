@@ -129,6 +129,9 @@ def test_cli(tmp_path: Path) -> None:
     assert "site: [41.8789" in res.output and "checked on even" in res.output
     got = json.loads(out.read_text())
     assert got["all"]["baseline_m"] == pytest.approx(B, abs=0.02)
+    rx1, rx2 = got["all"]["positions"]["rx1"], got["all"]["positions"]["rx2"]
+    assert enu(tuple(rx1), *rx2) == pytest.approx(got["all"]["baseline_m"], abs=1e-3)
+    assert 'name = "rx2"  position = [' in res.output
     assert got["checked_on_even_addresses"]["within_20_deg"] > 0.9
     res = CliRunner().invoke(app, args)
     assert res.exit_code == 0 and "next best peak" in res.output and "site:" not in res.output

@@ -10,10 +10,9 @@ leads by ``360 * r.u / wavelength`` degrees. The phase of antenna 2 relative to 
 therefore ``360 * (r2 - r1).u / wavelength`` plus a fixed offset from cables and electronics.
 
 Sources:
-    WGS84 constants: NIMA TR8350.2, "Department of Defense World Geodetic System 1984", 3rd ed.,
-    2000. Geodetic to ECEF to ENU: B. Hofmann-Wellenhof, H. Lichtenegger, E. Wasle, "GNSS -
-    Global Navigation Satellite Systems", Springer, 2008; same formulas in
-    https://en.wikipedia.org/wiki/Geographic_coordinate_conversion.
+    Coordinate conversions (WGS84, geodetic to ECEF to east-north-up and back) are Jatin's
+    ``drift/geometry.py``, which cites its sources; this module only names them for the
+    geometry package and adds the phase model.
     Phase difference of a plane wave across an array: H. L. Van Trees, "Optimum Array
     Processing", Wiley, 2002, chapter 2 (array manifold vector).
 """
@@ -22,39 +21,31 @@ from __future__ import annotations
 
 import math
 
+from adsb_trust.drift.geometry import (
+    CARRIER_HZ,
+    A,
+    C,
+    from_enu,
+    to_ecef,
+    to_enu,
+)
+from adsb_trust.drift.geometry import WAVELENGTH_M as WAVELENGTH_M
+
 Vec = tuple[float, float, float]
 
-A_M = 6_378_137.0
-F = 1 / 298.257223563
-E2 = F * (2 - F)
-C_M_S = 299_792_458.0
-FREQ_HZ = 1090e6
-WAVELENGTH_M = C_M_S / FREQ_HZ
+A_M = A
+C_M_S = C
+FREQ_HZ = CARRIER_HZ
 FT = 0.3048
 
 
 def ecef(lat: float, lon: float, h_m: float) -> Vec:
-    p, lam = math.radians(lat), math.radians(lon)
-    n = A_M / math.sqrt(1 - E2 * math.sin(p) ** 2)
-    return (
-        (n + h_m) * math.cos(p) * math.cos(lam),
-        (n + h_m) * math.cos(p) * math.sin(lam),
-        (n * (1 - E2) + h_m) * math.sin(p),
-    )
+    return to_ecef(lat, lon, h_m)
 
 
 def enu(site: Vec, lat: float, lon: float, h_m: float) -> Vec:
     """East, north, up in metres from ``site`` (lat, lon, height in m) to the point."""
-    x0, y0, z0 = ecef(*site)
-    x, y, z = ecef(lat, lon, h_m)
-    dx, dy, dz = x - x0, y - y0, z - z0
-    p, lam = math.radians(site[0]), math.radians(site[1])
-    sp, cp, sl, cl = math.sin(p), math.cos(p), math.sin(lam), math.cos(lam)
-    return (
-        -sl * dx + cl * dy,
-        -sp * cl * dx - sp * sl * dy + cp * dz,
-        cp * cl * dx + cp * sl * dy + sp * dz,
-    )
+    return to_enu((lat, lon, h_m), site)
 
 
 def unit(v: Vec) -> Vec:
@@ -77,13 +68,5 @@ def phase_deg(baseline_m: Vec, direction: Vec, offset_deg: float = 0.0) -> float
 
 
 def moved(site: Vec, east_m: float, north_m: float) -> Vec:
-    """``site`` moved by a few kilometres at most (meridian and prime-vertical radii)."""
-    p = math.radians(site[0])
-    s2 = 1 - E2 * math.sin(p) ** 2
-    m = A_M * (1 - E2) / s2**1.5
-    n = A_M / math.sqrt(s2)
-    return (
-        site[0] + math.degrees(north_m / m),
-        site[1] + math.degrees(east_m / (n * math.cos(p))),
-        site[2],
-    )
+    """The point ``east_m`` and ``north_m`` from ``site`` in its east-north-up frame."""
+    return from_enu((east_m, north_m, 0.0), site)

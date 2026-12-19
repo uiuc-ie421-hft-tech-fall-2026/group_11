@@ -93,6 +93,7 @@ def fit_command(
         str, typer.Option(help="LAT,LON[,HEIGHT_M] of the reference antenna, or a guess")
     ],
     stream: str = "rx2",
+    reference: Annotated[str, typer.Option(help="Name of the reference stream")] = "rx1",
     min_coherence: float = 0.8,
     fit_site: Annotated[bool, typer.Option(help="Also fit the site (east and north)")] = False,
     ground: Annotated[bool, typer.Option(help="Use aircraft on the ground too")] = False,
@@ -107,6 +108,7 @@ def fit_command(
 
     import numpy as np
 
+    from adsb_trust.drift.geometry import from_enu
     from adsb_trust.geometry.fit import Fit, fit, residuals, samples
     from adsb_trust.geometry.frame import moved
 
@@ -136,7 +138,14 @@ def fit_command(
 
     def describe(f: Fit) -> dict[str, object]:
         lat, lon, _ = moved(where, *f.site_shift_m)
+        ref = (lat, lon, where[2])
+        other = from_enu(f.baseline_m, ref)
         return {
+            "positions": {
+                # 9 decimals is 0.1 mm: the offset solver needs positions to about 1 cm
+                reference: [round(ref[0], 9), round(ref[1], 9), round(ref[2], 4)],
+                stream: [round(other[0], 9), round(other[1], 9), round(other[2], 4)],
+            },
             "baseline_m": [round(x, 4) for x in f.baseline_m],
             "stderr_m": [round(x, 4) for x in f.stderr_m],
             "length_m": round(f.length_m, 4),
@@ -183,6 +192,11 @@ def fit_command(
         typer.echo(
             f"site: {a['site']} (moved {a['site_shift_m']} m east/north, +/- {a['stderr_site_m']})"
         )
+    pos = a["positions"]
+    assert isinstance(pos, dict)
+    typer.echo("for drift.toml (offset solver, docs/offset-solver.md):")
+    for name, p in pos.items():
+        typer.echo(f'  [[stream]] name = "{name}"  position = [{p[0]:.9f}, {p[1]:.9f}, {p[2]:.4f}]')
     typer.echo(
         f"fitted on odd addresses, checked on even: R {held['r']}, {held['within_20_deg']:.0%} "
         f"within 20 deg, median {held['median_abs_deg']} deg ({held['messages']} messages)"

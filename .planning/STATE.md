@@ -16,7 +16,7 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-11)
 
 **Core value:** Raw radio samples from a file or a live SDR become aircraft on the 3D globe in real time, and the same decoded messages land in a normalized database that can run 24/7 across several antennas and receivers.
-**Current focus:** Phase 16 (antenna geometry), plans 16-01 (every message measured with its aircraft's position) and 16-02 (antennas fitted: site about 600 m west of Willis Tower, not O'Hare; baseline 3.83 m) done. Plan 17-01 done (direction and strength checks; at 1% false alarms per check, 51-82% of fake aircraft caught within 120 s). 16-03 deferred until a second receiver exists. Phases 16-18 planned 2026-12-19 (geometry, signal direction, spoofing detector). Phase 15 done on feat/position-prediction. Phase 6 soak test still to rerun before its PR; then PRs for Phases 6, 11-12 and 15.
+**Current focus:** Phase 16 (antenna geometry), plans 16-01 (every message measured with its aircraft's position) and 16-02 (antennas fitted: site about 600 m west of Willis Tower, not O'Hare; baseline 3.83 m) done. Plan 17-01 done (direction and strength checks; at 1% false alarms per check, 51-82% of fake aircraft caught within 120 s). 16-03 done by Jatin's clock sync (sim-clocks, merged into feat/antenna-geometry 2026-12-19; his drift/geometry.py conversions now also used by geometry/frame.py). Phases 16-18 planned 2026-12-19 (geometry, signal direction, spoofing detector). Phase 15 done on feat/position-prediction. Phase 6 soak test still to rerun before its PR; then PRs for Phases 6, 11-12 and 15.
 
 ## Current Position
 

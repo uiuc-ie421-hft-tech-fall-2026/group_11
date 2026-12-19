@@ -222,7 +222,8 @@ antennas, using aircraft as the reference (Professor Lariviere, 2026-12-16).
 **Depends on**: Phase 9 (phase, gain, time per message), Phase 5 (database)
 **Requirements**: GEO-01, GEO-02, GEO-03
 **Plans**: 16-01 measure every message (complete, 2026-12-19), 16-02 fit the antenna geometry (complete, 2026-12-19),
-16-03 clock sync across receivers
+16-03 clock sync across receivers (done by Jatin Hyanki on `sim-clocks`, merged 2026-12-19:
+`drift/align.py`, docs/clock-sync.md; simulator only until a second receiver exists)
 
 ### Phase 17: Signal Direction Check
 **Goal**: For every aircraft, say whether its signals arrive from the direction it claims to be
@@ -258,7 +259,7 @@ detector is right.
 | 11. Database API | 1/1 | Complete | 2026-12-17 |
 | 12. Trails and Click Panel | 1/1 | Complete | 2026-12-17 |
 | 15. Position Prediction | 4/4 | Complete | 2026-12-18 |
-| 16. Antenna Geometry and Self-Calibration | 2/3 | In progress | - |
+| 16. Antenna Geometry and Self-Calibration | 3/3 | Complete | 2026-12-19 |
 | 17. Signal Direction Check | 1/2 | In progress | - |
 | 18. Spoofing Detector and Live Demo | 0/3 | Planned | - |
 

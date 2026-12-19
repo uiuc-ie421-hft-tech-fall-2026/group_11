@@ -95,6 +95,19 @@ How it works (details in `backend/src/adsb_trust/geometry/fit.py`):
 On the simulator, the fit finds the antenna to within a millimetre and the offset to 0.1 deg; with
 only 8 aircraft an alias peak fits almost as well (R 0.98 against 1.00), with 20 to 30 it does not.
 
+## With Jatin's offset solver
+
+`adsbt geometry fit` prints the fitted antenna positions in the form `drift.toml` needs for the
+offset solver (`method = "solve_offsets"`, [offset-solver.md](offset-solver.md)). On our
+recording, with those positions and `ground_alt_m = 200`, the solver settles on a cable phase of
+-133 deg for rx2 (steady to about 1 deg; 3 to 5 parked aircraft used, the rest left out as
+reflections). Our fit says 273 deg (-87 deg). The gap is the direction-dependent phase found in
+Phase 17 (`docs/signal.md`): with that correction, our model gives -162 deg towards O'Hare and
+-96 deg towards Midway, and the solver's single offset over a mix of parked aircraft at both lies
+between them. A single cable offset does not describe these antennas; the offset depends on
+direction. (The correction was learned from airborne aircraft, so at ground level it is an
+extrapolation.)
+
 ## What one pair of antennas can tell
 
 rx1 and rx2 are 3.83 m, about 14 wavelengths, apart, so the phase turns through about 28 full
