@@ -221,7 +221,7 @@ receivers) each receiver's clock offset.
 antennas, using aircraft as the reference (Professor Lariviere, 2026-12-16).
 **Depends on**: Phase 9 (phase, gain, time per message), Phase 5 (database)
 **Requirements**: GEO-01, GEO-02, GEO-03
-**Plans**: 16-01 measure every message (complete, 2026-12-19), 16-02 fit the antenna geometry,
+**Plans**: 16-01 measure every message (complete, 2026-12-19), 16-02 fit the antenna geometry (complete, 2026-12-19),
 16-03 clock sync across receivers
 
 ### Phase 17: Signal Direction Check
@@ -257,7 +257,7 @@ detector is right.
 | 11. Database API | 1/1 | Complete | 2026-12-17 |
 | 12. Trails and Click Panel | 1/1 | Complete | 2026-12-17 |
 | 15. Position Prediction | 4/4 | Complete | 2026-12-18 |
-| 16. Antenna Geometry and Self-Calibration | 1/3 | In progress | - |
+| 16. Antenna Geometry and Self-Calibration | 2/3 | In progress | - |
 | 17. Signal Direction Check | 0/2 | Planned | - |
 | 18. Spoofing Detector and Live Demo | 0/3 | Planned | - |
 

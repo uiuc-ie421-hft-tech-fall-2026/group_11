@@ -74,3 +74,16 @@ def wrap_deg(x: float) -> float:
 def phase_deg(baseline_m: Vec, direction: Vec, offset_deg: float = 0.0) -> float:
     """Expected phase of the second antenna relative to the first, wrapped to [-180, 180)."""
     return wrap_deg(360.0 * dot(baseline_m, direction) / WAVELENGTH_M + offset_deg)
+
+
+def moved(site: Vec, east_m: float, north_m: float) -> Vec:
+    """``site`` moved by a few kilometres at most (meridian and prime-vertical radii)."""
+    p = math.radians(site[0])
+    s2 = 1 - E2 * math.sin(p) ** 2
+    m = A_M * (1 - E2) / s2**1.5
+    n = A_M / math.sqrt(s2)
+    return (
+        site[0] + math.degrees(north_m / m),
+        site[1] + math.degrees(east_m / (n * math.cos(p))),
+        site[2],
+    )

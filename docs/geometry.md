@@ -47,10 +47,57 @@ measured phase can be checked against the plane-wave model:
 with `b` the vector from rx1 to rx2, `u` the direction to the aircraft and a wavelength of 0.275 m
 at 1090 MHz. On the simulator the measured phase follows this to 0.4 degrees (standard deviation).
 
+## Fit where the antennas are (plan 16-02)
+
+```bash
+uv run --project backend adsbt geometry fit data/geometry/measured.jsonl \
+    --site 41.8789,-87.6359,180 --fit-site --out data/geometry/fit.json
+```
+
+Finds the vector from the reference antenna to the other one (east, north, up) and the fixed phase
+offset of its cables, from airborne aircraft with coherence 0.8 or more. `--site` is the reference
+antenna's position, or a guess at it; with `--fit-site` the fit moves it too (east and north). It
+then fits again on aircraft with odd addresses only and checks on the even ones it did not see.
+
+How it works (details in `backend/src/adsb_trust/geometry/fit.py`):
+
+- The cost is `sum of w * (1 - cos(residual))`: weighted least squares for small errors, but one
+  bad message (a reflection, a wrong position) can only add so much. `w` comes from the coherence.
+- `R`, from 0 to 1, says how well the messages agree with the answer; 1 is perfect.
+- The cost has a peak about every wavelength, so a grid over places within `--radius-m` (5 m)
+  finds the candidates, and each is refined. If a clearly different candidate fits nearly as well
+  (`next best peak` close to `R`), the data cannot tell them apart: more aircraft in more
+  directions, or a third antenna, would.
+
+### On our recording
+
+| Assumed site | R | rx2 from rx1 | Held-out aircraft: within 20 deg | Median error |
+|---|---|---|---|---|
+| O'Hare (the config's point) | 0.12 | no fit (0.1 m) | 14% | 78 deg |
+| Willis Tower | 0.67 | 3.85 m | 26% | 43 deg |
+| Fitted: 41.88096, -87.64297 | **0.82** | **3.83 m** at bearing 149 deg, 7 cm lower | **42%** | **25 deg** |
+
+- The antennas are downtown, about 600 m west of Willis Tower, not at O'Hare. The fitted site
+  agrees to about 50 m between the two halves of the recording, between odd and even aircraft,
+  and whatever the start (up to 2 km away). Statistical error is a few metres; the assumed
+  height (180 m or 20 m) moves it by about 30 m. **Please confirm with the professor.**
+- rx2 is 3.83 m from rx1 (12.6 ft; "about 10 ft" was the description), towards the south-east,
+  at the same height to within 7 cm.
+- The cable offset is 273 deg. Fitted minute by minute with the antennas held fixed, it scatters
+  by about 8 deg with no trend and no step, in line with the drift detector (`report.md`). Fitting
+  the antennas again on a part of the recording moves the offset more (up to 33 deg between the
+  halves), because it trades off against small changes in the baseline: compare offsets only with
+  the antennas held fixed.
+- Remaining error (median 25 deg) is likely from interpolated positions, barometric instead of
+  true heights, and reflections.
+
+On the simulator, the fit finds the antenna to within a millimetre and the offset to 0.1 deg; with
+only 8 aircraft an alias peak fits almost as well (R 0.98 against 1.00), with 20 to 30 it does not.
+
 ## What one pair of antennas can tell
 
-rx1 and rx2 are about 11 wavelengths apart, so the phase turns through about 22 full circles from
-one end of the baseline to the other. One phase reading fits many directions, so a pair cannot
+rx1 and rx2 are 3.83 m, about 14 wavelengths, apart, so the phase turns through about 28 full
+circles from one end of the baseline to the other. One phase reading fits many directions, so a pair cannot
 draw a single bearing line. It can check a claimed position: that position predicts one reading,
 and a transmitter somewhere else rarely keeps matching as its fake aircraft moves. A third antenna,
 off the line or higher up, removes most of the ambiguity. Details and open questions:

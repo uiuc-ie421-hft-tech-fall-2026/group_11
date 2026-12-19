@@ -72,3 +72,118 @@ def measure_command(
         f"coherence >= {GOOD_COHERENCE}",
         err=True,
     )
+
+
+def _site(text: str) -> tuple[float, float, float]:
+    try:
+        parts = [float(x) for x in text.split(",")]
+    except ValueError as exc:
+        raise typer.BadParameter(f"not LAT,LON[,HEIGHT_M]: {text}") from exc
+    if len(parts) not in (2, 3) or not (-90 <= parts[0] <= 90 and -180 <= parts[1] <= 180):
+        raise typer.BadParameter(f"not LAT,LON[,HEIGHT_M]: {text}")
+    return (parts[0], parts[1], parts[2] if len(parts) == 3 else 0.0)
+
+
+@app.command("fit")
+def fit_command(
+    measured: Annotated[
+        Path, typer.Argument(exists=True, dir_okay=False, help="geometry measure output")
+    ],
+    site: Annotated[
+        str, typer.Option(help="LAT,LON[,HEIGHT_M] of the reference antenna, or a guess")
+    ],
+    stream: str = "rx2",
+    min_coherence: float = 0.8,
+    fit_site: Annotated[bool, typer.Option(help="Also fit the site (east and north)")] = False,
+    ground: Annotated[bool, typer.Option(help="Use aircraft on the ground too")] = False,
+    radius_m: Annotated[float, typer.Option(help="Search the second antenna this far out")] = 5.0,
+    out: Annotated[Path | None, typer.Option(help="Write the result as JSON")] = None,
+) -> None:
+    """Fit where the second antenna is (and its cable offset) from aircraft directions.
+
+    Also fits on aircraft with odd addresses only and checks on the even ones it did not see.
+    """
+    import json
+
+    import numpy as np
+
+    from adsb_trust.geometry.fit import Fit, fit, residuals, samples
+    from adsb_trust.geometry.frame import moved
+
+    where = _site(site)
+    with measured.open(encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f]
+    s = samples(rows, where, stream, min_coherence, ground)
+    try:
+        whole = fit(s, radius_m=radius_m, site=fit_site)
+        odd = np.array([int(a, 16) % 2 == 1 for a in s.icao], dtype=bool)
+        train, test = s.take(odd), s.take(~odd)
+        half = fit(train, radius_m=radius_m, site=fit_site)
+    except ValueError as e:
+        typer.echo(f"error: {e}", err=True)
+        raise typer.Exit(2) from e
+
+    def check(f: Fit) -> dict[str, float]:
+        signed = residuals(test, f.baseline_m, f.offset_deg, f.site_shift_m)
+        res = np.degrees(np.abs(signed))
+        z = test.w * np.exp(1j * signed)
+        return {
+            "r": round(float(abs(z.sum()) / test.w.sum()), 4),
+            "within_20_deg": round(float(np.mean(res < 20)), 4),
+            "median_abs_deg": round(float(np.median(res)), 2),
+            "messages": len(test),
+        }
+
+    def describe(f: Fit) -> dict[str, object]:
+        lat, lon, _ = moved(where, *f.site_shift_m)
+        return {
+            "baseline_m": [round(x, 4) for x in f.baseline_m],
+            "stderr_m": [round(x, 4) for x in f.stderr_m],
+            "length_m": round(f.length_m, 4),
+            "bearing_deg": round(f.bearing_deg, 1),
+            "offset_deg": round(f.offset_deg, 1),
+            "stderr_offset_deg": round(f.stderr_offset_deg, 2),
+            "r": round(f.r, 4),
+            **(
+                {}
+                if f.runner_up_r is None or f.runner_up_m is None
+                else {
+                    "runner_up_r": round(f.runner_up_r, 4),
+                    "runner_up_m": [round(x, 3) for x in f.runner_up_m],
+                }
+            ),
+            "site_shift_m": [round(x, 1) for x in f.site_shift_m],
+            "stderr_site_m": [round(x, 1) for x in f.stderr_site_m],
+            "site": [round(lat, 6), round(lon, 6)],
+            "messages": f.samples,
+        }
+
+    a, held = describe(whole), check(half)
+    result = {
+        "stream": stream,
+        "assumed_site": list(where),
+        "fit_site": fit_site,
+        "all": a,
+        "odd_addresses": describe(half),
+        "checked_on_even_addresses": held,
+    }
+    other = (
+        f"next best peak {a['runner_up_r']}"
+        if "runner_up_r" in a
+        else "every start ended at this answer"
+    )
+    if out is not None:
+        out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    typer.echo(
+        f"{stream} relative to the reference: {a['baseline_m']} m east/north/up "
+        f"(+/- {a['stderr_m']}), {a['length_m']} m at bearing {a['bearing_deg']} deg, cable offset "
+        f"{a['offset_deg']} deg; fit R {a['r']} ({other}) from {a['messages']} messages"
+    )
+    if fit_site:
+        typer.echo(
+            f"site: {a['site']} (moved {a['site_shift_m']} m east/north, +/- {a['stderr_site_m']})"
+        )
+    typer.echo(
+        f"fitted on odd addresses, checked on even: R {held['r']}, {held['within_20_deg']:.0%} "
+        f"within 20 deg, median {held['median_abs_deg']} deg ({held['messages']} messages)"
+    )
