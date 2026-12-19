@@ -10,21 +10,28 @@
 // - Panel: one click on an aircraft (or its cone or trail) opens #aircraftPanel with
 //   /api/aircraft/{hex} and an altitude chart from /api/track/{hex}. Group 5's double click
 //   (follow the aircraft) is unchanged.
+// - Prediction (Phase 15, 2026-12-18): while the panel is open, /api/predict/{hex} draws a dashed
+//   line along where the aircraft is predicted to fly in the next 2 minutes, with points at +30,
+//   +60 and +120 s, and the panel shows those positions, the typical error and the autopilot's
+//   selected altitude and heading. Group 5's collision cones still use straight lines.
 // Text from the database came over the air, so it is shown with textContent, never as HTML.
 //
-// Sources: CesiumJS 1.129 Entity polyline, Cartesian3.fromDegreesArrayHeights,
-// ScreenSpaceEventHandler LEFT_CLICK (https://cesium.com/learn/cesiumjs/ref-doc/), read 2026-12-17.
+// Sources: CesiumJS 1.129 Entity polyline, PolylineDashMaterialProperty, point and label
+// graphics, Cartesian3.fromDegreesArrayHeights, ScreenSpaceEventHandler LEFT_CLICK
+// (https://cesium.com/learn/cesiumjs/ref-doc/), read 2026-12-17 and 2026-12-18.
 
 const TRAIL_EVERY_MS = 5000;
 const TRAIL_STEP_S = 5;
 const MAX_GAP_S = 60;        // no point for this long: start a new trail
 const MAX_SPEED_KT = 1200;   // faster than any airliner: a jump, not a flight
 const FT_TO_M = 0.3048;
+const PREDICT_MARKS = [30, 60, 120]; // seconds ahead marked on the predicted path
 
 const historyState = {
   trails: new Map(),       // hex -> polyline entity
   selected: null,          // hex of the aircraft in the panel
   loading: null,           // hex whose panel request is on its way
+  prediction: [],          // entities of the selected aircraft's predicted path
   minutes: 5,
   show: true,
 };
@@ -65,6 +72,46 @@ function trailDegreesHeights(points) {
     if (h !== null) out.push(p.lon, p.lat, h);
   }
   return out;
+}
+
+// [lon, lat, height, ...] of the predicted path, from the newest position. A point without an
+// altitude keeps the height of the one before it (on the ground: 0).
+function predictionDegreesHeights(pred) {
+  const out = [];
+  if (!pred || !pred.from || !(pred.points || []).length) return out;
+  let h = altitudeM(pred.from);
+  if (h === null) h = 0;
+  out.push(pred.from.lon, pred.from.lat, h);
+  for (const p of pred.points) {
+    const ph = pred.from.ground ? 0 : altitudeM(p);
+    if (ph !== null) h = ph;
+    out.push(p.lon, p.lat, h);
+  }
+  return out;
+}
+
+// Rows of the panel's "Prediction" section.
+function predictionRows(pred) {
+  if (!pred) return [];
+  const rows = [];
+  if (!(pred.points || []).length) {
+    if (pred.reason) rows.push(['Prediction', `none: ${pred.reason}`]);
+  }
+  for (const p of pred.points || []) {
+    if (p.h !== 60 && p.h !== 120) continue;
+    const alt = typeof p.alt_ft === 'number' ? ` · ${p.alt_ft.toLocaleString('en-US')} ft` : '';
+    const err = typeof p.typical_error_m === 'number'
+      ? ` (typically ±${Math.round(p.typical_error_m)} m)` : '';
+    rows.push([`In ${p.h} s`, `${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}${alt}${err}`]);
+  }
+  const ap = pred.autopilot || {};
+  if (typeof ap.selected_alt_ft === 'number') {
+    rows.push(['Autopilot altitude', `${ap.selected_alt_ft.toLocaleString('en-US')} ft`]);
+  }
+  if (typeof ap.selected_heading_deg === 'number') {
+    rows.push(['Autopilot heading', `${Math.round(ap.selected_heading_deg)}°`]);
+  }
+  return rows;
 }
 
 function utcTime(t) {
@@ -172,14 +219,20 @@ function altitudeChart(points) {
   return wrap;
 }
 
-function renderPanel(detail, track) {
+function renderPanel(detail, track, prediction) {
   const body = document.getElementById('aircraftPanelBody');
   const title = document.getElementById('aircraftPanelTitle');
   if (!body || !title) return;
   const callsign = (detail.callsigns || [])[0];
   title.textContent = (callsign && callsign.callsign) || detail.icao.toUpperCase();
   body.replaceChildren();
-  for (const [name, list] of panelSections(detail)) {
+  const sections = panelSections(detail);
+  const predicted = predictionRows(prediction);
+  if (predicted.length) {
+    const at = Math.max(1, sections.findIndex(([name]) => name === 'Latest') + 1);
+    sections.splice(at, 0, ['Prediction (method: intent)', predicted]);
+  }
+  for (const [name, list] of sections) {
     body.appendChild(hEl('h4', name, 'margin:10px 0 4px; color:#ffcc00'));
     const table = hEl('table', undefined, 'width:100%; border-collapse:collapse');
     for (const [label, value] of list) {
@@ -211,11 +264,16 @@ async function refreshPanel() {
   if (!hex || historyState.loading === hex) return; // the last answer has not come yet
   historyState.loading = hex;
   try {
-    const [detail, track] = await Promise.all([
+    const [detail, track, prediction] = await Promise.all([
       fetchJson(`/api/aircraft/${hex}`),
       fetchJson(`/api/track/${hex}?minutes=30&step=10`),
+      // the panel works without a prediction (an older API, or none in the last minute)
+      fetchJson(`/api/predict/${hex}?horizon=120&step=5`).catch(() => null),
     ]);
-    if (historyState.selected === hex) renderPanel(detail, track);
+    if (historyState.selected === hex) {
+      renderPanel(detail, track, prediction);
+      drawPrediction(hex, prediction);
+    }
   } catch (err) {
     if (historyState.selected === hex) showPanelMessage(`No history: ${err.message}`);
   } finally {
@@ -224,6 +282,7 @@ async function refreshPanel() {
 }
 
 function openPanel(hex) {
+  if (historyState.selected !== hex) clearPrediction();
   historyState.selected = hex;
   const panel = document.getElementById('aircraftPanel');
   if (!panel) return;
@@ -236,6 +295,7 @@ function openPanel(hex) {
 
 function closePanel() {
   historyState.selected = null;
+  clearPrediction();
   const panel = document.getElementById('aircraftPanel');
   if (panel) panel.style.display = 'none';
   styleTrails();
@@ -307,12 +367,51 @@ async function pollTrails() {
   refreshPanel();
 }
 
+// --- predicted path -------------------------------------------------------------------------
+
+function clearPrediction() {
+  for (const ent of historyState.prediction) viewer.entities.remove(ent);
+  historyState.prediction = [];
+  viewer.scene.requestRender();
+}
+
+function drawPrediction(hex, pred) {
+  clearPrediction();
+  const coords = predictionDegreesHeights(pred);
+  if (coords.length < 6) return;
+  historyState.prediction.push(viewer.entities.add({
+    id: `${hex}_predict`,
+    polyline: {
+      positions: Cesium.Cartesian3.fromDegreesArrayHeights(coords),
+      width: 3,
+      material: new Cesium.PolylineDashMaterialProperty({
+        color: Cesium.Color.ORANGE, dashLength: 16,
+      }),
+    },
+  }));
+  // marks at +30, +60, +120 s: coords holds the start, then one point per pred.points entry
+  pred.points.forEach((p, i) => {
+    if (!PREDICT_MARKS.includes(p.h)) return;
+    const [lon, lat, h] = coords.slice(3 * (i + 1), 3 * (i + 2));
+    historyState.prediction.push(viewer.entities.add({
+      id: `${hex}_predict_${p.h}`,
+      position: Cesium.Cartesian3.fromDegrees(lon, lat, h),
+      point: { pixelSize: 7, color: Cesium.Color.ORANGE },
+      label: {
+        text: `+${p.h} s`, font: '12px sans-serif', fillColor: Cesium.Color.ORANGE,
+        pixelOffset: new Cesium.Cartesian2(0, -14),
+      },
+    }));
+  });
+  viewer.scene.requestRender();
+}
+
 // --- wiring ---------------------------------------------------------------------------------
 
 function hexFromPick(picked) {
   const id = picked && picked.id && picked.id.id;
   if (typeof id !== 'string') return null;
-  const hex = id.replace(/_(cone|trail)$/, '');
+  const hex = id.replace(/_(cone|trail|predict(_\d+)?)$/, '');
   return aircraftEntities.has(hex) ? hex : null;
 }
 
@@ -334,7 +433,10 @@ function startHistory() {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { lastSegment, trailDegreesHeights, panelSections, distanceNM };
+  module.exports = {
+    lastSegment, trailDegreesHeights, panelSections, distanceNM,
+    predictionDegreesHeights, predictionRows,
+  };
 } else {
   startHistory();
 }

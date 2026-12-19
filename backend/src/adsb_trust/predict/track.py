@@ -57,12 +57,14 @@ class Vel:
 
 @dataclass(frozen=True, slots=True)
 class Target:
-    """A target state message: the autopilot's selected altitude, already converted to the
-    pressure altitude ADS-B reports (see ``level_ft``), and selected heading."""
+    """A target state message: the autopilot's selected altitude converted to the pressure
+    altitude ADS-B reports (``alt_ft``, see ``level_ft``) and as set (``selected_ft``, rounded to
+    100 ft, for display), and the selected heading."""
 
     t: float
     alt_ft: float | None = None
     heading_deg: float | None = None
+    selected_ft: float | None = None
 
 
 STANDARD_HPA = 1013.25

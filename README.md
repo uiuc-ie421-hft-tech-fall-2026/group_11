@@ -37,7 +37,7 @@ The project started as a spoofing-detection test suite. That work is parked, int
 | 6. Live database writer, 24/7 | Database writes in parallel with the globe; reconnects, many receivers, hourly partitions, health | Works; long-run test and status page to do |
 | 11. Database API | Read-only API for the globe: trails, aircraft details, tracks, health ([docs/api.md](docs/api.md)) | Done |
 | 12. Trails and click panel | Trails behind every aircraft; one click shows its history from the database | Done |
-| 15. Position prediction | Score predictors on stored tracks; dead reckoning, turns, Kalman ([docs/prediction.md](docs/prediction.md)) | Scorer, methods and autopilot intent done; globe to do |
+| 15. Position prediction | Score predictors on stored tracks; dead reckoning, turns, Kalman ([docs/prediction.md](docs/prediction.md)) | Done (predicted path of the clicked aircraft on the globe) |
 
 Plan: [`.planning/ROADMAP.md`](.planning/ROADMAP.md),
 [`.planning/REQUIREMENTS.md`](.planning/REQUIREMENTS.md),

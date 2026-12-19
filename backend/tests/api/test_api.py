@@ -181,6 +181,34 @@ def test_track_has_speed_from_the_nearest_velocity(client: TestClient) -> None:
     assert "gs_kt" not in client.get("/api/track/de0002").json()["points"][0]
 
 
+def test_predicted_path(client: TestClient) -> None:
+    body = client.get("/api/predict/DE0001").json()
+    assert body["method"] == "intent" and body["icao"] == "de0001"
+    pts = body["points"]
+    assert [p["h"] for p in pts] == list(range(5, 121, 5))
+    start = body["from"]
+    assert start["lon"] == pytest.approx(-87.9 + 0.299, abs=1e-6)
+    assert "ground" not in start  # not sent by the test flight: left out
+    # flying east at about 550 kt and speeding up: further east every step, same latitude
+    lons = [p["lon"] for p in pts]
+    assert all(b > a for a, b in zip([start["lon"], *lons], lons, strict=False))
+    assert all(p["lat"] == pytest.approx(41.98, abs=1e-4) for p in pts)
+    by_h = {p["h"]: p for p in pts}
+    assert by_h[60]["typical_error_m"] == 103.0 and "typical_error_m" not in by_h[5]
+    assert by_h[60]["alt_ft"] == pytest.approx(start["alt_ft"] + 600, abs=15)  # 600 ft/min
+    assert "autopilot" not in body  # the test flight sends no target states
+
+    short = client.get("/api/predict/de0001", params={"horizon": 30, "step": 20}).json()
+    assert [p["h"] for p in short["points"]] == [10, 20, 30]
+
+    stale = client.get("/api/predict/de0001", params={"until": T0 + 299 + 30}).json()
+    assert stale["points"] == [] and "no position in the last 5 s" in stale["reason"]
+    assert client.get("/api/predict/de0001", params={"until": T0 - 600}).status_code == 404
+    assert client.get("/api/predict/de0009").status_code == 404
+    assert client.get("/api/predict/xyz").status_code == 422
+    assert client.get("/api/predict/de0001", params={"horizon": 5}).status_code == 422
+
+
 def test_health_and_empty_database(dsn: str) -> None:
     c = TestClient(create_app(dsn))
     assert c.get("/api/health").json() == {"writers": []}

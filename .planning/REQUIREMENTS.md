@@ -72,7 +72,7 @@
 - [x] **PRED-01**: Predictions are scored against stored tracks at fixed horizons with no access to later messages, per flight phase, along and across the track, and identically on every run
 - [x] **PRED-02**: Methods that handle turns and noise are compared with dead reckoning on real data, with the uncertainty a method states checked against what happened
 - [x] **PRED-03**: The selected altitude and heading broadcast by the autopilot are used to predict level-offs and the end of turns
-- [ ] **PRED-04**: The globe shows the predicted path of the clicked aircraft from the API
+- [x] **PRED-04**: The globe shows the predicted path of the clicked aircraft from the API
 
 ### Calibration Drift (professor's suggestion 2026-12-15, goal set by Matthew 2026-12-16)
 
@@ -159,7 +159,7 @@
 | PRED-01 | Phase 15 | Complete |
 | PRED-02 | Phase 15 | Complete |
 | PRED-03 | Phase 15 | Complete |
-| PRED-04 | Phase 15 | Pending |
+| PRED-04 | Phase 15 | Complete |
 
 **Coverage:**
 - v1 requirements: 37 total

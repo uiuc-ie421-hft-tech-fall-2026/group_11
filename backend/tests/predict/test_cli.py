@@ -114,7 +114,7 @@ def test_positions_and_velocities_stay_apart(dsn: str) -> None:
     with psycopg.connect(dsn) as conn:
         rows = list(
             conn.execute(
-                data._TARGETS_SQL,
+                data._TARGETS_SQL.format(only=""),
                 {
                     "since": datetime.fromtimestamp(T0, UTC),
                     "until": datetime.fromtimestamp(T0 + 60, UTC),
@@ -168,5 +168,6 @@ def test_target_from_the_raw_message() -> None:
     assert target(T0, 16992, None, None).alt_ft == 17_000  # no raw message: no correction
     assert target(T0, 0, None, raw).alt_ft is None  # 0: no selected altitude sent
     assert target(T0, None, 10.0, raw).alt_ft is None
+    assert target(T0, 5000, 0.0, raw).heading_deg is None  # 0: "not set" (see data.target)
     position = bytes.fromhex("8D40621D58C382D690C8AC2863A7")  # no altimeter setting in it
     assert target(T0, 5000, None, position).alt_ft == 5000

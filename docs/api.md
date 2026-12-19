@@ -25,6 +25,7 @@ data. Every query is bounded in time, so PostgreSQL reads only the hourly partit
 | `GET /api/trails?minutes=5&step=5&until=` | `trails`: per aircraft, positions `{t, lat, lon, alt_ft, ground}` oldest first, the newest one per `step` seconds |
 | `GET /api/aircraft/{icao}?hours=24&until=` | registration, type, model, operator, year; callsigns; `latest` position, velocity, identification, integrity; `antennas` (receptions and mean signal per antenna); `messages` in the window. 404 if never heard |
 | `GET /api/track/{icao}?minutes=60&step=0&until=` | `points`: positions with `gs_kt`, `track_deg`, `vrate_fpm` from the same aircraft's nearest velocity message (within 5 s) |
+| `GET /api/predict/{icao}?horizon=120&step=5&until=` | where the aircraft is predicted to be every `step` s up to `horizon` s (method `intent`, [docs/prediction.md](prediction.md)): `from` (newest position), `points` (`h`, `t`, `lat`, `lon`, `alt_ft`, and `typical_error_m` at 10, 30, 60, 120 s), `autopilot` (selected altitude as set, selected heading). No `points` and a `reason` when the newest position is over 5 s old or there is no speed from the last 10 s; 404 without positions in the last minute |
 | `GET /api/health` | the live writers, as `adsbt db health --json` |
 
 `icao` is 6 hexadecimal digits (422 otherwise). A database that cannot be reached, or one without

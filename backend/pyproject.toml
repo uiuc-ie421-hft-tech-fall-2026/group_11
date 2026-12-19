@@ -88,6 +88,7 @@ source_modules = [
     "adsb_trust.predict.track",
     "adsb_trust.predict.methods",
     "adsb_trust.predict.evaluate",
+    "adsb_trust.predict.forecast",
 ]
 forbidden_modules = ["adsb_trust.db", "adsb_trust.api", "adsb_trust.cli"]
 

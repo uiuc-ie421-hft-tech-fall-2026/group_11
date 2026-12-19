@@ -55,7 +55,8 @@ heading. `intent` uses them like this:
   steps (11,008 for 11,000) and are rounded to 100 ft.
 - **Heading.** A turn that is already going on stops at the selected heading, if that lies ahead
   in the direction of the turn. A selected heading alone never starts a turn: these aircraft do not
-  send whether the autopilot is following it or the flight plan.
+  send whether the autopilot is following it or the flight plan. A selected heading of exactly 0
+  is ignored: several aircraft send 0 for "not set" while flying east, south or west.
 - **Speed.** The ground speed follows its trend over the last 20 s, fading out over 10 s.
 
 Where it goes wrong (seen on the real data, left as is): departures are often cleared higher
@@ -71,8 +72,8 @@ aircraft, 12,256 cases. Median / 95th percentile of the horizontal error in metr
 | Ahead | last_position | dead_reckoning | turn_rate | turn_decay | intent | kalman |
 |------:|---:|---:|---:|---:|---:|---:|
 | 10 s | 1749 / 2907 | 9 / 69 | 9 / 68 | 9 / 67 | **8 / 63** | 10 / 97 |
-| 30 s | 5102 / 8419 | 38 / 485 | 46 / 550 | 39 / 417 | **34 / 393** | 41 / 498 |
-| 60 s | 10210 / 16758 | 118 / 1542 | 148 / 1962 | 118 / 1425 | **103 / 1368** | 125 / 1591 |
+| 30 s | 5102 / 8419 | 38 / 485 | 46 / 550 | 39 / 417 | **34 / 397** | 41 / 498 |
+| 60 s | 10210 / 16758 | 118 / 1542 | 148 / 1962 | 118 / 1425 | **103 / 1375** | 125 / 1591 |
 | 120 s | 19590 / 33407 | 341 / 5414 | 457 / 6876 | 345 / 5285 | **329 / 5154** | 349 / 5493 |
 
 Median altitude error, dead reckoning / `intent`: 11 / 10 ft at 10 s, 33 / 25 ft at 30 s, 89 / 64 ft
@@ -98,7 +99,15 @@ fade (10 s). Details in `.planning/phases/15-position-prediction/15-02-SUMMARY.m
 `15-03-SUMMARY.md`. The window contains a moment where the replay starts again, so some flights
 are scored twice.
 
+## On the globe
+
+`GET /api/predict/{icao}` ([docs/api.md](api.md)) gives the `intent` path from the newest stored
+data. While the click panel is open, the globe draws it as an orange dashed line with points at
++30, +60 and +120 s, and the panel's "Prediction" section shows those positions with the typical
+error from the table above and the autopilot's selected altitude and heading. Group 5's collision
+cones still draw straight lines.
+
 ## Next
 
 - Store the altimeter setting in `target_states`, so it need not be decoded again.
-- `GET /api/predict/{icao}` and the predicted path on the globe for the clicked aircraft.
+- Let Group 5's collision cones use `intent` instead of straight lines.
