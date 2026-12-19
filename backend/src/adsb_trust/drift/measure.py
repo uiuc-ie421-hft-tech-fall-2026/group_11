@@ -11,6 +11,11 @@ delayed, plus noise. With x the reference and y the other copy (complex samples)
 
 Only aircraft whose last position message was sent from the ground are measured.
 
+Streams on another receiver (another ``sync_group``, with ``[drift] align = "arrival_time"``) have
+their own clock: each such receiver's first stream is decoded too, ``align.ClockTracker`` learns
+where the reference's samples fall in its file, and the message is cut there, moved by the part of
+a sample that is left over.
+
 Sources:
     Coherence and delay from the cross-spectrum phase: G. C. Carter, "Coherence and time delay
     estimation", Proceedings of the IEEE 75(2), 1987; C. Knapp and G. C. Carter, "The generalized
@@ -32,6 +37,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from numpy.typing import NDArray
 
+from adsb_trust.drift.align import AlignSettings, ClockFit, ClockTracker
 from adsb_trust.drift.config import AddedDrift, DriftConfig
 from adsb_trust.drift.decode import Decoder, Heard
 from adsb_trust.drift.streams import RATE_HZ, StreamSet
@@ -70,6 +76,8 @@ class MeasureStats:
     messages: int = 0  # everything the decoder reported
     measured: int = 0
     too_late: int = 0  # samples already dropped when the message arrived
+    clocks: dict[str, ClockFit] = field(default_factory=dict)  # other receivers, by sync_group
+    unaligned: int = 0  # messages another receiver could not be measured for (no clock yet)
 
 
 def address_of(payload: bytes) -> str | None:
@@ -118,6 +126,24 @@ def compare(x: Samples, y: Samples) -> Difference | None:
         20 * math.log10(abs(z) / ex),
         delay * 1e9,
         abs(z) / math.sqrt(ex * ey),
+    )
+
+
+def shift(y: Samples, samples: float) -> Samples:
+    """``y`` moved earlier by part of a sample (frequency domain, so the shape is kept)."""
+    turn = np.exp(2j * np.pi * np.fft.fftfreq(len(y)) * samples)
+    out: Samples = np.fft.ifft(np.fft.fft(y) * turn).astype(np.complex64)
+    return out
+
+
+def align_settings(cfg: DriftConfig) -> AlignSettings:
+    s = cfg.settings
+    return AlignSettings(
+        search_s=s.align_search_s,
+        max_ppm=s.align_max_ppm,
+        tolerance_us=s.align_tolerance_us,
+        min_pairs=s.align_min_pairs,
+        span_s=s.align_span_s,
     )
 
 
@@ -178,6 +204,14 @@ def messages(
     st = stats if stats is not None else MeasureStats()
     names = [s.name for s in cfg.streams]
     ref = names.index(cfg.reference)
+    home = cfg.streams[ref].sync_group
+    # each other receiver: the stream that is decoded for it, and its clock
+    leader: dict[str, int] = {}
+    for i, s in enumerate(cfg.streams):
+        if s.sync_group != home:
+            leader.setdefault(s.sync_group, i)
+    clocks = {g: ClockTracker(align_settings(cfg)) for g in leader}
+    others: dict[int, Decoder] = {}
     grounded: set[str] = set()
     with StreamSet(cfg.streams, speed) as streams:
         recent = _Recent(list(streams.formats))
@@ -190,7 +224,11 @@ def messages(
                 h = waiting[0]
                 n = int((8 + 8 * len(h.payload)) * 1e-6 * RATE_HZ)
                 start = round(h.sample)
-                if start + n > recent.end and not final:
+                there = {
+                    g: c.fit.map(start) for g, c in clocks.items() if c.ready and c.fit is not None
+                }
+                last = max([start, *(round(v) + 1 for v in there.values())])
+                if last + n > recent.end and not final:
                     return  # its last samples have not been read yet
                 waiting.popleft()
                 st.messages += 1
@@ -215,8 +253,19 @@ def messages(
                     yield Message(t, icao, h.payload)
                     continue
                 found = {}
+                missed = False
                 for i, s in enumerate(cfg.streams):
-                    y = None if i == ref else recent.cut(i, start, n)
+                    if i == ref:
+                        continue
+                    if s.sync_group == home:
+                        y = recent.cut(i, start, n)
+                    elif s.sync_group in there:
+                        at = there[s.sync_group]
+                        whole = int(np.floor(at))
+                        y = recent.cut(i, whole, n + 1)
+                        y = None if y is None else shift(y, at - whole)[:n]
+                    else:
+                        y, missed = None, True
                     if y is None:
                         continue
                     if s.test_drift is not None:
@@ -225,6 +274,7 @@ def messages(
                     if d is not None:
                         found[s.name] = d
                 st.measured += 1
+                st.unaligned += missed
                 power = float(np.vdot(x, x).real) / len(x)
                 level = 10 * math.log10(power) if power > 0 else None
                 yield Message(t, icao, h.payload, found, level)
@@ -236,23 +286,43 @@ def messages(
                     decoder = Decoder(
                         cfg.decoder.binary, streams.formats[ref], cfg.decoder.delay_us
                     )
+                    for i in leader.values():
+                        others[i] = Decoder(
+                            cfg.decoder.binary, streams.formats[i], cfg.decoder.delay_us
+                        )
                 decoder.feed(chunk[ref])
+                for i, d in others.items():
+                    d.feed(chunk[i])
                 st.seconds = recent.end / RATE_HZ
                 give_up = time.monotonic() + 1.0
+                decoders = [decoder, *others.values()]
                 while (
-                    recent.end - decoder.last_sample > MAX_LAG
-                    and decoder.last_sample != quiet_since
+                    recent.end - (slowest := min(d.last_sample for d in decoders)) > MAX_LAG
+                    and slowest != quiet_since
                 ):
                     if time.monotonic() > give_up:  # nothing on the air: do not wait again
-                        quiet_since = decoder.last_sample
+                        quiet_since = slowest
                         break
                     time.sleep(0.002)
-                waiting.extend(decoder.heard())
+                heard = decoder.heard()
+                for g, i in leader.items():
+                    clocks[g].add(heard, others[i].heard())
+                waiting.extend(heard)
                 yield from ready(False)
             if decoder is not None:
                 decoder.finish()
-                waiting.extend(decoder.heard())
+                for d in others.values():
+                    d.finish()
+                heard = decoder.heard()
+                for g, i in leader.items():
+                    clocks[g].add(heard, others[i].heard())
+                waiting.extend(heard)
                 yield from ready(True)
         finally:
+            for g, c in clocks.items():
+                if c.fit is not None:
+                    st.clocks[g] = c.fit
             if decoder is not None:
                 decoder.kill()
+            for d in others.values():
+                d.kill()

@@ -38,6 +38,7 @@ class AtRest:
 
     message: Message
     stop: str  # names the aircraft and which of its stops
+    place: tuple[float, float] | None = None  # where it stands (latitude, longitude)
 
 
 class StopFinder:
@@ -78,7 +79,7 @@ class StopFinder:
         stop.waiting.append(m)
         if m.t - stop.start < self.min_stop_s or stop.place is None:
             return []
-        out = [AtRest(w, f"{m.icao}/{stop.number}") for w in stop.waiting]
+        out = [AtRest(w, f"{m.icao}/{stop.number}", stop.place) for w in stop.waiting]
         stop.waiting = []
         return out
 

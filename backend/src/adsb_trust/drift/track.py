@@ -17,6 +17,7 @@ earlier aircraft are left once enough are there again, the baseline starts again
 when. One aircraft alone can change because of a reflection, and must not carry the baseline.
 
 To add a method, write a class with the two functions of ``Method`` and list it in ``METHODS``.
+``solve_offsets`` (offsets.py) is the second one: each antenna's own time and phase offset.
 
 Sources:
     Using fully stopped aircraft as fixed references: Professor David Lariviere's suggestion,
@@ -238,7 +239,16 @@ class StoppedPlanes:
         return Report(start, end, name, len(values), "low", reason, start, 0.0, 0.0, 0.0)
 
 
-METHODS: dict[str, Callable[[DriftConfig], Method]] = {"stopped_planes": StoppedPlanes}
+def _solve_offsets(cfg: DriftConfig) -> Method:
+    from adsb_trust.drift.offsets import SolveOffsets  # it builds on this module
+
+    return SolveOffsets(cfg)
+
+
+METHODS: dict[str, Callable[[DriftConfig], Method]] = {
+    "stopped_planes": StoppedPlanes,
+    "solve_offsets": _solve_offsets,
+}
 
 
 def make_method(cfg: DriftConfig) -> Method:
