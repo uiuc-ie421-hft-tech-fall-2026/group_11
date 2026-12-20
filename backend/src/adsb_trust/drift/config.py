@@ -61,6 +61,7 @@ class DriftSettings:
     # method "solve_offsets": every stream needs a position
     ground_alt_m: float = 0.0  # height of the aircraft on the ground (the airport), metres
     offset_outlier_ns: float = 30.0  # an aircraft this far from the others in time is left out
+    offset_max_spread_ns: float = 2.0  # aircraft disagreeing more than this: check the positions
 
 
 @dataclass(frozen=True)
