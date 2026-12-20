@@ -11,12 +11,25 @@ from typing import TYPE_CHECKING, Annotated
 import typer
 
 if TYPE_CHECKING:
+    from adsb_trust.drift.measure import MeasureStats
     from adsb_trust.drift.track import Report
 
 app = typer.Typer(help="Calibration drift between IQ streams.", no_args_is_help=True)
 
 
 HEADER = f"{'window (s)':>13} {'stream':<8}{'phase':>9}{'gain':>10}{'time':>10}  planes  notes"
+
+
+def _clocks(stats: MeasureStats) -> None:
+    """What clock sync found for each other receiver."""
+    for group, f in sorted(stats.clocks.items()):
+        typer.echo(
+            f"clock {group}: {f.offset_us:+.3f} us, {f.ppm:+.4f} ppm "
+            f"({f.pairs} shared messages over {f.span_s:.0f} s, {f.rms_ns:.0f} ns rms)",
+            err=True,
+        )
+    if stats.unaligned:
+        typer.echo(f"{stats.unaligned} messages came before a clock was known", err=True)
 
 
 def _line(r: Report) -> str:
@@ -51,14 +64,33 @@ def sim_command(
     gain: Annotated[float, typer.Option(help="... dB/min")] = 0.5,
     time: Annotated[float, typer.Option(help="... ns/min")] = 20.0,
     seed: Annotated[int, typer.Option(min=0)] = 0,
+    start_offset: Annotated[
+        float,
+        typer.Option(help="Last antenna on a second receiver that started this many ms later"),
+    ] = 0.0,
+    ppm: Annotated[
+        float, typer.Option(help="... whose sample clock runs this many ppm fast")
+    ] = 0.0,
+    lo: Annotated[float, typer.Option(help="... and that tunes this many Hz above 1090 MHz")] = 0.0,
+    cable: Annotated[float, typer.Option(help="Extra cable delay of the last antenna, ns")] = 0.0,
 ) -> None:
-    """Write IQ from several made-up antennas, the last of which drifts by a known amount."""
+    """Write IQ from several made-up antennas, the last of which drifts by a known amount.
+
+    With --start-offset, --ppm or --lo the last antenna is on a second receiver (sync_group
+    "box2"), and drift.toml turns on clock sync (align = "arrival_time") to compare it.
+    """
     from adsb_trust.drift.config import AddedDrift
-    from adsb_trust.drift.simulate import NO_DRIFT, SimConfig, write_sim
+    from adsb_trust.drift.simulate import NO_DRIFT, PERFECT, SimClock, SimConfig, write_sim
 
     drifts = (NO_DRIFT,) * (antennas - 1) + (AddedDrift(phase, gain, time),)
-    write_sim(SimConfig(drifts, planes, seconds, seed=seed), out)
-    typer.echo(f"wrote {out}: {antennas} antennas, {seconds:g} s; config {out / 'drift.toml'}")
+    box = "box2" if (start_offset, ppm, lo) != (0.0, 0.0, 0.0) else PERFECT.box
+    last = SimClock(box, start_offset / 1000, ppm, lo, cable)
+    clocks = (PERFECT,) * (antennas - 1) + (last,)
+    write_sim(SimConfig(drifts, planes, seconds, seed=seed, clocks=clocks), out)
+    note = f"; last antenna on {box}" if box != PERFECT.box else ""
+    typer.echo(
+        f"wrote {out}: {antennas} antennas, {seconds:g} s{note}; config {out / 'drift.toml'}"
+    )
 
 
 @app.command("measure")
@@ -96,6 +128,7 @@ def measure_command(
         f"ground, {len(stops)} stops; {stats.too_late} came too late",
         err=True,
     )
+    _clocks(stats)
 
 
 @app.command("run")
@@ -150,3 +183,4 @@ def run_command(
         typer.echo(f"error: {e}", err=True)
         raise typer.Exit(2) from e
     typer.echo(f"{stats.seconds:.1f} s read, {stats.messages} messages", err=True)
+    _clocks(stats)
