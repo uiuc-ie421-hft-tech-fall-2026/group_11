@@ -52,6 +52,12 @@ east-north-up frame around the reference antenna. The round trip is exact to a m
 
 ## Turning it on
 
+> **The positions below are made up.** They put the antennas at O'Hare, where the simulated
+> aircraft are parked. The real antennas are elsewhere (downtown, about 25 km away), so these
+> numbers must not be used on a real recording: wrong positions give wrong offsets. Take the
+> positions from a survey of the antennas, or from a fit of the antenna positions to the aircraft,
+> and see "Checking the antenna positions" below.
+
 ```toml
 [drift]
 method = "solve_offsets"
@@ -60,12 +66,12 @@ ground_alt_m = 200.0               # height of the parked aircraft (the airport)
 [[stream]]
 name = "rx1"
 source = "drift-rx1.toml"
-position = [41.978600, -87.904800, 215.0]   # latitude, longitude (degrees), height (metres)
+position = [41.978600, -87.904800, 215.0]   # MADE UP: latitude, longitude (degrees), height (m)
 
 [[stream]]
 name = "rx2"
 source = "drift-rx2.toml"
-position = [41.978600, -87.904764, 215.0]
+position = [41.978600, -87.904764, 215.0]   # MADE UP
 ```
 
 Every stream needs a `position`; the config is refused otherwise, with the names of the streams
@@ -84,9 +90,11 @@ apart from its clock (see [`clock-sync.md`](clock-sync.md)). Its phase offset is
 
 ## Assumptions (for now)
 
-1. **Antenna positions are as configured.** The tests use made-up positions on one roof. Phase
-   offsets need the antennas' positions relative to each other to about **1 cm** (1 cm = 13°);
-   time offsets are content with metres.
+1. **Antenna positions are as configured.** The tests use made-up positions. Phase offsets need
+   the antennas' positions relative to each other to about **1 cm** (1 cm = 13°). Where the
+   antennas are as a whole matters too: tens of metres off moves phase offsets by a degree or two,
+   200 m by several degrees, a kilometre by tens of degrees (see below). Time offsets are content
+   with metres.
 2. **Parked aircraft's broadcast positions are good to about a metre.** Surface positions are
    rounded to about 1.3 m by the ADS-B encoding; at 500 m away that moves an estimate by a few
    degrees, which averaging over aircraft in different directions brings down.
@@ -94,6 +102,41 @@ apart from its clock (see [`clock-sync.md`](clock-sync.md)). Its phase offset is
    another receiver are constant.
 4. **Offsets do not change while they are being measured.** The drift detector watches for change.
 5. **Parked aircraft are at one height** (`ground_alt_m`), the airport's.
+
+## Checking the antenna positions
+
+A wrong antenna position makes every aircraft's estimate wrong. If the aircraft are in different
+directions, they are wrong by different amounts and disagree; the solver then reports **low**
+confidence with the reason "check the antenna positions" instead of an answer that looks right.
+It does so when at least half the aircraft had to be left out, or when their time estimates are
+more than `offset_max_spread_ns` (2 ns) apart.
+
+If all aircraft are in nearly the same direction, a wrong position turns that direction for all of
+them alike, they agree on a wrong answer, and nothing in the data can show it. Seen from downtown,
+the aircraft parked at O'Hare are all within about 2 degrees of each other.
+
+Antennas downtown, aircraft parked at O'Hare only, or at O'Hare and Midway (two directions), with
+the positions typed in wrongly by the distance shown (phase error, worst antenna of three):
+
+| Position off by | O'Hare only | O'Hare and Midway |
+|---|---|---|
+| 0 (right) | ok, within 0.1° | ok, within 0.1° |
+| 50 m | ok, 2° wrong | 2 of 3 ok (≤ 4° wrong), 1 flagged |
+| 200 m | ok, 8° wrong | all flagged |
+| 1 km | **ok, 39° wrong** | all flagged |
+| 3 km | **ok, 111° wrong** | 2 flagged, 1 ok but 111° wrong |
+| 25 km (the example config, antennas typed in among the aircraft) | all flagged | all flagged |
+
+So:
+
+- The made-up example above, used on the real recording, is caught.
+- With aircraft in several directions, positions off by a few hundred metres or more are caught
+  most of the time, not always: an antenna can line up by chance (3 km in the table).
+- With aircraft in one direction, positions off by up to about 10 km are **not** caught.
+
+The positions have to be right to begin with. This check is a safety net for gross mistakes, not a
+way to find the positions. A fit of the antenna positions to the aircraft can supply them; this
+solver then takes those positions and finds each antenna's time and phase offset.
 
 ## Results
 
@@ -125,7 +168,7 @@ aircraft left out on rx3 only (rx3 uses 5, rx2 uses 6), and rx4's time offset no
 
 ## Tests
 
-`backend/tests/drift/test_offsets.py`, 11 tests. Each prints what it found next to the truth:
+`backend/tests/drift/test_offsets.py`, 16 tests. Each prints what it found next to the truth:
 
 ```bash
 cd backend
@@ -145,6 +188,10 @@ uv run pytest -s -q tests/drift/test_offsets.py
 | `test_offsets_from_measurements_with_a_reflection_and_another_receiver` | the whole solver on exact geometry: offsets, a reflection, another receiver | no |
 | `test_offsets_from_simulated_iq` | offsets from simulated radio samples match `truth.json` | yes |
 | `test_parts_1_to_4_together` | the combined test below | yes |
+| `test_a_wrong_antenna_position_is_not_reported_as_ok` | antennas downtown typed in at O'Hare: every antenna "low: check the antenna positions"; right positions give the right offsets | no |
+| `test_a_position_off_by_kilometres_shows_only_with_aircraft_in_several_directions` (1 km, 3 km) | one airport: "ok" but wrong (the limit, written down); two airports: flagged | no |
+| `test_correct_positions_stay_ok_with_aircraft_at_two_airports` | the check does not fire on right positions | no |
+| `test_aircraft_far_apart_in_time_are_flagged` | phases agree but times scatter by 4 ns: "low"; not used for another receiver | no |
 
 ### The combined test: parts 1 to 4 together
 
@@ -198,11 +245,11 @@ later.
 
 | File | Change |
 |---|---|
-| `backend/src/adsb_trust/drift/offsets.py` | new: `SolveOffsets`, `solve`, weighted and circular medians and means |
+| `backend/src/adsb_trust/drift/offsets.py` | new: `SolveOffsets`, `solve`, weighted and circular medians and means; "check the antenna positions" |
 | `backend/src/adsb_trust/drift/geometry.py` | new: latitude, longitude and height to metres and back (WGS84) |
 | `backend/src/adsb_trust/drift/track.py` | `solve_offsets` added to `METHODS` |
 | `backend/src/adsb_trust/drift/stops.py` | passes each parked aircraft's position on |
-| `backend/src/adsb_trust/drift/config.py` | `position` per stream; `ground_alt_m`, `offset_outlier_ns` |
+| `backend/src/adsb_trust/drift/config.py` | `position` per stream; `ground_alt_m`, `offset_outlier_ns`, `offset_max_spread_ns` |
 | `backend/src/adsb_trust/drift/simulate.py` | real antenna and aircraft positions; fixed electronics phase per antenna; true offsets in `truth.json` |
 | `backend/tests/drift/test_offsets.py` | new, 11 tests |
 | `docs/offset-solver.md` | new, this page |

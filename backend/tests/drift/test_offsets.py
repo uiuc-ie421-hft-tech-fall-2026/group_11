@@ -298,3 +298,120 @@ def test_parts_1_to_4_together(tmp_path: Path) -> None:
     assert flagged == {"rx3": ("phase",), "rx5": ("gain",)}
     assert last["rx3"]["phase_deg"] == pytest.approx(15.0, abs=1.5)
     assert last["rx5"]["gain_db"] == pytest.approx(1.2, abs=0.1)
+
+
+# ---------------------------------------------------------------- a wrong antenna position
+
+LOOP = (41.8781, -87.6298, 200.0)  # downtown Chicago, about 25 km from O'Hare
+MDW = (41.7868, -87.7522)  # Midway: south-west of downtown, while O'Hare is north-west
+LAYOUT = {
+    "rx1": (0.0, 0.0, 0.0),
+    "rx2": (3.0, 0.0, 0.0),
+    "rx3": (0.0, 2.0, 1.0),
+    "rx4": (-3.0, 2.0, 0.0),
+}
+OFFSETS = {"rx2": (2.5, 40.0), "rx3": (-1.2, -100.0), "rx4": (4.0, 120.0)}
+Place3 = tuple[float, float, float]
+
+
+def parked_at(two_airports: bool) -> list[tuple[float, float]]:
+    """Six parked aircraft: all at O'Hare, or three at O'Hare and three at Midway."""
+    if not two_airports:
+        return [
+            (ORD[0] + 0.0045 * math.cos(1.05 * k), ORD[1] + 0.006 * math.sin(1.05 * k))
+            for k in range(6)
+        ]
+    ohare = [
+        (ORD[0] + 0.0045 * math.cos(2.1 * k), ORD[1] + 0.006 * math.sin(2.1 * k)) for k in range(3)
+    ]
+    midway = [
+        (MDW[0] + 0.004 * math.cos(2.1 * k + 1), MDW[1] + 0.005 * math.sin(2.1 * k + 1))
+        for k in range(3)
+    ]
+    return ohare + midway
+
+
+def solved(true_place: Place3, config_place: Place3, two_airports: bool = False) -> dict:
+    """Antennas really around ``true_place``, typed into the config around ``config_place``;
+    six parked aircraft (``parked_at``). The last report per antenna."""
+    true = {n: to_enu(from_enu(e, true_place), true_place) for n, e in LAYOUT.items()}
+    streams = tuple(
+        StreamConfig(n, Path(n), position=from_enu(e, config_place)) for n, e in LAYOUT.items()
+    )
+    settings = DriftSettings(method="solve_offsets", window_s=10, min_stop_s=4, ground_alt_m=200.0)
+    method = make_method(DriftConfig("rx1", streams, (41.88, -87.80), settings))
+    reports = []
+    for t in range(60):
+        for k, (lat, lon) in enumerate(parked_at(two_airports)):
+            place = to_enu((lat, lon, 200.0), true_place)
+            found = {}
+            for n, (ns, deg) in OFFSETS.items():
+                path = distance(place, true[n]) - distance(place, true["rx1"])
+                found[n] = Difference(
+                    wrap(-360 * path / WAVELENGTH_M + deg), 0.0, path / 0.299792458 + ns, 0.9
+                )
+            frame = surface_position_stopped(0xDE0300 + k, lat, lon, odd=bool(t % 2))
+            icao = f"{0xDE0300 + k:06x}"
+            reports += method.add(Message(t + k / 10, icao, bytes.fromhex(frame), found))
+    reports += method.finish(60.0)
+    return {r.stream: r for r in reports if r.start == 50.0}
+
+
+def test_a_wrong_antenna_position_is_not_reported_as_ok() -> None:
+    """The antennas are downtown. With their real positions the offsets come out right; with the
+    positions typed in at O'Hare (25 km off, among the parked aircraft) every antenna says "low:
+    check the antenna positions" instead of giving a wrong answer as if it were right."""
+    right = solved(LOOP, LOOP)
+    wrong = solved(LOOP, (ORD[0], ORD[1], 215.0))
+    for n, (ns, deg) in OFFSETS.items():
+        r, w = right[n], wrong[n]
+        show(f"{n} phase, right position", r.phase_deg, deg, "deg")
+        show(f"{n} phase, position 25 km off", w.phase_deg, deg, "deg")
+        print(f"  {n} with the wrong position: {w.confidence}, {w.reason}")
+        assert r.confidence == "ok" and r.reason is None
+        assert r.phase_deg == pytest.approx(deg, abs=1.0)
+        assert r.time_ns == pytest.approx(ns, abs=0.1)
+        assert w.confidence == "low" and "check the antenna positions" in (w.reason or "")
+
+
+@pytest.mark.parametrize("metres", [1000.0, 3000.0])
+def test_a_position_off_by_kilometres_shows_only_with_aircraft_in_several_directions(
+    metres: float,
+) -> None:
+    """Seen from downtown, every aircraft at O'Hare is in nearly the same direction. A position
+    a few km off turns that direction for all of them alike, so they agree on a wrong answer and
+    nothing in the data can tell: the positions have to be right to begin with. With aircraft at
+    O'Hare and at Midway (two directions) the two airports disagree, and the answer is "low"."""
+    off = from_enu((metres, 0.0, 0.0), LOOP)
+    one, two = solved(LOOP, off), solved(LOOP, off, two_airports=True)
+    for n, (_, deg) in OFFSETS.items():
+        err = wrap((one[n].phase_deg or 0.0) - deg)
+        print(
+            f"\n  {metres:g} m off, {n}: one airport {one[n].confidence} ({err:+.1f} deg wrong);"
+            f" two airports {two[n].confidence}, {two[n].reason}"
+        )
+        assert one[n].confidence == "ok" and abs(err) > 10  # wrong, and it cannot tell
+    flagged = [n for n in OFFSETS if two[n].confidence == "low"]
+    assert len(flagged) >= 2  # most antennas flagged; one can line up by chance (see the doc)
+    assert all("check the antenna positions" in (two[n].reason or "") for n in flagged)
+
+
+def test_correct_positions_stay_ok_with_aircraft_at_two_airports() -> None:
+    got = solved(LOOP, LOOP, two_airports=True)
+    for n, (ns, deg) in OFFSETS.items():
+        assert got[n].confidence == "ok", got[n].reason
+        assert got[n].phase_deg == pytest.approx(deg, abs=1.0)
+        assert got[n].time_ns == pytest.approx(ns, abs=0.1)
+
+
+def test_aircraft_far_apart_in_time_are_flagged() -> None:
+    """Phases agree but times scatter by several ns (a wrong height, say): "low", not "ok"."""
+    streams = tuple(StreamConfig(n, Path(n), position=ROOF) for n in ("rx1", "rx2"))
+    method = make_method(DriftConfig("rx1", streams, ORD, DriftSettings(method="solve_offsets")))
+    assert isinstance(method, SolveOffsets)
+    times = [0.0, 4.0, -4.0, 5.0, -5.0, 0.5]
+    found = [est(f"p{k}", ns, 47.0) for k, ns in enumerate(times)]
+    reason = method._doubt(found, solve(found, 30, 10), same_clock=True)
+    print(f"\n  times {times} ns: {reason}")
+    assert reason == "aircraft 4.1 ns apart: check the antenna positions"  # median of |t - 0.08|
+    assert method._doubt(found, solve(found, 30, 10), same_clock=False) is None  # time not used

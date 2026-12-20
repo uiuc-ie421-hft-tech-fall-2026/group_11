@@ -18,6 +18,12 @@ them, and the estimates are combined:
 3. Aircraft far from that (``offset_outlier_ns``, ``outlier_deg``) are probably heard through a
    reflection and are left out; steps 2 and 3 are repeated until nothing changes.
 
+A wrong antenna position (or a wrong ``ground_alt_m``) makes every aircraft's estimate wrong by a
+different amount, so the aircraft disagree. The answer is then only "low", with the reason "check
+the antenna positions", when most aircraft had to be left out, or when the aircraft's time estimates
+are more than ``offset_max_spread_ns`` apart (median distance from the answer). A few aircraft can
+agree by chance even then, so counting the ones kept is not enough.
+
 Everything heard so far is used, so the answer gets steadier with time; the offsets are assumed not
 to change meanwhile (the drift detector watches that). For a stream on another receiver the time
 offset is not reported: clock sync lines that receiver up by arrival time, which takes in its delay
@@ -220,14 +226,24 @@ class SolveOffsets:
         start, end = w * self.cfg.window_s, (w + 1) * self.cfg.window_s
         return [self._report(start, end, name) for name in self.others]
 
+    def _doubt(self, found: list[Estimate], o: Offset, same_clock: bool) -> str | None:
+        """Why the answer is not to be trusted, or None."""
+        if len(found) >= self.cfg.min_planes and len(o.left_out) >= len(o.used):
+            return f"only {len(o.used)} of {len(found)} aircraft agree: check the antenna positions"
+        if len(o.used) < self.cfg.min_planes:
+            return f"only {len(o.used)} aircraft"
+        apart = sorted(abs(e.time_ns - o.time_ns) for e in found)[len(found) // 2]
+        if same_clock and apart > self.cfg.offset_max_spread_ns:
+            return f"aircraft {apart:.1f} ns apart: check the antenna positions"
+        return None
+
     def _report(self, start: float, end: float, name: str) -> Report:
         found = self.estimates(name)
         if not found:
             return Report(start, end, name, 0, "none", "no usable stopped aircraft")
         o = solve(found, self.cfg.offset_outlier_ns, self.cfg.outlier_deg)
-        need = self.cfg.min_planes
-        reason = None if len(o.used) >= need else f"only {len(o.used)} aircraft"
         same_clock = self.groups[name] == self.home
+        reason = self._doubt(found, o, same_clock)
         return Report(
             start,
             end,
