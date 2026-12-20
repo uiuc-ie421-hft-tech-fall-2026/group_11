@@ -1,7 +1,8 @@
 // server.js
 // Written by Group 5 (IE 421 Spring 2025: Kaan Yigit, Jonathan Wang, Maison Wu, Bartu Koksal).
 // Changed by Group 11 (2026-12-11): serves the decoder's aircraft.json at /data/aircraft.json
-// (folder from AIRCRAFT_JSON_DIR, default ../data/live/json, written by `adsbt pipeline up`).
+// (folder from AIRCRAFT_JSON_DIR, default ../data/live/json, written by `adsbt pipeline up`);
+// (2026-12-17) passes /api/* to the database API (API_URL).
 require('dotenv').config();
 
 const express = require('express');
@@ -49,6 +50,29 @@ app.get('/data/drift.json', async (req, res) => {
     res.json({ age_s: (Date.now() - stat.mtimeMs) / 1000, reports: [...newest.values()] });
   } catch {
     res.status(404).json({ error: 'no drift report yet: is `adsbt drift run` running?' });
+  }
+});
+
+// Group 11 (Phase 11): the database API (`adsbt api serve`, default port 8002), passed through so
+// the page keeps one address and needs no cross-origin requests. Only GET: the API reads only.
+// Source: Node.js fetch and AbortSignal.timeout (https://nodejs.org/docs/latest-v22.x/api/globals.html).
+const API_URL = process.env.API_URL || 'http://127.0.0.1:8002';
+app.use('/api', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  if (req.method !== 'GET') {
+    res.status(405).json({ error: 'the database API only reads' });
+    return;
+  }
+  try {
+    const r = await fetch(API_URL + req.originalUrl, { signal: AbortSignal.timeout(15000) });
+    res.status(r.status).type(r.headers.get('content-type') || 'application/json');
+    res.send(Buffer.from(await r.arrayBuffer()));
+  } catch (err) {
+    if (err.name === 'TimeoutError') {
+      res.status(504).json({ error: 'database API took longer than 15 s (busy database?)' });
+    } else {
+      res.status(503).json({ error: 'database API not running (adsbt api serve)' });
+    }
   }
 });
 

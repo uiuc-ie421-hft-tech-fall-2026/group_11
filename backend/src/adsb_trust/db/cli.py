@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import signal
+import threading
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
@@ -10,6 +13,8 @@ from urllib.parse import quote
 import psycopg
 import typer
 
+from adsb_trust.db.health import format_report, readsb_samples, report_json, writer_health
+from adsb_trust.db.history import import_registry
 from adsb_trust.db.live_writer import LiveBeastWriter, LiveWriterConfig
 from adsb_trust.db.loader import DEFAULT_MATCH_WINDOW_S, LoadTarget, load_beast_file, load_recording
 from adsb_trust.db.migrate import (
@@ -21,7 +26,9 @@ from adsb_trust.db.migrate import (
 )
 from adsb_trust.ingest.cpr_pairing import parse_surface_ref
 
-app = typer.Typer(help="Normalized PostgreSQL database tools (migrations, load, write, prune).")
+app = typer.Typer(
+    help="Normalized PostgreSQL database tools (migrations, load, write, health, prune)."
+)
 
 DsnOpt = Annotated[
     str | None,
@@ -222,8 +229,70 @@ def write_cmd(
             f"tcp_reconnects={getattr(h, 'tcp_reconnects', 0)}"
         )
 
+    # `kill` (SIGTERM) stops like Ctrl-C: what is in memory is stored or spooled, not dropped
+    if threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGTERM, lambda _sig, _frame: writer.stop())
     health = writer.run(duration_s=duration, on_status=_report)
     typer.echo(
         f"writer stopped: received={health.msgs_received}, written={health.msgs_written}, "
-        f"batches={health.batches_written}, db_errors={health.db_errors}"
+        f"batches={health.batches_written}, db_errors={health.db_errors}, "
+        f"gaps={health.gaps_recorded}"
     )
+
+
+@app.command("import-aircraft-db")
+def import_aircraft_db_cmd(
+    path: Annotated[
+        Path, typer.Argument(exists=True, dir_okay=False, help="tar1090-db aircraft.csv.gz")
+    ] = Path("data/aircraft-db/aircraft.csv.gz"),
+    dsn: DsnOpt = None,
+) -> None:
+    """Load registration and type of every known aircraft (scripts/fetch-aircraft-db.sh)."""
+    version = path.parent / "VERSION"
+    source = version.read_text("utf-8").strip() if version.exists() else path.name
+    try:
+        with psycopg.connect(resolve_dsn(dsn)) as conn:
+            n, types = import_registry(conn, path, source, datetime.now(UTC))
+    except psycopg.OperationalError as e:
+        typer.echo(f"error: could not connect to PostgreSQL ({e})", err=True)
+        raise typer.Exit(2) from e
+    except psycopg.errors.UndefinedTable as e:
+        typer.echo("error: run `adsbt db migrate` first (no aircraft_registry table)", err=True)
+        raise typer.Exit(2) from e
+    typer.echo(f"imported {n} aircraft ({types} new types) from {source}")
+
+
+@app.command("health")
+def health_cmd(
+    dsn: DsnOpt = None,
+    json_dir: Annotated[
+        Path | None,
+        typer.Option("--json-dir", help="readsb's --write-json folder, for dropped samples"),
+    ] = None,
+    window: Annotated[float, typer.Option(min=1, help="Seconds for messages per second")] = 60.0,
+    as_json: Annotated[bool, typer.Option("--json", help="Print JSON instead of a table")] = False,
+    watch: Annotated[
+        float | None, typer.Option(min=0.5, help="Refresh every N seconds until Ctrl-C")
+    ] = None,
+) -> None:
+    """Per antenna and decoder: writer running, feed up, msg/s, database lag, errors, gaps."""
+    try:
+        with psycopg.connect(resolve_dsn(dsn), autocommit=True) as conn:
+            while True:
+                rows = writer_health(conn, datetime.now(UTC), window_s=window)
+                samples = readsb_samples(json_dir) if json_dir is not None else None
+                text = report_json(rows, samples) if as_json else format_report(rows, samples)
+                if watch is not None and not as_json:
+                    typer.echo("\x1b[2J\x1b[H" + datetime.now(UTC).strftime("%H:%M:%S UTC"))
+                typer.echo(text)
+                if watch is None:
+                    break
+                time.sleep(watch)
+    except psycopg.OperationalError as e:
+        typer.echo(f"error: could not connect to PostgreSQL ({e})", err=True)
+        raise typer.Exit(2) from e
+    except psycopg.errors.UndefinedTable as e:
+        typer.echo("error: run `adsbt db migrate` first (no writer_status table)", err=True)
+        raise typer.Exit(2) from e
+    except KeyboardInterrupt:
+        pass

@@ -17,6 +17,10 @@ binary = "readsb"           # name on PATH or full path
 # kind = "dump1090-fa"
 # binary = "dump1090-fa"
 
+# [location]                  # receiver location: needed for aircraft on the ground
+# lat = 41.98
+# lon = -87.90
+
 [output]
 host = "127.0.0.1"          # 127.0.0.1 = this computer only; 0.0.0.0 = the whole network
 beast_port = 30005          # Beast binary (raw frames, signal level, 12 MHz timestamp)

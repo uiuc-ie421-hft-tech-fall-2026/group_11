@@ -31,6 +31,9 @@ class OutputConfig:
     db_file: Path | None = None  # readsb aircraft database (registration and type)
     verbatim: bool = False
     merger_binary: str = "readsb"
+    # receiver location: decoders need it to place aircraft on the ground (surface positions)
+    lat: float | None = None
+    lon: float | None = None
 
 
 @dataclass(frozen=True)
@@ -78,6 +81,9 @@ def load_pipeline(path: Path) -> PipelineConfig:
     if not decoders:
         raise ValueError(f"{path}: at least one [[decoder]] is required")
     o = data.get("output", {})
+    loc = data.get("location", {})
+    if ("lat" in loc) != ("lon" in loc):
+        raise ValueError(f"{path}: [location] needs both lat and lon")
     out = OutputConfig(
         host=str(o.get("host", "127.0.0.1")),
         beast_port=int(o.get("beast_port", 30005)),
@@ -88,6 +94,8 @@ def load_pipeline(path: Path) -> PipelineConfig:
         db_file=_path(base, o.get("db_file")),
         verbatim=bool(o.get("verbatim", False)),
         merger_binary=str(o.get("merger_binary", "readsb")),
+        lat=float(loc["lat"]) if "lat" in loc else None,
+        lon=float(loc["lon"]) if "lon" in loc else None,
     )
     s = data.get("split", {})
     split = SplitConfig(

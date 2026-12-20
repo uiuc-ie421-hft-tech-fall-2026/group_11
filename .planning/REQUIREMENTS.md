@@ -59,6 +59,21 @@
 - [x] **OPS-03**: Message tables are partitioned by time and a retention setting drops or archives old partitions, so storage stays bounded
 - [ ] **OPS-04**: The pipeline reports its health (messages per second per receiver, decoder up or down, database lag, dropped samples) in a form the team can watch
 
+### Reading the Database Back (Phases 11-12, 2026-12-17)
+
+- [x] **API-01**: A read-only API returns, for a time window, every aircraft's recent positions and one aircraft's track with speed and track, reading only the hourly partitions it needs
+- [x] **API-02**: The API returns one aircraft's details: registration and type (from the aircraft database readsb uses), callsigns, latest state, messages and signal strength per antenna, and integrity
+- [x] **API-03**: The globe reaches the API through its own server, and the API cannot change the database
+- [x] **VIZ-06**: The globe draws a trail of the last minutes behind every aircraft, without lines across jumps (a replay starting again, a bad position)
+- [x] **VIZ-07**: One click on an aircraft shows its history from the database; text that came over the air is never run as HTML
+
+### Position Prediction (Phase 15, 2026-12-18)
+
+- [x] **PRED-01**: Predictions are scored against stored tracks at fixed horizons with no access to later messages, per flight phase, along and across the track, and identically on every run
+- [x] **PRED-02**: Methods that handle turns and noise are compared with dead reckoning on real data, with the uncertainty a method states checked against what happened
+- [x] **PRED-03**: The selected altitude and heading broadcast by the autopilot are used to predict level-offs and the end of turns
+- [x] **PRED-04**: The globe shows the predicted path of the clicked aircraft from the API
+
 ### Calibration Drift (professor's suggestion 2026-12-15, goal set by Matthew 2026-12-16)
 
 - [x] **CAL-01**: Aircraft on the ground are decoded to a position (surface CPR), given a reference point within 45 NM
@@ -136,6 +151,15 @@
 | CAL-04 | Phase 9 | Complete |
 | CAL-05 | Phase 10 | Complete |
 | CAL-06 | Phase 10 | Complete |
+| API-01 | Phase 11 | Complete |
+| API-02 | Phase 11 | Complete |
+| API-03 | Phase 11 | Complete |
+| VIZ-06 | Phase 12 | Complete |
+| VIZ-07 | Phase 12 | Complete |
+| PRED-01 | Phase 15 | Complete |
+| PRED-02 | Phase 15 | Complete |
+| PRED-03 | Phase 15 | Complete |
+| PRED-04 | Phase 15 | Complete |
 
 **Coverage:**
 - v1 requirements: 37 total

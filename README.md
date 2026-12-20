@@ -35,6 +35,9 @@ The project started as a spoofing-detection test suite. That work is parked, int
 | 4. Live globe (Group 5) | Group 5's globe copied in with credit, showing decoded aircraft in real time | **Done** |
 | 5. Normalized database | PostgreSQL schema, migrations, batch loader, example queries ([docs/database.md](docs/database.md)) | Done |
 | 6. Live database writer, 24/7 | Database writes in parallel with the globe; reconnects, many receivers, hourly partitions, health | Works; long-run test and status page to do |
+| 11. Database API | Read-only API for the globe: trails, aircraft details, tracks, health ([docs/api.md](docs/api.md)) | Done |
+| 12. Trails and click panel | Trails behind every aircraft; one click shows its history from the database | Done |
+| 15. Position prediction | Score predictors on stored tracks; dead reckoning, turns, Kalman ([docs/prediction.md](docs/prediction.md)) | Done (predicted path of the clicked aircraft on the globe) |
 
 Plan: [`.planning/ROADMAP.md`](.planning/ROADMAP.md),
 [`.planning/REQUIREMENTS.md`](.planning/REQUIREMENTS.md),
@@ -203,8 +206,23 @@ uv run --project backend adsbt db migrate
 uv run --project backend adsbt db write --beast 127.0.0.1:30005 --antenna ant1 --surface-ref KORD
 ```
 
-Run one `db write` per antenna. Tables, partitions and the rule for matching one message across
-antennas: [`docs/database.md`](docs/database.md).
+Run one `db write` per antenna (both antennas of the recording: `configs/recording-rx2.toml`). To
+see whether everything is flowing (messages per second, feed up or down, database lag, gaps):
+
+```bash
+uv run --project backend adsbt db health --json-dir data/live/json --watch 2
+```
+
+Tables, partitions, the rule for matching one message across antennas, and what happens on
+restarts: [`docs/database.md`](docs/database.md).
+
+For trails behind every aircraft on the globe and a history panel when you click one, start the
+read-only database API ([`docs/api.md`](docs/api.md)); `web/server.js` passes `/api/*` to it:
+
+```bash
+uv run --project backend adsbt db import-aircraft-db   # once: registration and type
+uv run --project backend adsbt api serve               # port 8002
+```
 
 ### 6. Run the tests
 
@@ -232,10 +250,10 @@ are tested, but they are not in CI. How to run them: [`SpoofingTestSuite/README.
 
 | Path | What it is |
 |------|------------|
-| `backend/` | Python package `adsb_trust` and the `adsbt` command line (common format, converters, IQ source, database) |
-| `configs/` | Receiver location, IQ source (`iq-source.toml`), pipeline (`pipeline.toml`), the two-antenna recording (`recording.toml`), drift (`drift.toml`) |
-| `docs/` | IQ source, pipeline, drift, recording format, JSON Schemas |
-| `scripts/` | Build readsb and dump1090-fa at pinned commits; fetch the aircraft database |
+| `backend/` | Python package `adsb_trust` and the `adsbt` command line (common format, converters, IQ source, database, database API) |
+| `configs/` | Receiver location, IQ source (`iq-source.toml`), pipeline (`pipeline.toml`), the two-antenna recording (`recording.toml`, `recording-rx2.toml`), drift (`drift.toml`) |
+| `docs/` | IQ source, pipeline, drift, database, database API, prediction, recording format, JSON Schemas |
+| `scripts/` | Build readsb and dump1090-fa at pinned commits; fetch the aircraft database; database soak test |
 | `web/` | Group 5's Cesium globe and Express server, fed by readsb (Phase 4) |
 | `fixtures/` | Small committed inputs: Group 10's `test.txt` (MIT, in `fixtures/hesperus/`) and its converted form, hand-made Beast/SBS captures |
 | `data/` | Your local recordings, IQ files and runs (gitignored) |

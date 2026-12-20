@@ -1,0 +1,15 @@
+# The two-antenna recording (antenna rx2), played at real speed beside rx1. See configs/recording-rx2.toml.
+#
+# rx2.dat comes after the 11 GB rx1.dat inside the .tar.gz, and a .tar.gz can only be read from the
+# start, so reading rx2 straight from the archive first unpacks all of rx1 in memory: readsb gets
+# no samples for minutes and exits ("SDR wedged"). Unpack rx2 once (11 GB):
+#   tar -xzf data/iq/rx1_and_rx2.tar.gz -C data/iq 20261208T211731.461248969_rx2.dat
+[source]
+kind = "file"
+
+[file]
+path = "../data/iq/20261208T211731.461248969_rx2.dat"
+format = "sc16q11"
+rate = 2400000
+speed = 1.0
+loop = true                    # start again at the end (19.5 minutes), until Ctrl-C

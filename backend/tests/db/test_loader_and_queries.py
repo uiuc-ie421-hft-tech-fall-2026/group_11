@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import os
 from contextlib import nullcontext
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -178,7 +177,7 @@ def test_queries_with_fake_conn() -> None:
             if "aircraft_count" in sql:
                 return _FakeCursor([(t0, "r1", "ant1", 5)])
             if "FROM positions" in sql:
-                return _FakeCursor([(t0, 41.8, -87.6, 30000, 450.0, 90.0)])
+                return _FakeCursor([(t0, 41.8, -87.6, 30000, False, 450.0, 90.0, 0)])
             return _FakeCursor([("r1", 100, -14.234, -22.0, -5.0)])
 
     hourly = queries.aircraft_per_hour_per_antenna(_QueryConn(), t0, t1)  # type: ignore[arg-type]
@@ -189,12 +188,9 @@ def test_queries_with_fake_conn() -> None:
     assert rstats[0].avg_rssi_dbfs == -14.23
 
 
-@pytest.mark.skipif(
-    "ADSB_TEST_DSN" not in os.environ,
-    reason="set ADSB_TEST_DSN to run live PostgreSQL loader and query tests",
-)
-def test_live_postgres_loader_dedup_and_queries(fixtures_dir: Path) -> None:
-    dsn = os.environ["ADSB_TEST_DSN"]
+def test_live_postgres_loader_dedup_and_queries(fixtures_dir: Path, scratch_dsn: str) -> None:
+    # empties its tables: only ever in a database of its own (see conftest.py)
+    dsn = scratch_dsn
     migrate.migrate(dsn)
     beast_file = fixtures_dir / "captures" / "sample.beast"
     t0 = 1_765_400_000.0

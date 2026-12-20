@@ -192,6 +192,27 @@ is in the database.
 **Requirements**: CAL-05, CAL-06
 **Plans**: 10-01 (complete, 2026-12-16)
 
+### Phase 11: Database API
+**Goal**: The browser can read the database: trails, one aircraft's details and track, health.
+**In plain words**: The globe so far only showed "now"; this lets it ask the database about the past.
+**Depends on**: Phase 6 (health), Phase 5 (schema)
+**Requirements**: API-01, API-02, API-03
+**Plans**: 11-01 (complete, 2026-12-17)
+
+### Phase 12: Trails and Click Panel
+**Goal**: Trails behind every aircraft on Group 5's globe; one click shows that aircraft's history.
+**In plain words**: See where each plane has been, and everything the database knows about it.
+**Depends on**: Phase 11
+**Requirements**: VIZ-06, VIZ-07
+**Plans**: 12-01 (complete, 2026-12-17)
+
+### Phase 15: Position Prediction
+**Goal**: Predict where each aircraft will be 10 s to 2 minutes ahead, and measure how well.
+**In plain words**: Group 5's cones draw straight lines; check how wrong that is and do better.
+**Depends on**: Phase 11 (database API)
+**Requirements**: PRED-01, PRED-02, PRED-03, PRED-04
+**Plans**: 15-01 (complete, 2026-12-18), 15-02 (complete, 2026-12-18), 15-03 (complete, 2026-12-18), 15-04 (complete, 2026-12-18)
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
@@ -206,6 +227,9 @@ is in the database.
 | 8. Multi-Stream IQ Input | 1/1 | Complete | 2026-12-16 |
 | 9. Phase, Gain and Time Measurement | 1/1 | Complete | 2026-12-16 |
 | 10. Drift Detector | 1/1 | Complete | 2026-12-16 |
+| 11. Database API | 1/1 | Complete | 2026-12-17 |
+| 12. Trails and Click Panel | 1/1 | Complete | 2026-12-17 |
+| 15. Position Prediction | 4/4 | Complete | 2026-12-18 |
 
 Parked (not in this roadmap): the spoofing test suite, whose Phase 2 (spoof injection and answer
 key) was completed on 2026-12-10 and lives in `SpoofingTestSuite/`.

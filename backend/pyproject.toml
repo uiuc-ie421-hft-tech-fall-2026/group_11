@@ -11,6 +11,8 @@ dependencies = [
     "typer==0.29.3",
     "numpy==2.5.5",
     "psycopg[binary]>=3.2,<4",
+    "fastapi==0.168.3",
+    "uvicorn==0.58.0",
 ]
 
 [project.scripts]
@@ -25,6 +27,7 @@ dev = [
     "ruff==0.17.7",
     "import-linter==2.17",
     "playwright==1.66.0",  # headless browser test of the globe (tests/web)
+    "httpx2==2.18.1",  # FastAPI TestClient (tests/api)
 ]
 
 [build-system]
@@ -76,6 +79,18 @@ name = "schema imports nothing else from the package"
 type = "forbidden"
 source_modules = ["adsb_trust.schema"]
 forbidden_modules = ["adsb_trust.ingest", "adsb_trust.recording", "adsb_trust.wire", "adsb_trust.cli"]
+
+[[tool.importlinter.contracts]]
+name = "prediction core does not read the database"
+type = "forbidden"
+source_modules = [
+    "adsb_trust.predict.geo",
+    "adsb_trust.predict.track",
+    "adsb_trust.predict.methods",
+    "adsb_trust.predict.evaluate",
+    "adsb_trust.predict.forecast",
+]
+forbidden_modules = ["adsb_trust.db", "adsb_trust.api", "adsb_trust.cli"]
 
 [[tool.importlinter.contracts]]
 name = "wire framers depend on nothing else in the package"

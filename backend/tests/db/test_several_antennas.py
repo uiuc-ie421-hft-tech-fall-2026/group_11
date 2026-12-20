@@ -117,7 +117,11 @@ def test_hours_upgrade_and_prune(dsn: str, tmp_path: Path) -> None:
             "INSERT INTO messages (t, icao, kind, dedup_key) "
             "VALUES ('2026-12-08 03:00Z', 'de0001', 'other', 'x')"
         )
-    assert migrate.migrate(dsn) == ["002_hourly_and_message_types"]
+    assert migrate.migrate(dsn) == [
+        "002_hourly_and_message_types",
+        "003_feed_health",
+        "004_aircraft_registry",
+    ]
     load(dsn, "a", [squitter(T0), squitter(T0 + 86400), squitter(T0 + 86400 + 3600)])
     tables = "SELECT DISTINCT tableoid::regclass::text FROM messages ORDER BY 1"
     assert query(dsn, tables) == [
